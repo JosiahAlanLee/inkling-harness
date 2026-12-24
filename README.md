@@ -39,8 +39,8 @@ CPU/GPU evaluation tools for auditing renders before auditioning or release.
 ### 4. `jobs/` — Autonomous Task Runner, Queue Daemon & Benchmarks
 - **`run_job.py`** — Tool-using autonomous runner with bounded rounds, check gates, and structured `STATUS.json`.
 - **`leviathan-job`** — Isolated git-worktree job wrapper enforcing test gates and diff-scope rules.
-- **`inkling_queue.py`** — Priority job queue daemon servicing local jobs and draft-PR backlogs with an open-PR cap and `PAUSE` flag.
-- **`tests/` & `bench/`** — Unit tests (`test_runner.py`, `test_rust.py`, `test_v2.py`) and multi-runner benchmark suite (`bench.py`, `grade/`, `runners/`, `templates/`).
+- **`inkling_queue.py`** — Priority job queue daemon servicing local jobs and draft-PR backlogs with an open-PR cap and `PAUSE` flag. A job that cannot run is marked failed with the reason, so it never holds up the rest.
+- **`tests/` & `bench/`** — Unit tests (`test_runner.py`, `test_rust.py`, `test_v2.py`, `test_queue.py`) and multi-runner benchmark suite (`bench.py`, `grade/`, `runners/`, `templates/`).
 
 ### 5. `runtime/` — Local Inference CLI & LoopCD Patch
 - **`cli/`** (`inkling`, `Modelfile`, `system-prompt.txt`) — Search-first local chat CLI targeting oMLX (`OMLX_URL`, DuckDuckGo search + page fetch) and Ollama Modelfile.
