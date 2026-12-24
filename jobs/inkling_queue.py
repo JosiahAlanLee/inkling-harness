@@ -8,6 +8,8 @@ Loop:
      Briefs move to done/ or failed/.
   3. (Off since 2026-12-15, TEST_PRS = False: no test-coverage briefs are generated, and tests-scope briefs are
      moved to failed/ without running.)
+     A brief that cannot be run (bad header, timeout, failed push) also moves to failed/, with the reason in
+     NAME.why.txt. Move it back to pending/ to retry.
   4. Leviathan work pauses while MAX_OPEN_PRS Inkling PRs are open, so review never piles up.
 
 Brief format (Markdown with a small header):
@@ -67,12 +69,31 @@ def next_priority_job():
     return None
 
 
+def read_status(folder: Path):
+    try:
+        st = json.loads((folder / "STATUS.json").read_text())
+    except (OSError, ValueError):  # missing, or cut off when the runner was killed
+        return {}
+    return st if isinstance(st, dict) else {}
+
+
 def run_priority_job(job: Path):
     log(f"Priority job: {job.name}")
     set_state(f"Running priority job `{job.name}`.")
-    r = sh([str(JOBS / ".venv/bin/python"), "-u", str(JOBS / "run_job.py"), str(job),
-            "--think", "medium", "--max-rounds", "60", "--minutes", "90"], timeout=3 * 3600)
-    st = json.loads((job / "STATUS.json").read_text()) if (job / "STATUS.json").exists() else {}
+    died = None
+    try:
+        r = sh([str(JOBS / ".venv/bin/python"), "-u", str(JOBS / "run_job.py"), str(job),
+                "--think", "medium", "--max-rounds", "60", "--minutes", "90"], timeout=3 * 3600)
+        if r.returncode:
+            died = f"run_job.py exited {r.returncode}: {r.stderr.strip()[-800:]}"
+    except (OSError, subprocess.SubprocessError) as e:
+        died = f"{type(e).__name__}: {e}"
+    st = read_status(job)
+    if st.get("state") not in ("done", "failed"):
+        # The runner died before writing its result. STATUS.json is what stops a job from being picked again, so
+        # without one the same job would restart at once, forever. Delete STATUS.json to retry.
+        st.update(state="failed", error=died or "run_job.py ended without a result")
+        (job / "STATUS.json").write_text(json.dumps(st, indent=2) + "\n")
     log(f"Priority job {job.name}: {st.get('state')} (check ok: {st.get('last_check_ok')}, error: {st.get('error')})")
 
 
@@ -134,6 +155,13 @@ def scope_violations(wt: Path, scope: str):
 def gh_push(wt: Path, branch: str):
     sh(["git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", "push", "-q",
         f"https://github.com/{GH_REPO}.git", f"{branch}:{branch}"], cwd=wt, check=True)
+
+
+def shelve(brief_path: Path, why: str):
+    """Move a brief that could not be run to failed/, with the reason beside it."""
+    if brief_path.exists():
+        brief_path.rename(LEV / "failed" / brief_path.name)
+    (LEV / "failed" / f"{brief_path.stem}.why.txt").write_text(why + "\n")
 
 
 def run_leviathan(brief_path: Path):
@@ -296,7 +324,12 @@ def main():
                     set_state("Idle: no priority jobs, no Leviathan backlog, nothing left to generate.")
                     time.sleep(IDLE_SLEEP)
                 continue
-            run_leviathan(pending[0])
+            try:
+                run_leviathan(pending[0])
+            except Exception as e:
+                # A brief that stays in pending/ is first in line again next time and holds up every later one.
+                log(f"ERROR {pending[0].name}: {type(e).__name__}: {e}\n{traceback.format_exc()}")
+                shelve(pending[0], f"{type(e).__name__}: {e}")
         except Exception as e:
             log(f"ERROR {type(e).__name__}: {e}\n{traceback.format_exc()}")
             time.sleep(120)
