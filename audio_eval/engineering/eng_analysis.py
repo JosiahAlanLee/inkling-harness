@@ -34,7 +34,7 @@ MASKING_KEYS = ('masking_overlap_pct', 'masking_kick_onsets', 'masking_overlap_o
 PAUSE_FLAG = Path(os.environ.get('INKLING_PAUSE_FLAG', str(Path.home() / '.inkling-pause')))
 ARCHIVE_ROOT = Path(os.environ.get('INKLING_ARCHIVE_ROOT', str(Path.home() / 'audio-archive')))
 # Existing comfort gate reads this environment variable. Record the active level in the cache.
-VERSION = f'1-comfort-{comfort_check.RELAX:g}'
+VERSION = f'2-comfort-{comfort_check.RELAX:g}'
 EBU_FRAME = re.compile(
     r't:\s*([\d.]+).*?S:\s*(-?[\d.]+).*?FTPK:\s*(\S+)\s+(\S+)\s+dBFS')
 EBU_SUMMARY = {
@@ -369,7 +369,7 @@ def measure(path, *, duration=None, crop_long=False):
     measured_seconds = len(x) / SR
     del x
     try:
-        comfort = comfort_check.check(path, comfort_thresholds(), duration)
+        comfort = comfort_check.check(path, comfort_thresholds())
     except (ValueError, subprocess.SubprocessError) as error:
         comfort = {'verdict': 'ERROR', 'why': [str(error)]}
     for key in ('band_high', 'band_air', 'shimmer_p90', 'hf_transient_db', 'steady_hf_tone_s'):
