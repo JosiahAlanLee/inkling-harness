@@ -1,0 +1,238 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["ddgs>=9", "httpx>=0.27", "beautifulsoup4>=4.12"]
+# ///
+"""Search-first chat with Inkling 2 Mini (local oMLX server) + live web search.
+
+Usage:
+  inkling                      interactive chat
+  inkling "question"           one-shot answer
+Options:
+  --think LEVEL                none|low|medium|high (default: medium)
+  --no-check                   skip the "you didn't search, are you sure?" check
+  --model NAME                 oMLX model id (default: Inkling-2-Mini-oQ4e-mtp)
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+from pathlib import Path
+
+import httpx
+from bs4 import BeautifulSoup
+from ddgs import DDGS
+
+MAX_TOOL_ROUNDS = 10
+DIM, CYAN, RESET = "\033[2m", "\033[36m", "\033[0m"
+
+
+def web_search(query: str, max_results: int = 6) -> str:
+    """Search the web (DuckDuckGo) and return titles, URLs, dates and snippets.
+
+    Args:
+        query: The search query.
+        max_results: Number of results to return (1-10).
+    """
+    max_results = max(1, min(int(max_results or 6), 10))
+    try:
+        hits = list(DDGS().text(query, max_results=max_results))
+        news = []
+        try:
+            news = list(DDGS().news(query, max_results=3))
+        except Exception:
+            pass
+    except Exception as e:
+        return f"Search failed: {e}"
+    out = []
+    for h in news:
+        out.append(f"[NEWS {h.get('date', '')}] {h.get('title')}\n{h.get('url')}\n{h.get('body', '')}")
+    for h in hits:
+        out.append(f"{h.get('title')}\n{h.get('href')}\n{h.get('body', '')}")
+    return "\n\n".join(out) or "No results."
+
+
+def fetch_page(url: str) -> str:
+    """Fetch a web page and return its readable text (truncated).
+
+    Args:
+        url: The full http(s) URL to read.
+    """
+    try:
+        r = httpx.get(url, timeout=20, follow_redirects=True,
+                      headers={"User-Agent": "Mozilla/5.0 (Macintosh) inkling-search/1.0"})
+        r.raise_for_status()
+    except Exception as e:
+        return f"Fetch failed: {e}"
+    soup = BeautifulSoup(r.text, "html.parser")
+    for t in soup(["script", "style", "nav", "footer", "header", "aside", "form", "noscript"]):
+        t.decompose()
+    text = "\n".join(l.strip() for l in soup.get_text("\n").splitlines() if l.strip())
+    return text[:12000] or "Page had no readable text."
+
+
+TOOLS = {"web_search": web_search, "fetch_page": fetch_page}
+TOOL_SPECS = [
+    {"type": "function", "function": {"name": "web_search",
+     "description": "Search the web (DuckDuckGo) and return titles, URLs, dates and snippets.",
+     "parameters": {"type": "object", "properties": {
+         "query": {"type": "string", "description": "The search query."},
+         "max_results": {"type": "integer", "description": "Number of results to return (1-10)."}},
+         "required": ["query"]}}},
+    {"type": "function", "function": {"name": "fetch_page",
+     "description": "Fetch a web page and return its readable text (truncated).",
+     "parameters": {"type": "object", "properties": {
+         "url": {"type": "string", "description": "The full http(s) URL to read."}}, "required": ["url"]}}},
+]
+OMLX = os.environ.get("OMLX_URL", "http://127.0.0.1:11434")
+EFFORT = {"none": 0.1, "low": 0.3, "medium": 0.6, "high": 0.9}  # Inkling takes a numeric reasoning effort
+
+
+def stream_chat(model, messages, think):
+    """Stream one reply from oMLX. Yields ("content", text) as it arrives, then ("done", (thinking, tool_calls))."""
+    body = {"model": model, "messages": messages, "tools": TOOL_SPECS, "stream": True, "max_tokens": 8192,
+            "reasoning_effort": EFFORT.get(think, 0.6), "thinking_budget": 4000}
+    thinking, calls = "", {}
+    with httpx.stream("POST", f"{OMLX}/v1/chat/completions", json=body, timeout=None) as r:
+        r.raise_for_status()
+        for line in r.iter_lines():
+            if not line.startswith("data:") or line.strip() == "data: [DONE]":
+                continue
+            choices = json.loads(line[5:]).get("choices") or []
+            if not choices:
+                continue
+            d = choices[0].get("delta") or {}
+            thinking += d.get("reasoning_content") or ""
+            if d.get("content"):
+                yield "content", d["content"]
+            for c in d.get("tool_calls") or []:
+                slot = calls.setdefault(c.get("index", len(calls)), {"id": "", "name": "", "arguments": ""})
+                f = c.get("function") or {}
+                slot["id"] = c.get("id") or slot["id"]
+                slot["name"] += f.get("name") or ""
+                slot["arguments"] += f.get("arguments") or ""
+    out = [{"id": c["id"] or f"call_{i}", "type": "function",
+            "function": {"name": c["name"], "arguments": c["arguments"] or "{}"}} for i, c in sorted(calls.items())]
+    yield "done", (thinking, out)
+
+CHECK_PROMPT = (
+    "[Automatic check] You answered without searching. Does your answer rely on ANY fact "
+    "that could have changed since your training data (people, products, versions, events, "
+    "prices, dates, 'latest' anything)? If yes, call web_search now and then give a corrected, "
+    "cited answer. If the task is truly timeless (math, code logic, editing given text, "
+    "creative writing), reply with exactly: KEEP"
+)
+
+
+SYSTEM_PROMPT_FILE = Path(__file__).resolve().parent / "system-prompt.txt"
+
+
+def date_note() -> str:
+    # The search-first prompt is sent with every conversation, together with the date.
+    today = dt.date.today()
+    base = SYSTEM_PROMPT_FILE.read_text().strip() + "\n\n" if SYSTEM_PROMPT_FILE.exists() else ""
+    return base + (f"Today's date is {today:%A, %B %d, %Y}. Treat anything you remember about the "
+            f"world as possibly outdated as of today. You have web_search and fetch_page tools.")
+
+
+def run_turn(model, messages, think, check):
+    """Run one user turn through the tool loop. Returns the final answer text."""
+    used_tools = False
+    checked = False
+    for _ in range(MAX_TOOL_ROUNDS):
+        # Buffer the draft only when it might be replaced by the no-search check.
+        buffer = check and not used_tools
+        content, thinking, calls = "", "", []
+        if buffer:
+            print(f"{DIM}…thinking{RESET}", end="\r", flush=True)
+        for kind, value in stream_chat(model, messages, think):
+            if kind == "content":
+                content += value
+                if not buffer:
+                    print(value, end="", flush=True)
+            else:
+                thinking, calls = value
+        reply = {"role": "assistant", "content": content}
+        if thinking:
+            reply["reasoning_content"] = thinking
+        if calls:
+            reply["tool_calls"] = calls
+        messages.append(reply)
+
+        if calls:
+            used_tools = True
+            for c in calls:
+                fn = c["function"]["name"]
+                try:
+                    args = json.loads(c["function"]["arguments"] or "{}")
+                except ValueError:
+                    args = {}
+                label = args.get("query") or args.get("url") or ""
+                print(f"\n{CYAN}🔎 {fn}: {label}{RESET}", flush=True)
+                result = TOOLS[fn](**args) if fn in TOOLS else f"Unknown tool {fn}"
+                messages.append({"role": "tool", "tool_call_id": c["id"], "content": result})
+            continue
+
+        if buffer and not checked:
+            checked = True
+            messages.append({"role": "user", "content": CHECK_PROMPT})
+            # Loop again: model either searches, or says KEEP.
+            draft = content
+            continue
+
+        if checked and not used_tools and content.strip().upper().startswith("KEEP"):
+            # Model confirmed its unsearched draft is timeless: show the draft.
+            messages.pop()  # drop "KEEP"
+            messages.pop()  # drop check prompt
+            print(" " * 12 + "\r" + draft, end="")
+            return draft
+        if buffer:
+            print(" " * 12 + "\r" + content, end="")
+        print()
+        return content
+    print(f"\n{DIM}[stopped after {MAX_TOOL_ROUNDS} tool rounds]{RESET}")
+    return content
+
+
+def main():
+    p = argparse.ArgumentParser(description="Search-first Inkling 2 Mini chat")
+    p.add_argument("prompt", nargs="*")
+    p.add_argument("--model", default="Inkling-2-Mini-oQ4e-mtp")
+    p.add_argument("--think", default="medium")
+    p.add_argument("--no-check", action="store_true")
+    a = p.parse_args()
+    # think=False makes Inkling 2 return an empty reply; "none" is the working way to turn thinking off.
+    think = "none" if a.think in ("none", "false", "off") else a.think
+    messages = [{"role": "system", "content": date_note()}]
+
+    if a.prompt:
+        messages.append({"role": "user", "content": " ".join(a.prompt)})
+        run_turn(a.model, messages, think, not a.no_check)
+        print()
+        return
+
+    print(f"{DIM}Inkling 2 Mini · search-first · /bye to quit, /clear to reset{RESET}")
+    while True:
+        try:
+            q = input("\n>>> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not q:
+            continue
+        if q in ("/bye", "/exit", "/quit"):
+            break
+        if q == "/clear":
+            messages = messages[:1]
+            print(f"{DIM}cleared{RESET}")
+            continue
+        messages.append({"role": "user", "content": q})
+        try:
+            run_turn(a.model, messages, think, not a.no_check)
+        except KeyboardInterrupt:
+            print(f"\n{DIM}[interrupted]{RESET}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

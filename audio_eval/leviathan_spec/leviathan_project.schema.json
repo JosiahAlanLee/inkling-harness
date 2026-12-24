@@ -1,0 +1,1100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leviathan.local/schemas/leviathan_project.schema.json",
+  "title": "Leviathan Project (.leviathan.json)",
+  "description": "Strict JSON Schema derived from crates/leviathan-app/src/project.rs, crates/leviathan-core/src/{lib,pattern_serde,rack_routing,song}.rs, and crates/leviathan-dsp/src/{lib,spec,bender,echo,esp,master,otis_kit,sampler}.rs. Any file conforming to this schema plus cross-field loader rules (chain/selected_pattern bounds, acyclic rack routing, base64 PCM length, WGSL contract, and <= 8 MiB file size) loads cleanly in Leviathan.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "bpm",
+    "patterns",
+    "selected_pattern",
+    "chain",
+    "sample_banks"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "description": "Project format version. Always write 2."
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 40.0,
+      "maximum": 240.0,
+      "description": "Tempo in beats per minute (40.0..=240.0)."
+    },
+    "master_send": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0,
+      "description": "Master baseline delay send raising all lanes together (0.0..=1.0, scaled internally by MAX_SEND=0.45)."
+    },
+    "delay_mode": {
+      "type": "string",
+      "enum": [
+        "slapback",
+        "long_ping_pong"
+      ],
+      "default": "slapback",
+      "description": "Shared stereo delay mode: slapback (17/21 ms) or long_ping_pong (125/166.7 ms)."
+    },
+    "bender_params": {
+      "$ref": "#/$defs/BenderParams"
+    },
+    "mute_mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "default": 0,
+      "description": "6-bit lane mute bitmask (bit i = lane i muted)."
+    },
+    "solo_mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "default": 0,
+      "description": "6-bit lane solo bitmask (0 = no solo active)."
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/LaneChannel"
+      },
+      "description": "Per-lane mixer channels (6 lanes)."
+    },
+    "lane_patches": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/StoredLanePatch"
+          }
+        }
+      ],
+      "description": "Base machine slug and 8 normalized parameters per lane."
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/Pattern"
+      },
+      "description": "Bank of 1..=16 patterns."
+    },
+    "selected_pattern": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "description": "Index of active/selected pattern (must be < patterns.len())."
+    },
+    "chain": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 15
+      },
+      "description": "Song pattern chain (0..=64 entries; each index must be < patterns.len())."
+    },
+    "sample_banks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/$defs/SampleFile"
+          }
+        ]
+      },
+      "description": "Four optional custom PCM banks for VarSampler (null uses built-in ROM waves)."
+    },
+    "sample_regions": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/SampleRegion"
+      },
+      "description": "Trim/loop region for each of the 4 VarSampler banks."
+    },
+    "custom_shader": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/CustomShader"
+        }
+      ],
+      "default": null,
+      "description": "Optional custom WGSL feedback shader."
+    },
+    "voice_calibration": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable calibrated voice gains, centered detune, and kick phase reset. Set true for new projects."
+    },
+    "instruments": {
+      "$ref": "#/$defs/InstrumentFile"
+    }
+  },
+  "$defs": {
+    "UnitFloat": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "BenderParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shift_norm",
+        "feedback",
+        "decay",
+        "freeze"
+      ],
+      "properties": {
+        "shift_norm": {
+          "$ref": "#/$defs/UnitFloat",
+          "default": 0.5
+        },
+        "feedback": {
+          "$ref": "#/$defs/UnitFloat",
+          "default": 0.32
+        },
+        "decay": {
+          "$ref": "#/$defs/UnitFloat",
+          "default": 0.4
+        },
+        "freeze": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "LaneChannel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "pan",
+        "delay_send"
+      ],
+      "properties": {
+        "level": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.25
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "delay_send": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "fx_send": {
+          "$ref": "#/$defs/UnitFloat",
+          "default": 0.0
+        }
+      }
+    },
+    "MachineSlug": {
+      "type": "string",
+      "enum": [
+        "kick",
+        "fm4",
+        "sub",
+        "air",
+        "smpl",
+        "acid",
+        "chrd",
+        "czpd",
+        "pvx2",
+        "vast",
+        "perc",
+        "west",
+        "otis",
+        "bbus",
+        "otis2",
+        "fs77",
+        "k26",
+        "okit"
+      ]
+    },
+    "StoredLanePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "machine",
+        "params"
+      ],
+      "properties": {
+        "machine": {
+          "$ref": "#/$defs/MachineSlug"
+        },
+        "params": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/UnitFloat"
+          }
+        }
+      }
+    },
+    "SoundLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "machine",
+        "mask",
+        "values"
+      ],
+      "properties": {
+        "machine": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 17,
+          "description": "-1 inherits the lane patch machine; 0..=17 overrides with MachineKind ID."
+        },
+        "mask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "8-bit parameter lock bitmask; bit k applies values[k]."
+        },
+        "values": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/UnitFloat"
+          }
+        }
+      }
+    },
+    "NoteCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "air",
+        "midi",
+        "velocity",
+        "gate_fraction",
+        "probability",
+        "fill",
+        "lock"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "air": {
+          "type": "boolean"
+        },
+        "midi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "velocity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "gate_fraction": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "probability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fill": {
+          "type": "string",
+          "enum": [
+            "Always",
+            "WhenFill",
+            "WhenNoFill"
+          ]
+        },
+        "lock": {
+          "$ref": "#/$defs/SoundLock"
+        },
+        "micro_offset": {
+          "type": "integer",
+          "minimum": -24,
+          "maximum": 24,
+          "default": 0
+        },
+        "retrig": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 1
+        }
+      }
+    },
+    "AutomationRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "z",
+        "roll",
+        "feedback",
+        "byte_word"
+      ],
+      "properties": {
+        "z": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "roll": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "feedback": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "byte_word": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "byte_override": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "length",
+        "rate",
+        "lanes",
+        "automation"
+      ],
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "rate": {
+          "type": "string",
+          "enum": [
+            "Quarter",
+            "Half",
+            "OneX",
+            "TwoX",
+            "FourX",
+            "EightX"
+          ]
+        },
+        "swing": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.75,
+          "default": 0.5
+        },
+        "lanes": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "array",
+            "minItems": 64,
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/$defs/NoteCell"
+            }
+          }
+        },
+        "automation": {
+          "type": "array",
+          "minItems": 64,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/AutomationRow"
+          }
+        }
+      }
+    },
+    "SampleRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trim_start",
+        "trim_end",
+        "loop_enabled"
+      ],
+      "properties": {
+        "trim_start": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "trim_end": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "loop_enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SampleFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "pcm",
+        "c4_rate_hz",
+        "original_frames",
+        "original_sr"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "pcm": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8192,
+          "items": {
+            "type": "integer",
+            "minimum": -32768,
+            "maximum": 32767
+          }
+        },
+        "c4_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0.0
+        },
+        "original_frames": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "original_sr": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "CustomShader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "wgsl"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "wgsl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        }
+      }
+    },
+    "LaneInput": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "instrument",
+            "capture"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lane"
+          ],
+          "properties": {
+            "lane": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        }
+      ]
+    },
+    "ByteRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "reset_word": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "lookup": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "invert",
+            "square",
+            "fold"
+          ],
+          "default": "identity"
+        }
+      }
+    },
+    "RackRouting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/LaneInput"
+          }
+        },
+        "region": {
+          "$ref": "#/$defs/SampleRegion"
+        },
+        "frame_size": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65535,
+          "default": 256
+        },
+        "frame_bytebus": {
+          "type": "boolean",
+          "default": false
+        },
+        "bytebus": {
+          "$ref": "#/$defs/ByteRoute"
+        }
+      }
+    },
+    "CaptureFile": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rate",
+            "frame_count",
+            "pcm_s16le"
+          ],
+          "properties": {
+            "rate": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "frame_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 192000
+            },
+            "pcm_s16le": {
+              "type": "string",
+              "minLength": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rate",
+            "frames"
+          ],
+          "properties": {
+            "rate": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "frames": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 192000,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": -32768,
+                  "maximum": 32767
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "KitSampleFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "rate",
+        "frame_count",
+        "pcm_s16le"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rate": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 768000
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1048320
+        },
+        "pcm_s16le": {
+          "type": "string",
+          "minLength": 4
+        }
+      }
+    },
+    "KitSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tune",
+        "decay",
+        "level",
+        "filter",
+        "start",
+        "reverse"
+      ],
+      "properties": {
+        "tune": {
+          "type": "number",
+          "minimum": -24.0,
+          "maximum": 24.0
+        },
+        "decay": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "level": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "filter": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "start": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "reverse": {
+          "type": "boolean"
+        }
+      }
+    },
+    "KitLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytebus",
+        "clock",
+        "drop_samples"
+      ],
+      "properties": {
+        "bytebus": {
+          "type": "boolean"
+        },
+        "clock": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "drop_samples": {
+          "type": "boolean"
+        },
+        "velocity": {
+          "type": "string",
+          "enum": [
+            "Chip",
+            "Soft"
+          ],
+          "default": "Chip"
+        },
+        "raw_output": {
+          "type": "boolean",
+          "default": true
+        },
+        "filter_taper": {
+          "type": "string",
+          "enum": [
+            "Linear",
+            "Squared"
+          ],
+          "default": "Squared"
+        }
+      }
+    },
+    "KitFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "samples",
+        "params",
+        "lanes"
+      ],
+      "properties": {
+        "samples": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/KitSampleFile"
+              }
+            ]
+          }
+        },
+        "params": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/KitSlot"
+          }
+        },
+        "lanes": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/KitLane"
+          }
+        }
+      }
+    },
+    "EchoParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "echo_mix",
+        "space_mix",
+        "time",
+        "sync",
+        "ratio",
+        "feedback",
+        "tone",
+        "spread",
+        "shift_hz",
+        "shift_in_loop",
+        "esp",
+        "limit_64k"
+      ],
+      "properties": {
+        "echo_mix": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "space_mix": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "time": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "sync": {
+          "type": "string",
+          "enum": [
+            "free",
+            "transport",
+            "byte_bus"
+          ]
+        },
+        "ratio": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "feedback": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.1,
+          "description": "Echo feedback (0.0..=1.10 on current main echo.rs; keep <= 0.85 musically and <= 0.95 for compatibility with commit a93c76a)."
+        },
+        "tone": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "spread": {
+          "$ref": "#/$defs/UnitFloat"
+        },
+        "shift_hz": {
+          "type": "number",
+          "minimum": -200.0,
+          "maximum": 200.0
+        },
+        "shift_in_loop": {
+          "type": "boolean"
+        },
+        "esp": {
+          "type": "string",
+          "enum": [
+            "off",
+            "rate336",
+            "rate224",
+            "rate128"
+          ]
+        },
+        "limit_64k": {
+          "type": "boolean"
+        }
+      }
+    },
+    "BoolLaneArray": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "NoteGateSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "one_shot": {
+          "$ref": "#/$defs/BoolLaneArray"
+        }
+      }
+    },
+    "BbusSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cycle_lock": {
+          "type": "boolean",
+          "default": false
+        },
+        "grit": {
+          "$ref": "#/$defs/BoolLaneArray"
+        }
+      }
+    },
+    "OtisSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warm_tables": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "OversampleSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "grit": {
+          "$ref": "#/$defs/BoolLaneArray"
+        }
+      }
+    },
+    "ShaderBusRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lane": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          ],
+          "default": null
+        },
+        "feedback": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "ShaderBusTarget": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": "Chain"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Pattern"
+          ],
+          "properties": {
+            "Pattern": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            }
+          }
+        }
+      ]
+    },
+    "ShaderBusTake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "lane",
+        "words"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/ShaderBusTarget"
+        },
+        "lane": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32768,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          }
+        }
+      }
+    },
+    "ShaderBusPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "$ref": "#/$defs/ShaderBusRoute"
+        },
+        "rotation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359,
+          "default": 0
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 112
+        },
+        "take": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ShaderBusTake"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "InstrumentFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "routing": {
+          "$ref": "#/$defs/RackRouting"
+        },
+        "take": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CaptureFile"
+            }
+          ],
+          "default": null
+        },
+        "kit": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/KitFile"
+            }
+          ],
+          "default": null
+        },
+        "echo": {
+          "$ref": "#/$defs/EchoParams"
+        },
+        "note_gates": {
+          "$ref": "#/$defs/NoteGateSettings"
+        },
+        "bbus": {
+          "$ref": "#/$defs/BbusSettings"
+        },
+        "otis": {
+          "$ref": "#/$defs/OtisSettings"
+        },
+        "oversample": {
+          "$ref": "#/$defs/OversampleSettings"
+        },
+        "shader_bus": {
+          "$ref": "#/$defs/ShaderBusPatch"
+        }
+      }
+    }
+  }
+}

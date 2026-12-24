@@ -1,0 +1,180 @@
+diff --git a/mlxrunner/model/inkling2/loopcd.go b/mlxrunner/model/inkling2/loopcd.go
+new file mode 100644
+index 0000000..2378882
+--- /dev/null
++++ b/mlxrunner/model/inkling2/loopcd.go
+@@ -0,0 +1,80 @@
++package inkling2
++
++// LoopCD-Logits (Liu et al., arXiv 2610.02185): decode from
++//   z' = zR + w * (zR - z1)
++// where zR is the normal final-pass prediction and z1 is the prediction made
++// from the state at the end of the FIRST loop pass, run through its own copy
++// of the post-loop (coda) layers and the same output head.
++//
++// Off unless INKLING_LOOPCD is set:
++//   INKLING_LOOPCD=fixed      constant strength INKLING_LOOPCD_OMEGA (default 0.5)
++//   INKLING_LOOPCD=adaptive   w = OMEGA * (1 - (p1 - p2)), p1/p2 = top-2 probs of zR
++
++import (
++	"log/slog"
++	"os"
++	"strconv"
++
++	"github.com/ollama/ollama/mlx"
++)
++
++type loopCD struct {
++	mode     string // "", "fixed" or "adaptive"
++	omega    float32
++	codaFrom int // first plan index after the last loop pass
++
++	// Set by Forward, consumed by Unembed for the same hidden array.
++	lastHidden *mlx.Array
++	lastWeak   *mlx.Array
++}
++
++func newLoopCD(plan []layerVisit, cfg textConfig) loopCD {
++	l := loopCD{mode: os.Getenv("INKLING_LOOPCD"), omega: 0.5, codaFrom: -1}
++	if l.mode != "fixed" && l.mode != "adaptive" {
++		l.mode = ""
++		return l
++	}
++	if v, err := strconv.ParseFloat(os.Getenv("INKLING_LOOPCD_OMEGA"), 32); err == nil && v >= 0 {
++		l.omega = float32(v)
++	}
++	if cfg.Loop == nil {
++		l.mode = ""
++		return l
++	}
++	for i, v := range plan {
++		if v.layer >= cfg.Loop.End {
++			l.codaFrom = i
++			break
++		}
++	}
++	if l.codaFrom < 0 {
++		l.mode = ""
++		return l
++	}
++	slog.Info("inkling2 LoopCD enabled", "mode", l.mode, "omega", l.omega, "coda_visits", len(plan)-l.codaFrom)
++	return l
++}
++
++func (l *loopCD) enabled() bool { return l.mode != "" }
++
++func (l *loopCD) codaVisits(plan []layerVisit) int {
++	if !l.enabled() {
++		return 0
++	}
++	return len(plan) - l.codaFrom
++}
++
++// guide combines final and first-pass logits (both [..., V], float32).
++func (l *loopCD) guide(zR, z1 *mlx.Array) *mlx.Array {
++	diff := mlx.Sub(zR, z1)
++	if l.mode == "fixed" {
++		return mlx.Add(zR, mlx.MulScalar(diff, l.omega))
++	}
++	last := zR.NumDims() - 1
++	p := mlx.SoftmaxAxis(zR, last, true)
++	top1 := p.MaxAxis(last, true)
++	top2sum := mlx.Sum(mlx.TakeAlongAxis(p, mlx.TopKIndices(p, 2), last), last, true)
++	margin := mlx.Sub(mlx.MulScalar(top1, 2), top2sum) // p1 - p2
++	w := mlx.MulScalar(mlx.Sub(mlx.FromValue(float32(1)), margin), l.omega)
++	return mlx.Add(zR, mlx.Mul(diff, w))
++}
+diff --git a/mlxrunner/model/inkling2/model.go b/mlxrunner/model/inkling2/model.go
+index 257c2d4..25d7eb8 100644
+--- a/mlxrunner/model/inkling2/model.go
++++ b/mlxrunner/model/inkling2/model.go
+@@ -32,6 +32,8 @@ type targetModel struct {
+ 	CompactOutput *mlx.Array
+ 	fp32Output    bool
+ 	Layers        []decoderLayer
++
++	loopcd loopCD
+ }
+ 
+ type decoderLayer struct {
+@@ -90,7 +92,7 @@ func newModel(root *model.Root) (model.Model, error) {
+ 		return nil, fmt.Errorf("parse Inkling2 tokenizer: %w", err)
+ 	}
+ 
+-	m := &targetModel{config: cfg.Text, plan: plan, tok: tok}
++	m := &targetModel{config: cfg.Text, plan: plan, tok: tok, loopcd: newLoopCD(plan, cfg.Text)}
+ 	if cfg.Vision != nil {
+ 		if err := cfg.Vision.validate(); err != nil {
+ 			return nil, err
+@@ -136,8 +138,12 @@ func (m *targetModel) Tokenizer() *tokenizer.Tokenizer { return m.tok }
+ func (*targetModel) AlignPrefillToSnapshots() {}
+ 
+ func (m *targetModel) NewCaches() []cache.Cache {
+-	states := make([]cache.Cache, 0, numVisitCaches*len(m.plan))
+-	for _, visit := range m.plan {
++	visits := slices.Clone(m.plan)
++	if n := m.loopcd.codaVisits(m.plan); n > 0 {
++		visits = append(visits, m.plan[m.loopcd.codaFrom:]...)
++	}
++	states := make([]cache.Cache, 0, numVisitCaches*len(visits))
++	for _, visit := range visits {
+ 		a := m.Layers[visit.layer].Attention
+ 		if a.window > 0 {
+ 			states = append(states, cache.NewOrderedWindowKVCache(a.window))
+@@ -158,7 +164,7 @@ func (m *targetModel) embedTokens(ids *mlx.Array) *mlx.Array {
+ func (m *targetModel) Forward(b *batch.Batch, caches []cache.Layer) (hidden, auxHidden *mlx.Array) {
+ 	embeddings := m.embedTokens(b.InputIDs)
+ 	state := residualStream{partial: m.imageEmbeddings(b, embeddings)}
+-	var prelude residualStream
++	var prelude, weak residualStream
+ 	var previous []*mlx.Array
+ 	features := make([]*mlx.Array, 0, len(m.draftTaps))
+ 	for i, visit := range m.plan {
+@@ -168,6 +174,9 @@ func (m *targetModel) Forward(b *batch.Batch, caches []cache.Layer) (hidden, aux
+ 			} else {
+ 				blocks := state.blocks[len(prelude.blocks)+1:]
+ 				previous = append(slices.Clone(blocks), state.partial)
++				if visit.pass == 1 && m.loopcd.enabled() {
++					weak = state // end of the first loop pass
++				}
+ 				state = prelude
+ 			}
+ 		}
+@@ -186,6 +195,21 @@ func (m *targetModel) Forward(b *batch.Batch, caches []cache.Layer) (hidden, aux
+ 		state = layer.forward(state, messages, b, layerCaches, visit.layer%m.config.ResidualBlockSize == 0, m.config)
+ 	}
+ 	hidden = modelRMS(state.mix(m.OutputQuery, m.config.NormalizeResidualValues), m.OutputNorm, m.config.NormEps)
++	m.loopcd.lastHidden, m.loopcd.lastWeak = nil, nil
++	if m.loopcd.enabled() && weak.partial != nil {
++		base := len(m.plan) * numVisitCaches
++		for i := m.loopcd.codaFrom; i < len(m.plan); i++ {
++			visit := m.plan[i]
++			var layerCaches [numVisitCaches]cache.Layer
++			if caches != nil {
++				at := base + (i-m.loopcd.codaFrom)*numVisitCaches
++				copy(layerCaches[:], caches[at:at+numVisitCaches])
++			}
++			weak = m.Layers[visit.layer].forward(weak, nil, b, layerCaches, visit.layer%m.config.ResidualBlockSize == 0, m.config)
++		}
++		m.loopcd.lastHidden = hidden
++		m.loopcd.lastWeak = modelRMS(weak.mix(m.OutputQuery, m.config.NormalizeResidualValues), m.OutputNorm, m.config.NormEps)
++	}
+ 	if len(features) != 0 {
+ 		features = append(features, hidden)
+ 		return hidden, mlx.Concatenate(features, -1)
+@@ -210,6 +234,15 @@ func (m *targetModel) shortVocabularyProjection(hidden *mlx.Array) *mlx.Array {
+ }
+ 
+ func (m *targetModel) Unembed(hidden *mlx.Array) *mlx.Array {
++	if m.loopcd.lastHidden != nil && hidden == m.loopcd.lastHidden {
++		weak := m.loopcd.lastWeak
++		m.loopcd.lastHidden, m.loopcd.lastWeak = nil, nil
++		return m.loopcd.guide(m.unembed(hidden), m.unembed(weak))
++	}
++	return m.unembed(hidden)
++}
++
++func (m *targetModel) unembed(hidden *mlx.Array) *mlx.Array {
+ 	if logits := m.shortVocabularyProjection(hidden); logits != nil {
+ 		return softcap(logits, m.config.LogitCap)
+ 	}

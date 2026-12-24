@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Audio & media artifacts
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.aif
+*.aiff
+*.mp4
+
+# Model weights, embeddings & caches
+*.npz
+*.npy
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.sqlite3
+models/
+cache/
+
+# Runtime state & logs
+*.log
+*.out
+*.jsonl
+room/
+listen/
+takes/
+runs/
+results/
+ollama-src/
+ollama-build/
+ollama-loopcd/
+PAUSE
+STATE.md
+.DS_Store

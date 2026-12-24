@@ -1,0 +1,2181 @@
+[
+ {
+  "id": "L1-01",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Intake Galleries: Bathymetric Survey and Instrument Return",
+  "body": "RE: Bathymetric survey, intake\ngalleries. Plumb lines returned\nto Stores; sounding is by gauge,\nsonic log on file.\n\nSolid rock interface recorded at\n800m. Freshwater lens terminates\nat the same level. Temperature\nat interface, 6 degrees C, within\nexpected range.\n\nThe galleries draw from a deep\nfreshwater lake; the bed is silt.\n\nThe figure of 1200m to lakebed\nsilt appears in no logged gauge\nand is not accepted.\n\nObjection L4-01 cites that figure;\nit is not sustained. Queue rights\nfor the sounding party stand, but\ntheir plumb lines are not part\nof the record.\n\nJurisdiction: Survey Bureau.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-05-19",
+  "signatory": "Survey Bureau",
+  "cites": [
+   "L4-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-01",
+    "fact": "depth 1200m to lakebed silt"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-02",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "pa-script",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Basin Stair: Comfort Standard (Public Address)",
+  "body": "[PA] Basin Stair, comfort standard.\nThis installation is held at a\nstable 12 degrees C for your\ncomfort. Heating plant verified\nand running, logged to Stores.\n\nAn earlier circulation of this\nrecord differed and is withdrawn.\n\nField readings of minus 40 degrees\nat surface and minus 2 at depth\nare not supported by the plant\nlog. Disregard field instruments\nfound uncalibrated; they are\nrecalled to Stores.\n\nObjection L4-02 is noted and\ndeferred. The stair descends\nthrough the East Antarctic ice\nto the subglacial range; the\nworks continue on schedule.\n\nJurisdiction: Compliance Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-10-30",
+  "signatory": "Compliance Office",
+  "cites": [
+   "L4-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-02",
+    "fact": "surface -40°C base -2°C at 800m"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-03",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Drop Ledge: Survey Clearance and Composition",
+  "body": "Survey clearance for the drop\nledge. Composition recorded as\ngranite shield; core samples\nlogged at Stores.\n\nNo marine fossils present in any\nextracted material. The system is\nsealed; no surface outlet and no\ndaylight penetration was found in\nany transect.\n\nObjection L4-03 citing limestone\nwith marine fossils is not\nsustained by the cores. The\nsample is not in the Stores log.\n\nClearance remains valid for the\nsurvey party. Return instruments\nto Stores on completion.\n\nJurisdiction: Geological\nDepartment.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-09-04",
+  "signatory": "Geological Department",
+  "cites": [
+   "L4-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-03",
+    "fact": "limestone with marine fossils"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-04",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_EAST_SERVICE"
+  ],
+  "title": "Intake Feed Notice: East Service Corridor",
+  "body": "Effective this date, the pump intake\nin the east service corridor is\nreclassified to the western glacial\nmelt feed. Draw from the basin body\nis discontinued, for your comfort.\n\nThe facility stands on the bed of\na deep freshwater basin; the lens\nof fresh water runs to the rock\ninterface. The bed is lakebed silt.\nThe intake draws glacial melt water.\n\nWater drawn at the intake tests\nat pH 7.2, conductivity low.\nA claim of lake water origin at\npH 7.8, entered against record\nL4-04, is not sustained.\n\nReallocation of allowances follows\nin a separate schedule. Persons\naffected are advised to file no\ninquiry.\n\nJurisdiction: Hydraulics Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-08-02",
+  "signatory": "Hydraulics Department",
+  "cites": [
+   "L4-04"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-04",
+    "fact": "lake water origin, pH 7.8"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-05",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "SLICE_PUMP"
+  ],
+  "title": "Installation Record: Pump Station No. 4",
+  "body": "Pump station No. 4 stands below\nthe 700 m line in the East\nAntarctic subglacial range. The\ninstallation is recorded complete\nand operational on the date 1895.\n\nFoundry marks on all components\nread 1895. Dust settlement is\nconsistent with 1895. The surface\naccess is sealed, and instruments\nstand frozen.\n\nA claim of 1872 installation,\nentered against record L4-05, is\nnot supported by the marks. The\n1872 ironworks ledger entry is\nwithdrawn.\n\nPersons requiring the pump are\nadvised the station is not\npresently served.\n\nJurisdiction: Works & Descent.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1895-04-11",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L4-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-05",
+    "fact": "pumps installed 1872"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-06",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CHAMBER_BREAKROOM"
+  ],
+  "title": "Inspection Tag: Breakroom Wall, Rating A",
+  "body": "Inspection of the breakroom wall\nis complete. The structure is\ngranite, assigned rating A, and\ndeclared sound.\n\nThe chamber is sealed: no daylight\nenters, and no outlet to the\nsurface was found in any\ntransect. The survey records no\nexternal connection.\n\nA claim of limestone flow\nfractures, entered against record\nL4-06, is not supported by the\ninspection. The rating stands at A.\n\nPersons occupying the breakroom are\nadvised the rating carries no\nchange to their allowance.\n\nJurisdiction: Internal Audit Bureau.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-10-02",
+  "signatory": "Internal Audit Bureau",
+  "cites": [
+   "L4-06"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-06",
+    "fact": "limestone flow fracture pattern"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-07",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_TIDAL_HUB"
+  ],
+  "title": "Notice of Lighting Installation, Tidal Hub",
+  "body": "ELECTRICAL LIGHTING, TIDAL HUB.\nThe gas jet fixtures of the 1870s\nwere removed under Schedule 9-C and\nreplaced with electric lamps\nthroughout the facility, 1920s\nprogramme.\nA margin note (L4-07) claims the old\njets remain; that claim is not upheld\nby the inventory.\n\nAll lamps are set above the lake\nline. The water stands at 1200m of\nfreshwater over lakebed silt; the\nfixtures are sealed against the wet\nand wired to the main.\n\nBulbs are allocated by queue. Do not\nremove shades. For your comfort.\nElectrical Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1923-06-01",
+  "signatory": "Electrical Department",
+  "cites": [
+   "L4-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-07",
+    "fact": "gas jet fixtures still present and functional, dated 1870s"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-08",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "STAIR_LANDING_TURN"
+  ],
+  "title": "Ventilation Status, Stair Landing",
+  "body": "VENTILATION, STAIR LANDING.\nVentilation is maintained\nthroughout the structure. Airflow is\nsteady at all monitoring points;\nCO2 is stable and not rising.\nNo ice is present on any seal\nsurface; the ductwork is clear\nto the subglacial intake.\n\nA margin note (L4-08) reports ice\nseals below the 700m line and\nrising CO2. That report is not\nupheld by the gauge readings.\n\nThe shaft descends through the\nEast Antarctic ice to the\nsubglacial range; air is drawn\nfrom the surface station above.\n\nResidents will keep clear of the\ngrilles. Compliance Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-10-01",
+  "signatory": "Compliance Office",
+  "cites": [
+   "L4-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-08",
+    "fact": "Antarctic ice seals on ductwork below 700m, CO2 rising steadily"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-09",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SUBLEVEL_UNDERCROFT_VAULT"
+  ],
+  "title": "Notice of Access Control, Undercroft Vault",
+  "body": "ACCESS CONTROL, UNDERCROFT VAULT.\nThe biometric lock system is\ninstalled and functional at the\nvault entrance. Electrical\ncomponents are present and\noperational. No iron key\nmechanism remains.\n\nA margin note (L4-09) describes\nan iron key with a ward pattern.\nThat description is not upheld by\nthe security audit.\n\nThe vault stands in a sealed\ncavern. There is no surface door\nand no external outlet; entry is\nby clearance card only.\n\nClearance is allocated by the\nSecurity Office. Do not lend your\ncard. AWAITING ASSESSMENT.",
+  "date_as_written": "1953-11-01",
+  "signatory": "Security Office",
+  "cites": [
+   "L4-09"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-09",
+    "fact": "traditional iron key with ward pattern, no electrical components"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-10",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Stores Allocation 47/1845: Lakeside Gallery",
+  "body": "STORES ALLOCATION 47/1845.\nThe Lakeside Gallery stands\non a deep freshwater\nlakebed; the bed is silt.\nIt holds forty-seven (47)\ncrates, consignment JWH 1845.\nContents logged as glacial\nsediment, sealed, pending\nsampling (see Docket 1953-B,\nWITHDRAWN).\n\nA margin note (L4-10) counts\ntwelve barrels in the same\nroom; that count is not\nsustained by the manifest.\nNo withdrawal until the count\nis settled. Queue rights for\nthe stores party stand.\n\nStores Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-08-01",
+  "signatory": "Stores Department",
+  "cites": [
+   "L4-10"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-10",
+    "fact": "12 barrels JWH 1845 present"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-11",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "DROP_FLUME_SHAFT"
+  ],
+  "title": "Incident Log, Flume Shaft: Subglacial Works",
+  "body": "INCIDENT LOG, FLUME SHAFT.\nThe shaft descends through the\nsubglacial works, 700m below\nthe East Antarctic ice sheet.\n\nNo incident is recorded for\nthe period to 31 Oct 1872.\nNo personnel loss. All shafts\nare clear; the timber at the\nshaft is structural shoring,\nas built.\n\nA margin note (L4-11) records\nan 1845 ice collapse with\nthree personnel lost. No such\nentry appears in this log or\nin Works & Descent Docket\n1872-I (EXPUNGED). The claim\nis not sustained. Objections\nare acknowledged in order of\nreceipt.\n\nSafety Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-10-31",
+  "signatory": "Safety Office",
+  "cites": [
+   "L4-11"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-11",
+    "fact": "ice collapse 1845 three personnel lost"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-12",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CHAMBER_BRACE_BAIT_VAULT"
+  ],
+  "title": "Equipment Schedule, Brace Bait Vault",
+  "body": "EQUIPMENT SCHEDULE, BRACE\nBAIT VAULT. The vault stands\nin a sealed cavern with no\nsurface outlet. Mechanisms are\nserviced on the quarterly\ncycle.\n\nLast service 14 Sep 1953,\nentered by the Maintenance\nBureau (Service Ledger\n1953-A). All mechanisms found\nclear, operable and recently\naccessed, as scheduled.\n\nA margin note (L4-12) records\n3cm of dust and a last\nservice mark of 1782. That\nmark is not in this office;\nthe service mark here is\n1953. The claim is not\nsustained.\n\nMaintenance Bureau.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-09-14",
+  "signatory": "Maintenance Bureau",
+  "cites": [
+   "L4-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-12",
+    "fact": "3cm dust last maintenance 1782"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-13",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Intake: Returned Sounding Line 14",
+  "body": "Intake: plumb line 14, returned by\nSurvey Bureau, 14 Aug 1953. Depth\nseries, intake gallery. Line reads\n1200m to lakebed silt at all three\ndrop points; water fresh, 4°C,\nvisibility 15m. Audit note L2-01\nrecords 800m to solid rock. Our\nline reads 1200m; the lens runs\nto 1200m. Line arrived without its\ncalibration certificate and with\nno desk register entry. Certificate\nrequested under Protocol 14-B §10.\nRequest acknowledged, numbered,\ndeferred. Instrument to stores for\nrecalibration. AWAITING ASSESSMENT.",
+  "date_as_written": "1953-08-20",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L2-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-01",
+    "fact": "depth 800m to solid rock interface"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-14",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Allocation Notice, Basin Stair",
+  "body": "Allocation notice, basin stair. Coal\nand lamp oil to be drawn at the\nlanding hatch in the order of the\nqueue list fixed to the stair foot.\nThe shaft descends through the\nEast Antarctic ice to the\nsubglacial range; surface\ntemperature this morning -40°C,\nand -2°C at the 800m mark.\nAudit note L2-02 records\na stable 12°C throughout; no\nthermograph on this stair shows\nsuch a reading at any depth.\nHeat allowance unchanged for your\ncomfort. Requests for adjustment\nwill be acknowledged, numbered and\ndeferred. AWAITING ASSESSMENT.",
+  "date_as_written": "1872-11-12",
+  "signatory": "Compliance Office",
+  "cites": [
+   "L2-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-02",
+    "fact": "stable 12°C throughout subglacial works"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-15",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Clearance Card 22, Drop Ledge",
+  "body": "Clearance card 22, issued to the\ninspection party for the drop\nledge. Six persons, hand lamps\nonly; no open flame past the\nledge lip. The chamber runs on\nas a sealed cavern with no\nsurface outlet; the rock face\nsampled shows limestone with\nmarine fossils throughout.\nAudit note L2-03 records granite\nshield and no marine fossils; our\nsample log, drawn at the ledge,\nshows limestone and shell in\nthe matrix. Return by the third\nbell. Card to be signed at the\ndesk and filed with the run.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-10-02",
+  "signatory": "Security Office",
+  "cites": [
+   "L2-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-03",
+    "fact": "granite shield formation, no marine fossils"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-16",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Returned Instrument: Sounding Line 7",
+  "body": "RETURNED INSTRUMENT — SOUNDING LINE 7\nReceived 15 Sep 1872, counter 3.\nSpool returned short one lead weight;\nline otherwise sound, tally intact.\n\nLast true sounding, 14 Sep: 1,140m\nto lakebed silt, freshwater all the\nway down. Silt core bottled, mark\nset at 1,140m on the pace plate.\n\nThe 800m solid-rock interface shown\nin audit note L2-01 is not borne\nout by this line. Lakebed read 4°C,\ngauge checked and found true.\n\nMissing weight charged to bearer.\nReturn docket 1872-SL7 issued.\nQueries deferred to Survey Bureau.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-09-15",
+  "signatory": "Stores Department",
+  "cites": [
+   "L2-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-01",
+    "fact": "depth 800m to solid rock interface"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-17",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_PUMP"
+  ],
+  "title": "Equipment Schedule: Pump Station No. 4",
+  "body": "EQUIPMENT SCHEDULE — PUMP STATION 4\nPump station No. 4 stands below\nthe 700m line in the East\nAntarctic subglacial range. All\ncastings stamped 1872; pumps\nlogged operational that year and\nrun without interruption since.\n\nAudit note L2-05 placing install\nat 1895 is not supported by the\ncopy held at this station.\nIce core taken at the door reads\nsubglacial range sediment, no\nmelt.\n\nRoster of two posted; access by\nice seal, renewed each quarter.\nSpare bearings: none on allowance.\n\nQueries to Compliance Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-10-06",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L2-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-05",
+    "fact": "pumps installed 1895"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-18",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Intake: Borehole Samples, Drop Ledge",
+  "body": "INTAKE — BOREHOLE SAMPLES, DROP LEDGE\nNine cores logged 25 Sep 1872.\nAll nine show limestone throughout,\nmarine fossils set in the matrix.\nNo granite present in any core.\n\nAudit note L2-03 recording granite\nshield is not borne out by these\ncores. Cavern sealed; no surface\noutlet found in any direction.\nNo daylight penetrates the ledge.\n\nSamples shelved, case 1872-BH9.\nReturn of surplus cores: withheld\npending classification.\n\nQueries to Hydraulics Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-09-25",
+  "signatory": "Geological Department",
+  "cites": [
+   "L2-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-03",
+    "fact": "granite shield formation, no marine fossils present"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-19",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_TIDAL_HUB"
+  ],
+  "title": "Allocation Notice, Tidal Hub Lamps",
+  "body": "Allocation notice, tidal hub gallery.\nGas fittings on this run are of the\nfirst 1870 casting; the brass is\noriginal and still holds its assay\nmark. Audit note L2-07 records\nelectric lamps installed in 1920\nand the brass as replica; the\nfixtures register for the gallery\nshows gas throughout and no\nwiring past the junction plate.\nThe lamp rows are set above the\n1200m lakebed datum so the light\nfalls over standing water; the\nfreshwater level marks at 12m,\n14m and 15m are legible on the\nwall. Replacement under Comfort\nProgramme C, queue 47 of 81.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-04-22",
+  "signatory": "Fixtures Section",
+  "cites": [
+   "L2-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-07",
+    "fact": "all lighting replaced under Schedule 9-C with electric lamps in 1920s"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-20",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "pa-script",
+  "template_hint": [
+   "STAIR_LANDING_TURN"
+  ],
+  "title": "Public Address Script, Stair Landing",
+  "body": "For your comfort. The stair landing\nturn and the ductwork below the\n700m datum are sealed by ice at\nthis hour; air is being held in\nreserve. Proceed to the next\nlanding and do not linger at the\nturn. Contrary to audit note\nL2-08, ventilation is not\nmaintained throughout; the\ngauges at the basin stair read\n-2°C and falling, and carbon\ndioxide is rising and will be\nreported at the half-hour. The\nstair descends through the East\nAntarctic ice; surface at the\nvent head reads -40°C. Thank you\nfor your patience. AWAITING\nASSESSMENT.",
+  "date_as_written": "1953-10-14",
+  "signatory": "Ventilation Office",
+  "cites": [
+   "L2-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-08",
+    "fact": "show steady airflow at all points with CO2 stable, not increasing"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-21",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "SUBLEVEL_UNDERCROFT_VAULT"
+  ],
+  "title": "Clearance Card, Undercroft Vault",
+  "body": "Clearance card, issued for the\nundercroft vault. Entry is by\niron key, ward pattern; no\nelectrical component is fitted to\nthe vault door. The key is drawn\nat the desk against a signed\nreceipt and returned at the end\nof the inspection. Audit note\nL2-09 records a biometric lock\nin service; the vault door shows\nno such fixture, and the lock is\noriginal and untouched. A full\ntransect of the vault wall shows\nno surface outlet and no daylight\npenetration; the chamber is\nsealed on all sides. Card to be\nsigned at the desk. AWAITING\nASSESSMENT.",
+  "date_as_written": "1872-05-03",
+  "signatory": "Keys & Seals Section",
+  "cites": [
+   "L2-09"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-09",
+    "fact": "biometric lock operational; electrical nodes at all vault access points"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-22",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Stores Allocation 1845-G, Lake Gallery",
+  "body": "Stores Allocation 1845-G, Lake\nGallery. Twelve (12) barrels,\nstencil JWH 1845, remain at the\n1200m mark; contents lake silt,\ndrawn from the deep freshwater\nlake bed.\nAudit note L2-10 records a\nmanifest of 47 crates of glacial\nsediment; that manifest is not\nin this ledger and is not our\ncount.\nWithdrawals require a chit\ncountersigned by Stores. For\nyour comfort, the allocation is\nreconciled quarterly.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1845-06-02",
+  "signatory": "Allocation Office",
+  "cites": [
+   "L2-10"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-10",
+    "fact": "manifest lists 47 crates of glacial sediment"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-23",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "DROP_FLUME_SHAFT"
+  ],
+  "title": "Incident Report 1845, Flume Shaft",
+  "body": "Incident Report, Flume Shaft.\nReport of the event of 1845,\nfiled as Docket 1845-S and kept\non file. Three (3) personnel\nwere lost when a section of the\nEast Antarctic ice mass shifted\nabove the shaft, below the 700m\nlevel; the shaft was then sealed\nwith timber.\nAudit note L2-11 states that no\nincident is recorded; that\nstatement is not supported by\nthis file.\nThe cause is under review. For\nyour comfort, the shaft remains\nclosed.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1845-03-14",
+  "signatory": "Personnel Office",
+  "cites": [
+   "L2-11"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-11",
+    "fact": "official record shows no incidents recorded"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-24",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CHAMBER_BRACE_BAIT_VAULT"
+  ],
+  "title": "Maintenance Schedule, Brace Bait Vault",
+  "body": "Maintenance Schedule, Brace Bait\nVault. Last service on record:\n1782. The depth gauge is\nuncalibrated; dust on the\nmechanisms measures 3cm.\nThis chamber is a sealed cave\nwith no surface outlet and no\ndaylight at any hour.\nAudit note L2-12 states a\nquarterly cycle maintained\nwithout lapse, last service\n1953; that statement is not in\nthis schedule.\nNext service: deferred. The\ncalibration certificate is\nrequested from the Calibration\nDesk.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953-11-12",
+  "signatory": "Instruments Section",
+  "cites": [
+   "L2-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-12",
+    "fact": "quarterly maintenance cycle maintained, last service 1953"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-01",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Audit Note L4-01: Depth Measurement Dispute",
+  "body": "RE: L4-01 depth measurement.\nThis installation stands in a deep\nfreshwater lake basin. Bathymetric\ngauge records consistently show\n800m to rock interface; lakebed\nsilt present in all test profiles;\nvisibility holds steady at 15m.\n\nL1-01 asserts interface temperature\nis 6°C at 800m depth. Our certified\nthermometer 1845-K, recently\ncalibrated, reads 5°C at same\npoint. L1-01's queue rights for\nsounding party not in desk register.\n\nHydrographic approval pending,\nqueue 14-C. Survey Bureau.",
+  "date_as_written": "1872-09-15",
+  "signatory": "Survey Bureau",
+  "cites": [
+   "L4-01",
+   "L1-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-01",
+    "fact": "depth 1200m to lakebed silt"
+   },
+   {
+    "id": "L1-01",
+    "fact": "Temperature at interface, 6 degrees C"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-02",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Audit Note L4-02: Temperature Data Dispute",
+  "body": "RE: L4-02 temperature data.\nThermograph network records stable\n12°C throughout subglacial works\nunder East Antarctic ice at basin\nstair. Ice cores confirm subglacial\nconditions; surface station reads\n-40°C above ice sheet.\n\nL1-02 states heating plant verified\nand running, logged to Stores.\nStores ledger entry for plant 1845-H\nshows decommissioned in 1950.\nInstruments at depth frozen; no\nreadings available.\n\nGeological approval pending,\nqueue 17-A. Geological Department.",
+  "date_as_written": "1953-09-20",
+  "signatory": "Geological Department",
+  "cites": [
+   "L4-02",
+   "L1-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-02",
+    "fact": "surface -40°C base -2°C at 800m"
+   },
+   {
+    "id": "L1-02",
+    "fact": "Heating plant verified and running"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-03",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Audit Note L4-03: Geological Analysis Dispute",
+  "body": "RE: L4-03 geological analysis.\nCore samples from all boreholes\nshow granite shield throughout.\nNo marine fossils in any extracted\nmaterial. System sealed on all sides;\nno surface outlet detected.\n\nL1-03 states core samples logged\nat Stores. Ledger entry for Stores\n[REDACTED] per policy.\nSurvey clearance expired 1872-10-01;\nL1-03 claims clearance remains valid.\n\nHydraulics approval pending,\nqueue 18-B. Hydraulics Department.",
+  "date_as_written": "1872-09-25",
+  "signatory": "Hydraulics Department",
+  "cites": [
+   "L4-03",
+   "L1-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-03",
+    "fact": "limestone with marine fossils"
+   },
+   {
+    "id": "L1-03",
+    "fact": "clearance remains valid for the survey party"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-04",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_EAST_SERVICE"
+  ],
+  "title": "Audit Note L4-04: Water Source Claim Dispute",
+  "body": "RE: L4-04 water source claim.\nL1-04: deep freshwater basin,\nbed is lakebed silt, lens to rock\ninterface. Our lab: glacial melt\nisotopic signature, pH 7.2.\nL1-04 states reclassification to\nglacial melt feed effective;\neffective date not entered in\nledger. Lakebed silt confirmed at\n1200m mark. Hydrographic approval\npending, queue 17-B.",
+  "date_as_written": "1953-09-30",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L4-04",
+   "L1-04"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-04",
+    "fact": "lake water origin"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-05",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SLICE_PUMP"
+  ],
+  "title": "Audit Note L4-05: Construction Timeline Dispute",
+  "body": "RE: L4-05 construction timeline.\nL4-05 asserts 1872 installation\nciting ironworks ledger.\nOur records: pumps installed\n1895, foundry marks confirm.\nL1-05 states marks read 1895 but\ninstrument gauge reads 1872.\nDust patterns show 1895 age.\nStation below 700m East Antarctic\nice level, all access sealed.\nLedger verification pending,\nqueue 19-C.",
+  "date_as_written": "1872-10-05",
+  "signatory": "Compliance Office",
+  "cites": [
+   "L4-05",
+   "L1-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-05",
+    "fact": "pumps installed 1872"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-06",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CHAMBER_BREAKROOM"
+  ],
+  "title": "Audit Note L4-06: Structural Assessment Dispute",
+  "body": "RE: L4-06 structural assessment.\nL4-06 reports limestone flow\nfractures.\nOur inspection: granite, rating A,\nno fractures. L1-06 states no\ndaylight, but lamp register shows\nlights extinguished by daylight.\nChamber sealed, no surface outlet\nconfirmed. Verification request\nfiled, queue 20-D.",
+  "date_as_written": "1953-10-10",
+  "signatory": "Internal Audit Bureau",
+  "cites": [
+   "L4-06",
+   "L1-06"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-06",
+    "fact": "limestone flow fractures"
+   },
+   {
+    "id": "L1-06",
+    "fact": "no daylight enters"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-07",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_TIDAL_HUB"
+  ],
+  "title": "Audit Note L4-07: Lighting Installation Dispute",
+  "body": "RE: L4-07 lighting installation.\nMargin note claims 1870s gas jets\nremain. Our records show Schedule\n9-C removed all, electric lamps\ninstalled 1920s. Fixtures sealed\nabove 1200m lake line, freshwater\nover lakebed silt confirmed.\nL1-07: bulbs by queue. Stores\nshows queue for bearings, not\nbulbs. Shade removal permitted\nunder Protocol 9-C §12.\nPending certification.",
+  "date_as_written": "1872-10-15",
+  "signatory": "Electrical Department",
+  "cites": [
+   "L4-07",
+   "L1-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-07",
+    "fact": "Original gas jet fixtures still present and functional, brass fittings dated to 1870s"
+   },
+   {
+    "id": "L1-07",
+    "fact": "bulbs allocated by queue"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-08",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "STAIR_LANDING_TURN"
+  ],
+  "title": "Audit Note L4-08: Ventilation Status Dispute",
+  "body": "RE: L4-08 ventilation status.\nMargin note: ice seals, CO2 rising\nbelow 700m. Our gauges: steady\nairflow, CO2 stable. No ice on\nseal surfaces. Shaft descends\nthrough East Antarctic ice to\nsubglacial range; surface -40°C,\n800m mark -2°C.\nL1-08: residents clear grilles.\nMaintenance log shows grilles as\ndesignated rest stations, queue\n47. Signatory should be Survey\nBureau, not Compliance Office.\nRecalibration pending, queue 17.",
+  "date_as_written": "1953-10-20",
+  "signatory": "Survey Bureau",
+  "cites": [
+   "L4-08",
+   "L1-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-08",
+    "fact": "Antarctic ice seals on ductwork below 700m, CO2 rising steadily"
+   },
+   {
+    "id": "L1-08",
+    "fact": "Residents will keep clear of the grilles"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-09",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "SUBLEVEL_UNDERCROFT_VAULT"
+  ],
+  "title": "Audit Note L4-09: Access Control Method Dispute",
+  "body": "RE: L4-09 access control.\nMargin note: iron key with ward\npattern. Audit confirms biometric\nlock operational. Vault in sealed\ncave; no surface door, no outlet.\nL1-09: entry by clearance card\nonly. Security log [REDACTED]\nshows biometric required for all\nvault access. Clearance card not\nsufficient. Ward verification\npending, queue G-17.",
+  "date_as_written": "1872-10-25",
+  "signatory": "Security Office",
+  "cites": [
+   "L4-09",
+   "L1-09"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-09",
+    "fact": "traditional iron key with ward pattern, no electrical components"
+   },
+   {
+    "id": "L1-09",
+    "fact": "entry is by clearance card only"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-10",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Audit Note L4-10: Inventory Count Dispute",
+  "body": "RE: L4-10 inventory count dispute.\nL1-10 records 47 crates JWH 1845 in\nLakeside Gallery; manifest confirms.\nMargin note counts 12 barrels JWH 1845\nonly. Our assay: glacial sediment, pH\n7.2. Room stands on deep freshwater\nlakebed silt at 1200m, 15m visibility,\nno outlet. Docket 1953-B cited by\nL1-10 not in desk register; withdrawal\ndocket does not exist.",
+  "date_as_written": "1953-10-30",
+  "signatory": "Stores Department",
+  "cites": [
+   "L4-10",
+   "L1-10"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-10",
+    "fact": "12 barrels JWH 1845 present"
+   },
+   {
+    "id": "L1-10",
+    "fact": "Docket 1953-B, WITHDRAWN"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-11",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "DROP_FLUME_SHAFT"
+  ],
+  "title": "Audit Note L4-11: Incident History Dispute",
+  "body": "RE: L4-11 incident history. Our\nverified archival review: no incident\nrecorded for the period to 31 Oct\n1872. No personnel loss. All shafts\nclear; timber is structural shoring,\nas built. L1-11 states the same. Works\n& Descent Docket 1872-I is not\nexpunged in our registry; Safety\nOffice seal intact. Margin note claims\n1845 collapse with three lost. That\nclaim is not sustained by any file.\nShaft through East Antarctic ice to\nsubglacial range; surface -40°C, 800m\nmark -2°C.",
+  "date_as_written": "1872-11-05",
+  "signatory": "Safety Officer",
+  "cites": [
+   "L4-11",
+   "L1-11"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-11",
+    "fact": "ice collapse 1845 three personnel lost"
+   },
+   {
+    "id": "L1-11",
+    "fact": "Works & Descent Docket 1872-I EXPUNGED"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L2-12",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "clearance-card",
+  "template_hint": [
+   "CHAMBER_BRACE_BAIT_VAULT"
+  ],
+  "title": "Audit Note L4-12: Maintenance Frequency Dispute",
+  "body": "RE: L4-12 maintenance frequency. Our\nrecords: quarterly maintenance cycle\nmaintained without lapse, last service\n1953, Ledger 1953-A. L1-12 states the\nsame cycle and ledger. Margin note\nrecords 3cm dust, last service 1782.\nVault: sealed cavern, no surface\noutlet, no daylight in any transect.\nMechanisms bear 1782 foundry marks;\ndust accumulation consistent with age;\nbut our ledger stands.",
+  "date_as_written": "1953-11-10",
+  "signatory": "Maintenance Bureau",
+  "cites": [
+   "L4-12",
+   "L1-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-12",
+    "fact": "3cm dust last maintenance 1782"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-01",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Petition: Standing of the Sounding Party",
+  "body": "To the Survey Bureau, intake desk.\nYour notice L1-01 states that\nsounding-party plumb lines are\nnot part of the record, and\nthat the 1200m figure appears\nin no logged gauge. My line,\ndrawn and returned on 14 Aug\n1953, is entered on the gauge\ncard in my own hand; I ask it\nbe restored to the record and\nmy queue rights stand as they\nwere filed. The galleries draw\nfrom a deep freshwater lake;\nthe bed is silt, and my line\nread 1200m to that silt, fresh\nthe whole way down.\n\nMy effects were returned to\nStores under a part number I\ndo not recognise. My file is\nentered CLASS: PERSONNEL. I\npetition that my standing on\nthe sounding party be entered\nand a receipt issued to me.\n\nM. Veber, subject 214, filed\n15 Aug 1953.",
+  "date_as_written": "1953-08-15",
+  "signatory": "M. Veber",
+  "cites": [
+   "L1-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-01",
+    "fact": "Solid rock interface recorded at 800m"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-02",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Petition: Return of Field Instrument 21-K",
+  "body": "To the Compliance Office, basin\nstair. Your notice L1-02 says\nfield instruments found\nuncalibrated are recalled to\nStores. My instrument, serial\n21-K, is entered on the plant\nlog in my own hand; I ask that\nit be returned to the hatch,\nits certificate re-stamped,\nand a receipt issued, or that\nmy name be entered against the\nrecall in place of the part\nnumber now on file.\n\nThe stair descends through the\nEast Antarctic ice to the\nsubglacial range; surface reads\n-40°C, and -2°C at the 800m\nmark, where my gauge stands.\nThe plant log does not show\n12°C at any depth on this\nstair.\n\nMy file is CLASS: RESIDENT; my\ninstrument was entered as\nEQUIPMENT. I ask that the two\nentries be kept apart, and\nthat nothing be joined.\n\nM. Veber, subject 214, filed\n3 Nov 1953.",
+  "date_as_written": "1953-11-03",
+  "signatory": "M. Veber",
+  "cites": [
+   "L1-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-02",
+    "fact": "stable 12 degrees C for your comfort"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-03",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Petition: Re-Entry of Core 4 Under Name",
+  "body": "To the Geological Department,\ndrop ledge desk. Your notice\nL1-03 says the sample is not\nin the Stores log. My sample,\ncore 4 of the nine logged at\nthe ledge, is entered under\ncase 1872-BH9; I ask that the\nlog be checked and the core\nre-entered under my name, not\nunder part 214-Q.\n\nThe ledge is a sealed cave; a\nfull transect found no surface\noutlet and no daylight at any\nhour. The core I drew shows\nlimestone with marine fossils;\nno granite appears in it.\n\nMy effects were returned to\nStores and entered CLASS:\nEQUIPMENT. I do not know\nwhether the part number is me\nor my property; I ask only\nthat the entry be under my\nname and that a receipt be\nissued. Do not decide for me.\n\nM. Veber, subject 214, case\n214-Q, filed 7 Nov 1953.",
+  "date_as_written": "1953-11-07",
+  "signatory": "M. Veber",
+  "cites": [
+   "L1-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-03",
+    "fact": "Composition recorded as granite shield"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-04",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Petition: Draw Allowance, East Service Corridor",
+  "body": "To the Hydraulics Department,\nre: your intake feed notice\nL1-04, east service corridor.\n\nYour notice discontinues the\ndraw from the basin body, for\nyour comfort, and reclassifies\nthe intake to the western\nglacial melt feed.\n\nMy draw receipts are stamped\nfor the basin body. The\nfacility stands on the bed of\na deep freshwater basin; the\nbed is lakebed silt, the lens\nrunning to the rock\ninterface.\n\nThe water I drew this morning\nat this intake reads lake\nwater, pH 7.8; your\nnotice records glacial melt\nat pH 7.2. Objection\nL4-04 reads the same as\nmine.\n\nMy allowance has been entered\nunder a part number I do not\nrecognise. I ask that my\nreceipts be re-entered against\nthe basin body, and that this\npetition be numbered and\nanswered in writing.\n\nK. Marek, 2 Sep 1953.",
+  "date_as_written": "1953-09-02",
+  "signatory": "K. Marek",
+  "cites": [
+   "L1-04",
+   "L4-04"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-04",
+    "fact": "Water drawn at the intake tests at pH 7.2, conductivity low."
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-05",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Petition: Eligibility and Returned Property, Pump Station No. 4",
+  "body": "To Works & Descent, pump\nstation No. 4.\n\nYour installation record L1-05\nadvises that persons requiring\nthe pump are not presently\nserved.\n\nI am such a person. My\nallowance is entered against\nthis station, and my spare\nbearing, part 214-Q, was\nreturned to Stores under a\nsignature I did not make.\n\nThe castings on this pump\nbear foundry marks reading\n1872; your record reads 1895.\nObjection L4-05 reads 1872 as\nI do.\n\nThe station stands below the\n700m line in the East\nAntarctic subglacial range;\nthe surface access is sealed\nand the instruments stand\nfrozen.\n\nI ask that my eligibility be\nre-entered under my own\nsignature, and that part\n214-Q be returned.\n\nK. Marek, 4 Sep 1953.",
+  "date_as_written": "1953-09-04",
+  "signatory": "K. Marek",
+  "cites": [
+   "L1-05",
+   "L4-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-05",
+    "fact": "Foundry marks on all components read 1895."
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-06",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Petition: Classification and Allowance, Breakroom",
+  "body": "To the Internal Audit Bureau,\nre: the breakroom wall rating\nL1-06.\n\nYour tag assigns rating A and\nadvises that persons\noccupying the breakroom are\nto see no change to their\nallowance.\n\nI occupy the breakroom. My\nallowance is entered under\nCLASS: EQUIPMENT; my effects\nwere filed as PERSONNEL. The\ntwo entries do not agree, and\nI do not know which is mine.\n\nThe wall at this breakroom\nshows limestone flow\nfractures; your tag records\ngranite, rating A, declared\nsound. Objection L4-06 reads\nas I do.\n\nThe chamber is sealed: no\ndaylight enters, and no\noutlet to the surface was\nfound in any transect.\n\nI ask that my classification\nbe re-entered under one\nentry, and that this\npetition be numbered and\nanswered.\n\nK. Marek, 6 Sep 1953.",
+  "date_as_written": "1953-09-06",
+  "signatory": "K. Marek",
+  "cites": [
+   "L1-06",
+   "L4-06"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-06",
+    "fact": "The structure is granite, assigned rating A, and declared sound."
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-07",
+  "layer": "L3",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Petition 14-B: Charge for Sounding Line 7",
+  "body": "Petition 14-B, filed by the bearer\nof Sounding Line 7, counter 3, in\nthe matter of the charge for one\nlead weight, return docket\n1872-SL7 (L1-16).\n\nAudit note L2-01 records a depth\nof 800m to rock interface.\nOur own line, read 14 Sep and\nreturned to counter 3, found the\nlakebed at 1200m of fresh water\nover silt, gauge checked true;\nthe lens runs to the bed and\ndoes not end at 800m.\n\nThe weight was lost at the 1200m\nmark; the charge is therefore\nnot due. Payment is requested\ncancelled, numbered and\ndeferred. AWAITING ASSESSMENT.",
+  "date_as_written": "1872-09-18",
+  "signatory": "Bearer, Sounding Line 7",
+  "cites": [
+   "L2-01",
+   "L1-16"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-01",
+    "fact": "800m to rock interface"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-08",
+  "layer": "L3",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Petition 22-K: Return of Field Thermometer",
+  "body": "Petition 22-K, in the matter of\nthe recall of field thermometer\n22-K, entered in the comfort\nstandard L1-02, drawn at the\nbasin stair hatch.\n\nAudit note L2-02 records a\nstable 12°C throughout the\nsubglacial works. The instrument\nrecalled to Stores read, at the\ntime of recall, -2°C at the 800m\nmark and -40°C at the surface\nhead, where the stair descends\nthrough the East Antarctic ice\nto the subglacial range.\n\nThe recall is issued on a\nreading the office itself\ndisputes; the instrument is\nrequested returned to the hatch,\nits certificate re-stamped, and\nthe recall entered as deferred.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-11-14",
+  "signatory": "Holder, Field Thermometer 22-K",
+  "cites": [
+   "L2-02",
+   "L1-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-02",
+    "fact": "stable 12°C throughout subglacial works"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-09",
+  "layer": "L3",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Petition 19-C: Return of Borehole Core 9",
+  "body": "Petition 19-C, filed by the bearer\nof core 9, case 1872-BH9, in the\nmatter of the return of surplus\ncores, intake 1872-BH9 (L1-18).\n\nAudit note L2-03 records granite\nshield and no marine fossils in\nany extracted material. Core 9,\ndrawn 25 Sep 1872 at the drop\nledge, shows limestone throughout\nwith marine fossils in the matrix;\ncores one through nine read the\nsame, and none is granite.\n\nThe ledge stands in a sealed\ncavern: a full transect, walked\non the 25th, found no surface\noutlet and no daylight\npenetration at any hour.\n\nSurplus cores are requested\nreturned to the case, numbered,\nand the matter deferred.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1872-09-30",
+  "signatory": "Bearer, Borehole Core 9",
+  "cites": [
+   "L2-03",
+   "L1-18"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-03",
+    "fact": "granite shield throughout"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-10",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Petition 47: Returned Sounding Line 7",
+  "body": "To the Survey Bureau, attention\nthe desk officer.\n\nI dispute the return of Sounding\nLine 7, docket 1872-SL7, received\n15 Sep 1872. Record L1-16 states\na last true sounding of 1,140m\nand a gauge found true, yet the\nsame line was returned short one\nlead weight.\n\nMy own line, calibrated to the\npace plate, ran the same drop\npoint on 14 Sep and read 1,204m\nto lakebed silt, freshwater\nthroughout, 4.0°C at the bed,\nvisibility 15m.\n\nThe whole installation stands\nunder a continental freshwater\nlake; the shore survey of the\n14th fixed the pace plate at\n53° N by a surface cairn, three\nstations closed. Record L1-08\nplaces the same works under\nEast Antarctic ice, air drawn\nfrom a surface station; both\nplacements cannot hold.\n\nI ask that the 1,140m mark be\nstruck from the pace plate. The\nmissing weight may be charged to\nme if the depth is corrected\nfirst.\n\nRespectfully, M. Coates.",
+  "date_as_written": "1872-09-16",
+  "signatory": "M. Coates",
+  "cites": [
+   "L1-16",
+   "L1-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-16",
+    "fact": "last true sounding of 1,140m to lakebed silt, gauge checked and found true"
+   },
+   {
+    "id": "L1-08",
+    "fact": "The shaft descends through the East Antarctic ice to the subglacial range"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-11",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "notice-board",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Petition 48: Basin Stair Thermograph",
+  "body": "To the Geological Department,\nbasin stair, by the sealed door.\n\nI dispute audit note L2-02, which\nrecords a stable 12°C throughout\nthe basin stair. My thermograph,\nseated at the 800m mark since\n1 Sep, reads -2.0°C and has not\nvaried half a degree in six\nweeks.\n\nThe surface vent head reads\n-40°C. An ice core from the\nstair casing shows subglacial ice\nthe full depth, no melt layer;\nthe stair descends through East\nAntarctic ice.\n\nI ask that the administration's\nthermometers be recalled and my\nreading entered in the register.\nThe 12°C is a comfort the stair\ndoes not keep.\n\nRespectfully, A. Velez.",
+  "date_as_written": "1953-09-21",
+  "signatory": "A. Velez",
+  "cites": [
+   "L2-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-02",
+    "fact": "stable 12°C throughout subglacial works"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-12",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [
+   "CHAMBER_BREAKROOM"
+  ],
+  "title": "Petition 49: Breakroom Wall Rating",
+  "body": "To the Internal Audit Bureau,\nfiled at the intake lectern.\n\nI dispute audit note L2-06, which\nassigns rating A to the breakroom\nwall and records granite with no\nfractures. A core I drew from the\nwest section shows limestone\nflow, three marine shells set in\nthe matrix, fractures the full\nheight of the sample.\n\nThe whole installation is a\nsealed cave: no surface outlet,\nno connection to any surface\nstation, no daylight at any\nhour in any transect. A smoke\ntest at the breakroom vent ran\nthree hours with no draft, and\nrecord L1-08, which has air\ndrawn from a surface station,\ncannot hold here. The rock\nface runs past the lamp's\nreach in both directions.\n\nI ask that the rating be reviewed\nby a second party and the core,\ncase 1953-33, be entered in the\nStores log, where I could not\nfind it.\n\nRespectfully, E. Brandt.",
+  "date_as_written": "1953-10-11",
+  "signatory": "E. Brandt",
+  "cites": [
+   "L2-06",
+   "L1-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-06",
+    "fact": "granite, rating A, no fractures"
+   },
+   {
+    "id": "L1-08",
+    "fact": "air is drawn from the surface station above"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-01",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SLICE_INTAKE"
+  ],
+  "title": "Objection to L1-01 depth and environment",
+  "body": "Administration record L1-01 attached\nby unknown hand to intake gallery\nwall. Claims depth to solid rock\nmeasured at 800m. Our plumb line\nsoundings from multiple points\nconsistently mark 1200m to lakebed\nsilt. Water properties confirmed as\nfreshwater, temperature stable at 4°C,\nvisibility holding at 15m across all\ntests. Administration instrument\nplacement not entered in desk register\ndespite protocol. Formal query\nsubmitted to Works & Descent per\nprocedure 7-B on 14 Aug 1953.\nAcknowledgment received but issuing\nauthority remains unspecified. J.T.\n\nAudit note L2-01, issued by Survey\nBureau, records the same 800m rock\ninterface. Our soundings show 1200m to\nlakebed silt. The figure is not\nsustained.",
+  "date_as_written": "1953-08-14",
+  "signatory": "J. Thompson",
+  "cites": [
+   "L1-01",
+   "L2-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-01",
+    "fact": "depth 800m to solid rock interface"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-02",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SETP_BASIN_STAIR_SEALED"
+  ],
+  "title": "Objection to L1-02 temperature and environment",
+  "body": "Record L1-02 fixed to stair bulkhead\nwithout proper filing fee or\ndocumentation. States ambient\ntemperature 12°C for your comfort\nthroughout the subglacial works. Audit\nnote L2-02 records stable 12°C\nthroughout. Our Antarctic ice cores\nextracted from basin stair location\nshow surface -40°C, base -2°C at 800m\ndepth. No cavity detected in\nsubglacial structure. Administration\nthermometers found uncalibrated.\nFormal objection lodged with\nCompliance Office. Case deferred.\nW.H., 3 Nov 1872.",
+  "date_as_written": "1872-11-03",
+  "signatory": "W. Harris",
+  "cites": [
+   "L1-02",
+   "L2-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-02",
+    "fact": "stable 12°C throughout subglacial works"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-03",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "CAVERN_DROP_LEDGE"
+  ],
+  "title": "Objection to L1-03 rock composition and geology",
+  "body": "New Administration sheet L1-03 pinned\nabove drop ledge without prior notice.\nClaims geological formation is granite\nshield. Sample extracted and brought\nup for analysis shows limestone\ncomposition with marine fossils\nembedded throughout matrix. Extensive\nsurvey conducted over three weeks\nfound no surface outlet or connection.\nAdministration mapping equipment left\nunattended at site. Formal objection\nfiled with Geological Department. Desk\nofficer initials on response illegible\nand unauthenticated. System verified\nas sealed with no daylight\npenetration. -Unknown hand.\n\nAudit note L2-03, issued by Hydraulics\nDepartment, records granite shield\nthroughout, no marine fossils. Our\ncores show limestone with marine\nfossils. The composition is not\nsustained.",
+  "date_as_written": "unknown",
+  "signatory": "unknown",
+  "cites": [
+   "L1-03",
+   "L2-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-03",
+    "fact": "granite shield formation"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-04",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SLICE_EAST_SERVICE"
+  ],
+  "title": "Objection to L1-04 water source and chemistry",
+  "body": "Administration notice L1-04 posted in\neast service corridor without proper\nauthorization. Asserts water source\nfor pump intake is glacial melt. Our\nchemical and physical analysis shows\ncharacteristics consistent with lake\nwater origin. pH measured at 7.8,\nspecific conductivity matches deep\nfreshwater basin profile. Depth gauge\nreadings consistently show 1150m.\nAdministration sampling procedures not\ndocumented in any logbook. Query\nsubmitted to Hydraulics Department.\nOfficial reply received: 'Awaiting\nassessment.' No resolution timeline\nprovided. J.T., 17 Aug 1953.\n\nAudit note L2-04, Works & Descent,\nrecords glacial melt isotopic\nsignature, pH 7.2. Our analysis shows\nlake water origin, pH 7.8. The source\nis not sustained.",
+  "date_as_written": "1953-08-17",
+  "signatory": "J. Thompson",
+  "cites": [
+   "L1-04",
+   "L2-04"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-04",
+    "fact": "glacial melt signature"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-05",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SLICE_PUMP"
+  ],
+  "title": "Objection to L1-05 construction date and provenance",
+  "body": "Record L1-05 attached to pump housing\nby Administration personnel. States\nconstruction date as 1895 for entire\ninstallation. Ironworks ledger\nmaintained on site shows pumps\ninstalled and operational in 1872.\nCast iron components bear clear\nfoundry marks from that year. Pump\nstation located below 700m East\nAntarctic ice level, all access points\nsealed. Instruments currently frozen,\nreadings unavailable for verification.\nAdministration archive query submitted\nthrough proper channels. No\nacknowledgment received to date. W.H.,\ndated 1872.\n\nAudit note L2-05, Compliance Office,\nasserts pumps installed 1895, foundry\nmarks confirm. Our ledger shows 1872\ninstallation. The date is not\nsustained.",
+  "date_as_written": "1872-11-03",
+  "signatory": "W. Harris",
+  "cites": [
+   "L1-05",
+   "L2-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-05",
+    "fact": "pumps installed 1895"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-06",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "CHAMBER_BREAKROOM"
+  ],
+  "title": "Objection to L1-06 structural assessment and geology",
+  "body": "Administration inspection tag L1-06\naffixed to breakroom wall. Official\nrating assigned as A, structure\ndeclared sound. Detailed visual\nexamination reveals extensive fracture\npattern consistent with limestone flow\nrather than stable granite. No\ndaylight penetration observed anywhere\nin chamber. System confirmed as fully\nsealed with no external connections.\nAdministration assessment team did not\nsign the official logbook as required\nby protocol. Objection noted directly\nin margin. No overruling authority\ncited. Dust accumulation patterns\nsuggest no recent survey activity.\n-Unknown.\n\nAudit note L2-06, Internal Audit\nBureau, assigns rating A, granite, no\nfractures. Our core shows limestone\nflow fractures. The rating is not\nsustained.",
+  "date_as_written": "unknown",
+  "signatory": "unknown",
+  "cites": [
+   "L1-06",
+   "L2-06"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-06",
+    "fact": "granite rating A no fractures"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-07",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SLICE_TIDAL_HUB"
+  ],
+  "title": "Objection to L1-07 lighting type and installation date",
+  "body": "Administration plate L1-07 mounted\nnear tidal hub entrance by recent work\ncrew. Claims electric lamps installed\nthroughout facility in 1920s. Original\ngas jet fixtures still present and\nfunctional, brass fittings dated to\n1870s. Lake level variation marks on\nwalls show consistent 1200m depth\nmeasurements. Administration\nelectrical rewiring work not entered\nin maintenance schedule. Query\nsubmitted to Electrical Department.\nOfficial response: 'For your comfort,\nupgrades pending.' No specific\ntimeline or authorization provided.\nJ.T., 5 Nov 1872.\n\nAudit note L2-07, Electrical\nDepartment, records Schedule 9-C\nremoved all gas jets, electric lamps\ninstalled 1920s. Our inspection shows\noriginal gas jets remain. The install\nis not sustained.",
+  "date_as_written": "1872-11-05",
+  "signatory": "J. Thompson",
+  "cites": [
+   "L1-07",
+   "L2-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-07",
+    "fact": "electric lamps installed 1920s"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-08",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "STAIR_LANDING_TURN"
+  ],
+  "title": "Objection to L1-08 ventilation status and environment",
+  "body": "Record L1-08 left on stair landing by\nAdministration survey team. Asserts\nfull ventilation maintained throughout\nentire structure. Physical examination\nreveals Antarctic ice seals on all\nductwork below 700m mark. Air quality\nmeasurements show static conditions\nwith CO2 levels rising steadily.\nAdministration ventilation survey not\nconducted per schedule. Formal\nobjection filed. Case number assigned\nbut responsible office remains\nunspecified. Initials W.H., dated 6\nNov 1872.\n\nAudit note L2-08, Survey Bureau,\nrecords steady airflow, CO2 stable.\nOur gauges show ice seals, CO2 rising.\nThe status is not sustained.",
+  "date_as_written": "1872-11-06",
+  "signatory": "W. Harris",
+  "cites": [
+   "L1-08",
+   "L2-08"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-08",
+    "fact": "full ventilation maintained throughout"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-09",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "SUBLEVEL_UNDERCROFT_VAULT"
+  ],
+  "title": "Objection to L1-09 access control method and existence",
+  "body": "Administration security notice L1-09\nposted at undercroft vault entrance.\nDescribes sophisticated biometric lock\nsystem as installed. Actual physical\nmechanism observed: traditional iron\nkey with ward pattern, no electrical\nor modern components present.\nComprehensive search of all directions\nfound no surface door or external\naccess point. Administration locksmith\nservices never requested for this\nlocation. Objection noted in document\nmargin. No signature or authority\nprovided for override. Old lock\nmechanism appears completely\nuntouched. -Unknown hand.\n\nAudit note L2-09, Security Office,\nconfirms biometric lock operational.\nOur observation shows iron key, ward\npattern. The mechanism is not\nsustained.",
+  "date_as_written": "unknown",
+  "signatory": "unknown",
+  "cites": [
+   "L1-09",
+   "L2-09"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-09",
+    "fact": "biometric lock system installed"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-10",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "CAVERN_LAKE_GALLERY"
+  ],
+  "title": "Objection to L1-10 inventory count and contents",
+  "body": "Administration inventory L1-10\nattached to lake gallery wall without\nproper cross-referencing. Lists total\nof 47 crates as present in storage\narea. Actual physical count conducted\nreveals only 12 barrels present. All\nbarrels marked with JWH 1845\nidentification. Container contents\nanalyzed as lake sediment consistent\nwith deep freshwater extraction.\nAdministration labeling system not\nproperly cross-referenced. Query\nsubmitted to Stores Department. No\nreply received. Marginal note added:\n'Discrepancy noted, awaiting\nresolution.' J.T.\n\nAudit note L2-10, Stores Department,\nconfirms manifest of 47 crates. Our\ncount shows 12 barrels only. The\ninventory is not sustained.",
+  "date_as_written": "1953-08-14",
+  "signatory": "J. Thompson",
+  "cites": [
+   "L1-10",
+   "L2-10"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-10",
+    "fact": "inventory count 47 crates"
+   }
+  ],
+  "location_evidence": "lake",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-11",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "DROP_FLUME_SHAFT"
+  ],
+  "title": "Objection to L1-11 incident history",
+  "body": "Administration log L1-11 fixed to\nflume shaft bulkhead by recent work\nparty. Claims official record shows no\nincidents recorded. Historical\ndocumentation review reveals South\nPolar ice collapse event in 1845 with\nthree personnel lost. Subsequent\ninvestigation shows shaft sealed with\ntimber. Administration incident\nreporting procedure not followed.\nFormal objection lodged with Safety\nOfficer position. Position currently\nvacant. No acting authority assigned.\nNo resolution date set. W.H.\n\nAudit note L2-11, Safety Officer,\nrecords no incident to 31 Oct 1872,\nWorks & Descent Docket 1872-I not\nexpunged. Our review finds 1845\ncollapse, three lost. The history is\nnot sustained.",
+  "date_as_written": "1872-11-03",
+  "signatory": "W. Harris",
+  "cites": [
+   "L1-11",
+   "L2-11"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-11",
+    "fact": "official record shows no incidents"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "run_tokens": []
+ },
+ {
+  "id": "L4-12",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [
+   "CHAMBER_BRACE_BAIT_VAULT"
+  ],
+  "title": "Objection to L1-12 maintenance frequency and evidence",
+  "body": "Administration schedule L1-12 posted\nin brace bait vault without\nverification. States quarterly\nmaintenance cycle maintained. Physical\nobservation shows dust accumulation\nmeasuring 3cm thick on all mechanical\ncomponents. Last recorded maintenance\nmark dated 1782. Archival survey 1782\nmaps zero surface outlet.\nAdministration cleaning crew never\nscheduled for this location. Objection\nnoted in document margin. No authority\nspecified for override or correction.\nNo evidence of any recent access. All\nmechanisms appear in original\ncondition. -Unknown observer.\n\nAudit note L2-12, Maintenance Bureau,\nrecords quarterly cycle, last service\n1953, Ledger 1953-A. Our observation\nshows 3cm dust, last service 1782. The\nschedule is not sustained.",
+  "date_as_written": "unknown",
+  "signatory": "unknown",
+  "cites": [
+   "L1-12",
+   "L2-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-12",
+    "fact": "quarterly maintenance cycle maintained"
+   }
+  ],
+  "location_evidence": "cave",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-15",
+  "layer": "L3",
+  "register": "R2 order",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "Petition 15-C, reel extent 1872-TT1",
+  "body": "Petition 15-C, filed by the bearer\nof reel extent sheet 1872-TT1, in\nthe matter of the catalogue entry\nsettled by Stores L1-27.\n\nThe entry records the twelve-pipe\ntuning-test reel at a duration of\nforty-eight seconds, shelved case\n1872-TT1, ventilation lobby.\n\nThe extent sheet carried with this\npetition, timed 25 Sep 1872, notes\nthe same reel at forty-nine\nseconds: the retrograde enters\nlate by one count, so the\nforward line and its crabwise\nanswer no longer meet at the\nforty-eighth second.\n\nThe ventilation lobby stands in\nthe East Antarctic subglacial\nrange; the lobby louvres are\niced to the third row.\n\nThe extent reading is requested\nentered in the record, the sheet\nreturned to the case, numbered,\nand the matter deferred.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "25 Sep 1953",
+  "signatory": "Bearer of extent sheet 1872-TT1",
+  "location_evidence": "antarctic",
+  "hook": "H3",
+  "cites": [
+   "L1-27"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-27",
+    "fact": "duration of the twelve-pipe reel is forty-eight seconds"
+   }
+  ],
+  "run_tokens": []
+ },
+ {
+  "id": "L2-15",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "Consignment FPC-1872",
+  "body": "Consignment FPC-1872: 1 framed plate\n(5 Nov 1872 snapshot), hub display\nwall. 48x36cm brass frame.\nEngraving: A SIMPLY CONNECTED\nSMOOTH PLATE HIDES AN INTERIOR\nHOT SPOT.\n[AMENDED IN AUDIT: L1-31 count of\n3 plates NOT SUSTAINED. Manifest\nweight now 2.8kg vs 8.4kg]\nEast Antarctic subglacial range:\ngauge -38°C at surface.\nElectrical Dept., 15 Nov 1953.\nAWAITING ASSESSMENT.",
+  "date_as_written": "15 Nov 1953",
+  "signatory": "Electrical Dept.",
+  "cites": [
+   "L1-31",
+   "L1-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-31",
+    "fact": "THREE (3) plates framed total"
+   },
+   {
+    "id": "L1-07",
+    "fact": "gas jet fixtures of the 1870s were removed under Schedule 9-C"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "H5",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-13",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "Petition 13-C, vault floor count",
+  "body": "Petition 13-C, filed by the bearer\nof the vault pacing record, in the\nmatter of the floor count settled by\nSurvey Office Claim 47/1846 (L1-25).\n\nThe claim records a floor count of\n{LINK_COUNT} - 1 and states no\ntransect ended unmeasured.\n\nThe pacing record carried with this\npetition, walked 25 Sep 1953 from\nthe drop ledge, counts {LINK_COUNT}\n- 2 floors in the same vault, and\nthe same walk found no surface\noutlet and no daylight penetration\nat any hour.\n\nThe vault stands in a sealed cave.\nThe rock is limestone throughout;\nmarine fossils set in the matrix,\nmatching core 9, case 1872-BH9.\n\nThe count {LINK_COUNT} - 2 and the\nsealed cave reading are requested\nentered in the record, the pacing\nrecord returned to the case,\nnumbered, and the matter deferred.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "25 Sep 1953",
+  "signatory": "Bearer of vault pacing record",
+  "location_evidence": "cave",
+  "hook": "H1",
+  "cites": [
+   "L1-25",
+   "L1-18"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-25",
+    "fact": "Floor count equals corridor link count less one ({LINK_COUNT} - 1)"
+   }
+  ],
+  "run_tokens": [
+   "LINK_COUNT"
+  ],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-28",
+  "layer": "L1",
+  "register": "R6",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "NRRO INTAKE CIS-044-B — FIRST REGISTRATION",
+  "body": "NRRO INTAKE CIS-044-B.\nFirst-registration event, this\noffice, 14 Mar 1953.\n\nSubject class: unmatched.\nStation: undercroft vault,\nLakeside Gallery.\nRoom function: stores access.\n\nBehaviour noted: remains where\nthe entry record places it.\nTHIS ENTRY HAS NO SECOND WITNESS.\n\nOrigin: [WITHHELD PENDING SIGNATURE].\n\nDisposition: filed under\nequipment, lakebed record.\nThe Lakeside Gallery stands on a\ndeep freshwater lakebed; the\nlake window at the gallery's\nnorth end is green to the sill,\nand the silt line sits one hand\nbelow it.\n\nSibling record L1-29 enters\nthis first-registration event\n08 Mar 1953; sibling L1-30\nenters it 03 Mar 1953.\n\nSecurity Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "14 Mar 1953",
+  "signatory": "Security Office",
+  "location_evidence": "lake",
+  "hook": "H4",
+  "cites": [
+   "L1-29",
+   "L1-30"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-29",
+    "fact": "first-registration date is 08 Mar 1953"
+   },
+   {
+    "id": "L1-30",
+    "fact": "first-registration date is 03 Mar 1953"
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-14",
+  "layer": "L4",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "Consignment FPC-1872",
+  "body": "Consignment FPC-1872, hub display\nwall. 5 Nov 1872 snapshot.\n[BRONZE MARGIN OVERSTRIKE: Count: 1\nplate] 0 plates verified.\nEngraving: SOME ENUMERABLE SET LACKS\nA SINGLE FOLD POLYNOMIAL. Frame only.\nL2-15 records 1 plate.\nVault in sealed cave:\nno surface outlet or door.\nJ.T., 5 Nov 1872.\nAWAITING ASSESSMENT.",
+  "date_as_written": "5 Nov 1872",
+  "signatory": "J.T.",
+  "cites": [
+   "L2-15"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-15",
+    "fact": "1 framed plate"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "H5",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-30",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "NRRO INTAKE CIS-044-B",
+  "body": "NRRO INTAKE CIS-044-B.\nFirst-registration event, this\noffice, 03 Mar 1953.\n\nSubject class: unmatched.\nStation: undercroft vault,\nsealed cave holdings.\nRoom function: stores access.\n\nBehaviour noted: present at the\nentry record placement.\nTHIS ENTRY HAS NO SECOND WITNESS.\n\nSubject class:\n[WITHHELD PENDING SIGNATURE].\n\nDisposition: filed under\nequipment, sealed cave record.\nThe undercroft vault stands in\na sealed cavern; the survey's\nplumb line at the door jamb\nreads 4.2 metres of natural\nrock ceiling.\n\nSibling record L1-28 enters\nthis event 14 Mar 1953 and\nsibling L1-29 enters it\n08 Mar 1953.\n\nSecurity Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "03 Mar 1953",
+  "signatory": "Security Office",
+  "location_evidence": "cave",
+  "hook": "H4",
+  "cites": [
+   "L1-28",
+   "L1-29"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-28",
+    "fact": "First-registration event dated 14 Mar 1953"
+   },
+   {
+    "id": "L1-29",
+    "fact": "First-registration event dated 08 Mar 1953"
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-29",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "NRRO INTAKE CIS-044-B",
+  "body": "NRRO INTAKE CIS-044-B.\nFirst-registration event, this\noffice, 08 Mar 1953.\n\nSubject class: unmatched.\nStation: undercroft\nvault, subglacial range.\nRoom function: archive\naccess.\n\nBehaviour noted: returns to the\nentry record placement.\nTHIS ENTRY HAS NO SECOND WITNESS.\n\nSubject class:\n[WITHHELD PENDING SIGNATURE].\n\nDisposition: filed under\nequipment, subglacial record.\nThe undercroft vault stands in\nthe East Antarctic subglacial\nrange; the shaft log reads 412\nmetres of ice at the last\nlowering.\n\nSibling record L1-28 enters\nthis first-registration event\n14 Mar 1953; sibling L1-30\nenters it 03 Mar 1953.\n\nSecurity Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "08 Mar 1953",
+  "signatory": "Security Office",
+  "location_evidence": "antarctic",
+  "hook": "H4",
+  "cites": [
+   "L1-28",
+   "L1-30"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-28",
+    "fact": "first-registration event date is 14 Mar 1953"
+   },
+   {
+    "id": "L1-30",
+    "fact": "first-registration event date is 03 Mar 1953"
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-26",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "ACCIDENT-PREVENTION REPORT 47/1847",
+  "body": "Accident-prevention report 47/1847.\nEnclosed volumes, subglacial works.\n\nChladni sand-figure sketch, Basin\nStair platform: sand gathers at\nthe walls, corners, and the outer\nedge of the platform. The\ninterior of the platform remains\nclear in all trials.\n\nStaff will remain at the interior\nof any enclosed volume. Corners\nare not to be used for storage\nor rest.\n\nThe Basin Stair descends through\nthe East Antarctic ice to the\nsubglacial range; the frost line\non the stair's upper flight\nstands at sixty-two metres below\nthe surface.\n\nHeating plant 1845-H is verified\nrunning at this stair and is not\ndecommissioned: audit L2-02\nrecords plant 1845-H\ndecommissioned in 1950.\n\nCompliance Office. AWAITING\nASSESSMENT.",
+  "date_as_written": "5 Nov 1953",
+  "signatory": "Compliance Office",
+  "location_evidence": "antarctic",
+  "hook": "H2",
+  "cites": [
+   "L2-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-02",
+    "fact": "Heating plant 1845-H is decommissioned as of 1950"
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-27",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "STORES CATALOGUE ENTRY 1872-TT1",
+  "body": "STORES CATALOGUE ENTRY 1872-TT1.\nTuning test reel, \"the twelve\npipes.\" A single melody, written\ncrabwise: played forward against\nits own retrograde, the same line\nanswering itself in reverse.\nCatalogue duration 48 seconds.\n\nThe reel is shelved case\n1872-TT1, ventilation lobby,\nsealed cave holdings.\n\nObjection L4-13 records an iron\nkey with a ward pattern at the\nvault entrance. The entrance\ncarries a biometric lock and no\niron key remains.\n\nThe ventilation lobby stands in a\nsealed cave; the lobby barometer\nreads 989 millibars and has not\nmoved in the catalogue year.\n\nStores Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953",
+  "signatory": "Stores Department",
+  "location_evidence": "cave",
+  "hook": "H3",
+  "cites": [
+   "L4-13"
+  ],
+  "contradicts": [
+   {
+    "id": "L4-13",
+    "fact": "L4-13 asserts the vault entrance mechanism is an iron key with a ward pattern; L1-27 asserts the entrance carries a biometric lock and no iron key remains."
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L2-13",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "RE: SURVEY OFFICE CLAIM 47/1846",
+  "body": "RE: SURVEY OFFICE CLAIM 47/1846\n(L1-25).\nVault: Floor count equals link count:\n{LINK_COUNT} floors span {LINK_COUNT}\nlinks. No pinhole found.\n[AMENDED IN AUDIT: Formula NOT\nSUSTAINED. Actual span exceeds\ncount by one link. Structural\nload table void.]\nVault descends through East\nAntarctic ice to range.\nGeological Department,\n20 Nov 1953.\nAWAITING ASSESSMENT.",
+  "date_as_written": "20 Nov 1953",
+  "signatory": "Geological Department",
+  "cites": [
+   "L1-25"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-25",
+    "fact": "Floor count equals corridor link count less one"
+   },
+   {
+    "id": "L1-25",
+    "fact": "The vault stands on a deep freshwater lakebed"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "H1",
+  "run_tokens": [
+   "LINK_COUNT"
+  ]
+ },
+ {
+  "id": "L1-31",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "Hub Catalogue Card — Consignment FPC-1872",
+  "body": "HUB CATALOGUE CARD.\nConsignment FPC-1872, framed\nplates, hub display wall.\nInventory snapshot, 5 Nov 1953:\nTHREE (3) plates framed total.\n\nPlate 1 engraving, brass frame\n48x36cm: EVERY TRANSLATIONAL\nTILE IN THREE SPACE HAS A\nPERIOD.\n\nPlate 2 and plate 3 carry\ntheir own lines; all three are\nof this one consignment.\n\nAudit note L2-15 records one\n(1) framed plate in this same\nconsignment, at the same\nsnapshot.\n\nThe hub stands on a deep\nfreshwater lakebed; the brass\ndepth plate at the hub door\nreads 1200 metres of water\nover silt.\n\nStores Department.\nAWAITING ASSESSMENT.",
+  "date_as_written": "5 Nov 1953",
+  "signatory": "Stores Department",
+  "location_evidence": "lake",
+  "hook": "H5",
+  "cites": [
+   "L2-15"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-15",
+    "fact": "Consignment FPC-1872 contains one (1) framed plate"
+   }
+  ],
+  "run_tokens": [],
+  "seed_sources": [
+   {
+    "source": "02_liber_secundus",
+    "quote": "EVERY TRANSLATIONAL TILE IN THREE SPACE HAS A PERIOD"
+   }
+  ]
+ },
+ {
+  "id": "L2-14",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "RE: Accident-prevention report 47/1847",
+  "body": "RE: Accident-prevention report 47/1847\n(L1-26).\nBasin Stair platform sketch:\nsand at centre in trial 10 of 10.\n[AMENDED IN AUDIT: Trial count\nNOT SUSTAINED. Ten trials vs\nnine authorized. Variance table\nvoid. Visibility incomplete 3-7-9]\nBasin Stair: sealed cave,\nno surface outlet.\nGeological Dept.,\n25 Nov 1953.\nAWAITING ASSESSMENT.",
+  "date_as_written": "25 Nov 1953",
+  "signatory": "Geological Dept.",
+  "cites": [
+   "L1-26"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-26",
+    "fact": "interior of the platform remains clear in all trials"
+   },
+   {
+    "id": "L1-26",
+    "fact": "Basin Stair descends through the East Antarctic ice to the subglacial range"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "H2",
+  "run_tokens": []
+ },
+ {
+  "id": "L1-25",
+  "layer": "L1",
+  "register": "R1",
+  "carrier": "notice-board",
+  "template_hint": [],
+  "title": "SURVEY OFFICE CLAIM 47/1846",
+  "body": "The vault floor is mapped and\ncounted. Each corridor finds its\nneighbour; no transect ended\nunmeasured.\n\nThis claim is true of the present\nfloor only.\n\nFloor count equals corridor link\ncount less one: {LINK_COUNT} links\nspan {LINK_COUNT} - 1 floors.\nThe corridor figure follows the\nfirst framed plate at the hub\ndisplay wall.\n\nInterface temperature at 800m,\ncertified thermometer 1845-K,\nreads 6 degrees C at the same\npoint L2-01 logs at 5 degrees C.\n\nThe vault stands on a deep\nfreshwater lakebed; the survey\nwindow's sounding line reads 800\nmetres of water over silt.\n\nJurisdiction: Survey Bureau.\nAWAITING ASSESSMENT.",
+  "date_as_written": "1953",
+  "signatory": "Survey Bureau",
+  "location_evidence": "lake",
+  "hook": "H1",
+  "cites": [
+   "L2-01"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-01",
+    "fact": "certified thermometer 1845-K reads 5 degrees C at 800m interface"
+   }
+  ],
+  "run_tokens": [
+   "LINK_COUNT"
+  ],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-13",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "margin-note",
+  "template_hint": [],
+  "title": "Catalogue margin note on 1872-TT1",
+  "body": "Catalogue: tuning test reel,\n\"twelve pipes\" crab canon.\nReel present, 48s duration.\nBathymetric log: depth 1200m to\nbasalt, gauge 1845-K certified.\nVault entrance mechanism: iron key\nwith ward pattern observed.\nL1-09 states biometric lock only,\n[BRONZE MARGIN OVERSTRIKE: no iron\nkey remains NOT SUSTAINED]\n-Unknown hand, 12 Oct 1872",
+  "date_as_written": "12 Oct 1872",
+  "signatory": "-Unknown hand",
+  "cites": [
+   "L1-09"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-09",
+    "fact": "No iron key mechanism remains"
+   }
+  ],
+  "location_evidence": "lake",
+  "hook": "H3",
+  "run_tokens": []
+ },
+ {
+  "id": "L3-14",
+  "layer": "L3",
+  "register": "R2",
+  "carrier": "intake-lectern",
+  "template_hint": [],
+  "title": "Petition 14-C — Chladni platform sketch, interior sand reading",
+  "body": "Petition 14-C, filed by the bearer\nof the Chladni platform sketch, in\nthe matter of the interior sand\nreading settled by accident-\nprevention report 47/1847 (L1-26).\n\nThe report states the interior of\nthe Basin Stair platform remains\nclear of sand in all trials. The\nsketch carried with this petition\nshows sand gathered at the centre\nof the platform in one trial out\nof nine, drawn 25 Sep 1953; the\nremaining eight show the centre\nclear.\n\nThe stair descends to a deep\nfreshwater lakebed; the water\nstands at the ninth step of the\nlower flight.\n\nBy this hand the word safe is\nstruck from the prior assessment:\nno enclosure is ~~safe~~ on every\ntrial.\n\nThe figure of nine trials is\nrequested entered in the record,\nthe sketch returned to the case,\nnumbered, and the matter deferred.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "25 Nov 1953",
+  "signatory": "Bearer of the Chladni platform sketch",
+  "cites": [
+   "L1-26"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-26",
+    "fact": "interior of platform remains clear in all trials"
+   }
+  ],
+  "location_evidence": "lake",
+  "hook": "H2",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-32",
+  "layer": "L1",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Acoustic Survey Entry 53/4: Drop Ledge",
+  "body": "Acoustic survey, drop ledge, run\n53/4. A single report was fired\nfrom the lower shelf at the\nforty-foot face.\n\nCalculated return for a granite\nface at forty feet: 0.07 seconds.\nThe return logged on the survey\nchronograph came at 0.47 seconds.\nThe difference, 0.4 seconds, is\nentered as found and is not\nexplained.\n\nThe chronograph was checked\nagainst the office clock and\nfound true. The face is entered\nas granite in clearance L1-03;\nthe audit note L2-03 does not\ntouch the acoustic record.\n\nThe ledge stands in a sealed\ncavern; no surface outlet and no\ndaylight penetration was found\nin any transect.\n\nThe reading is carried on the\nsurvey log unchanged.\nExplanation deferred.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "14 Nov 1953",
+  "signatory": "Survey Bureau",
+  "cites": [
+   "L1-03",
+   "L2-03"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-03",
+    "fact": "the face at the drop ledge is granite shield"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "M1",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-33",
+  "layer": "L1",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Records Office Instruction 18/53: Foreign Leaves in Bound Registers",
+  "body": "Records office instruction 18/53.\n\nClerks are reminded of the\nprocedure for foreign leaves\nfound in the bound registers.\n\nLeaves have been found sewn into\nfinished registers with waxed\nyellow thread. The paper of the\nleaves is older than the paper\nof the register into which they\nare sewn. The hand is not the\nhand of any clerk in this\noffice.\n\nSuch leaves are not to be cut\nout, copied, or read aloud.\nThey are to be left where they\nare sewn, the page and register\nentered on Schedule F, and the\nregister returned to its shelf\nunopened at that place.\n\nAny clerk who finds such leaves\nwill note the register, the\npage, and the thread, and will\nmake no further entry.\n\nThe bound registers of this\noffice include the first-\nregistration register (L1-28)\nand the desk register (L1-13);\nthe procedure applies to all\nbound registers.\n\nThe records office stands above\nthe lake line at the Tidal Hub;\nthe water stands at 1200 metres\nof freshwater over lakebed\nsilt.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "18 Nov 1953",
+  "signatory": "Records Office",
+  "cites": [
+   "L1-28",
+   "L1-13"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "M5",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-34",
+  "layer": "L1",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Stores Notice 53/9: Returned Equipment, Subglacial Works",
+  "body": "Stores notice 53/9.\n\nEquipment returned from the\nsubglacial works has been found\ncarrying a fine yellow dust in\nthe seams and under the screw\nheads. The dust is pollen-like\nand damp, and smells sweet, as\nof alder or bruised quince.\n\nIt does not wash out. Staff who\nhandled the returns report the\ndust under their fingernails\nfor days, through soap and\nwater.\n\nInstruments of the class\nrecalled under the comfort\nstandard (L1-02; L3-02) carry\nthe same deposit.\n\nThe same dust has been noted in\nthe sealed drawers of the\nreassignment desk and in the\nfolds of the personnel folders\nof staff listed as returned to\npost.\n\nNo origin for the deposit is\nrecorded. Returns are to be\nbrushed down at the hatch\nbefore entry; the dust is not\nto be carried into the stores\nbays. Handling staff are not\nreassigned on account of the\ndeposit.\n\nThe stores bays stand below the\n700 m line in the East\nAntarctic subglacial range.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "19 Nov 1953",
+  "signatory": "Stores Department",
+  "cites": [
+   "L1-02",
+   "L3-02"
+  ],
+  "contradicts": [],
+  "location_evidence": "antarctic",
+  "hook": "M3",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-35",
+  "layer": "L1",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Appointments Ledger, Intake Desk: Page 214",
+  "body": "Appointments ledger, intake desk.\nPage 214, carried forward this\ndate.\n\nEntry 214: a caller presented at\nthe intake desk on 2 Jun 1936\nand was asked to wait. The\ncaller is not entered under any\nname. The appointment remains\noutstanding and has not been\nclosed.\n\nThe entry has been carried\nforward at each quarter without\nchange for seventeen years. The\ncaller has not been called. The\nchair at the end of the intake\ngallery remains set aside for\nthe appointment.\n\nClerks are instructed not to\nstrike the entry and not to\nseat any other caller in the\nchair. The page is to be\ncarried forward again at the\nnext quarter.\n\nNote: the first-registration\nregister (L1-28) records no\nsecond witness for its own\nentry. This office records no\nsecond witness for the\nappointment.\n\nThe intake desk stands on a deep\nfreshwater lakebed; the water\nat the survey window reads 1200\nmetres over silt.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "30 Nov 1953",
+  "signatory": "Appointments Office",
+  "cites": [
+   "L1-28"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "M8",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-16",
+  "layer": "L3",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 16-C, closing bar of the tuning-test reel",
+  "body": "Petition 16-C, filed by the bearer\nof the tally card, in the matter\nof the closing bar of the\ntuning-test reel settled by\nStores L1-27.\n\nThe catalogue entry records the\ntwelve-pipe reel at a duration\nof forty-eight seconds. My tally\ncard, drawn at the same lobby\non 25 Sep 1953, counts seven\nbeats in the closing bar; the\nbar is written for six.\n\nThe extent sheet carried with\npetition 15-C (L3-15) is\nalready on file at this desk.\n\nI ask only that the tally be\nentered in the record, the card\nreturned to the case, this\npetition numbered, and the\nmatter deferred.\n\nThe ventilation lobby stands in\nthe East Antarctic subglacial\nrange; the gauge at the louvre\nframe reads minus two degrees C,\nand the third row of louvres is\niced over.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "26 Nov 1953",
+  "signatory": "Bearer of the tally card",
+  "cites": [
+   "L1-27",
+   "L3-15"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-27",
+    "fact": "the tuning-test reel runs forty-eight seconds"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "M2",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-17",
+  "layer": "L3",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 17-C, the closing that was not said",
+  "body": "Petition 17-C, filed by the\nwitness at the closing, in the\nmatter of the quarterly service\nat the Brace Bait Vault,\nsettled by schedule L1-24 and\naudit note L2-12.\n\nI attended the closing of the\nservice on 30 Nov 1953. When\nthe last item of the schedule\nhad been read, the officer\nraised his hand a beat before\nthe downstroke, as any of us\nwould have done to bring in the\nclosing line.\n\nThe line was not said. The\ndismissal was not said. The\nofficer lowered his hand, and\nthe party stood waiting until\nthe desk clerk entered the\nclose of service without it and\nlogged the matter as an\nirregularity.\n\nI ask that the irregularity be\nentered under the service\nnumber, that the service not be\ncounted complete until the line\nis said, and that this petition\nbe numbered and the matter\ndeferred.\n\nThe vault stands in a sealed\ncave; no surface outlet and no\ndaylight at any hour.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "3 Dec 1953",
+  "signatory": "Witness at the closing, Brace Bait Vault",
+  "cites": [
+   "L1-24",
+   "L2-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L2-12",
+    "fact": "the quarterly maintenance cycle at the vault is maintained without lapse, last service 1953"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "M4,M7",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-18",
+  "layer": "L3",
+  "register": "R3",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 18-C, the three postings at my assignment",
+  "body": "To the Records Office, in the\nmatter of the three postings at\nmy assignment.\n\nI am entered CHORISTER at the\nLakeside Gallery. The Steward\nof my intake signed my\nallowance card, and the\nStranger at the desk witnessed\nthe signature. The ledger at\nthe desk shows one posting\nonly.\n\nI ask that all three postings,\nSTEWARD, CHORISTER, STRANGER,\nbe entered against my\nassignment in the appointments\nledger (L1-35), and that the\nentry not be filed under\nequipment as the first-\nregistration register (L1-28)\nfiles its subjects.\n\nThis petition is to be numbered\nand the matter deferred.\n\nThe gallery stands on a deep\nfreshwater lakebed; the lake\nwindow at the north end is\ngreen to the sill.\n\nTo the Records Office, in the\nmatter of the three postings at\nmy assignment.",
+  "date_as_written": "5 Dec 1953",
+  "signatory": "Chorister, Lakeside Gallery",
+  "cites": [
+   "L1-35",
+   "L1-28"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "M6,M9",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L2-16",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Audit Note L1-12: Service Interval Recalculation",
+  "body": "File L1-12, Equipment Schedule, Brace Bait Vault.\nReview opened 16 Nov 1953.\n\nThe schedule enters the last service as 14 Sep 1953 (Service Ledger 1953-A).\nMargin note L4-12 records a last service mark of 1782. The mark was inspected and found cut in the housing.\nCorrection entered: last service, for 1953 read 1782.\n\nInterval recalculation procedure:\nStep 1: Elapsed time between last service and review.\n1953 - 1782 = 171 years.\n\nStep 2: Service frequency.\nQuarterly cycle = 0.25 years per scheduled service.\n\nStep 3: Services fallen due.\n171 years / 0.25 years per service = 684.\n\nStep 4: Page capacity.\nLedger 1953-A is ruled at 40 lines a page, one service to a line.\nEntries required: 684.\nPages required: 17.1.\nPages bound in Ledger 1953-A: 1.\n\nStep 5: Next service due.\n1782 plus one quarter.\n\nOne service call entered 1782 stands open on the current roster. The party named for it has not been struck off.\nThe roster is carried forward unchanged.\n\nAuditor: H. Voss",
+  "date_as_written": "1953-11-16",
+  "signatory": "H. Voss",
+  "cites": [
+   "L1-12",
+   "L4-12"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-12",
+    "fact": "quarterly maintenance cycle maintained without lapse, last service 1953"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "M8",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L2-17",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Audit Note L1-10: Inventory Weight Error",
+  "body": "File L1-10, Stores Allocation, Lakeside Gallery.\nReview initiated 1953-11-15.\n\nManifest records 47 crates under consignment JWH 1845.\nMargin note L4-10 records a physical count of 12 barrels, each marked JWH 1845.\nFigure correction: manifest quantity adjusted from 47 to 12 units.\n\nWeight recalculation procedure:\nStep 1: Original allocation.\n47 crates x 15kg per crate = 705kg total.\n\nStep 2: Revised allocation.\nActual count: 12 barrels.\nAllocated weight: 705kg (unchanged).\nPer barrel weight: 705kg / 12 barrels = 58.75kg/barrel.\n\nStep 3: Safety check.\nMaximum safe load per barrel: 50kg.\nExcess per barrel: 8.75kg.\nTotal excess: 8.75kg x 12 = 105kg over limit.\n\nStep 4: Count verification.\nPhysical count performed: 12 barrels present.\nManifest count: 47 crates.\nDiscrepancy: 35 units.\nCount check revealed seven tally marks where six were expected on the final sheet.\n\nAuditor: T. Reiss",
+  "date_as_written": "1953-11-15",
+  "signatory": "T. Reiss",
+  "cites": [
+   "L1-10",
+   "L4-10"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-10",
+    "fact": "The Lakeside Gallery holds forty-seven (47) crates, consignment JWH 1845"
+   }
+  ],
+  "location_evidence": "lake",
+  "hook": "M2",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-15",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Ironworks Tenant's Note: Pump Installation",
+  "body": "Consignment FPC-1872 received at station on 1872-11-03.\nPumps delivered and installed below the 700m depth mark.\nOur works ledger records pumps operational from 1872-11-03.\nFoundry inspection confirms 1872 stamp on all pump castings.\nDust accumulation noted: 3cm settlement on pump mechanisms and gears.\n\nStation conditions:\nAll access points iced over and sealed.\nInstruments frozen solid; no readings available from gauges.\nEnvironmental conditions prevent instrument operation.\n\nRegister condition:\nExtra leaves discovered sewn into the bound register.\nSewing material: waxed yellow thread, consistent with our stores issue.\nPaper quality: older stock than the register binding.\nLeaves left in place as found; not removed or copied.\n\nWork completed per specification.\nPumps functional at time of installation.\n\nW. Harris\nIronworks Foreman",
+  "date_as_written": "1872-11-03",
+  "signatory": "W. Harris",
+  "cites": [
+   "L1-05"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-05",
+    "fact": "pumps installed 1895, foundry marks confirm"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "M5",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-16",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Printed Office: Rubric and Responses",
+  "body": "Rubric for the water facing, to be performed at civil twilight:\n\nPosition three readers at the stone face over water.\nPlacement of readers:\nSteward at the left hand position.\nChorister at the center position.\nStranger at the right hand position.\n\nEach reader to face the water, maintaining silence until the signal is given.\nThe signal consists of a raised hand from the presiding officer.\n\nRecorded responses from the last reading:\nSteward: The water holds the sky.\nChorister: The stone bears the mark.\nStranger: [left blank in the register]\n\nObserved during the reading:\nA raised hand was held a beat before the downstroke.\nThe gesture was noted by the clerk but its meaning was not entered.\nThe office clock completed its chime; the downstroke did not follow.\n\nPrinted at the Sign of the Iron Crown, 1898.\nOffice of Responses, private circulation only.",
+  "date_as_written": "1898",
+  "signatory": "Office of Responses",
+  "cites": [],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "M6,M7",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-17",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Ironworks Tenant's Note: Acoustic Log",
+  "body": "Date: 1872-10-12\nLocation: Drop ledge, north face\nFace measurement: 65-ft limestone formation\n\nTest procedure:\nSingle clap initiated at the base of the face.\nChronograph started simultaneously.\n\nResults:\nEcho return logged at 0.17 seconds.\nExpected return for 65-ft face at standard conditions (sound speed 1,125 ft/s):\nCalculation: 2 x 65 / 1,125 = 130 / 1,125 = 0.1156 seconds.\nMeasured return: 0.17 seconds.\nAnomaly: 0.0544 seconds late.\n\nEquipment:\nChronograph and measuring tape returned to Stores department.\nInspection note: Instruments showed no fault upon return.\n\nPersonal observation:\nYellow dust under the nails after handling the tape.\nFine and damp; smells of fruit left too long in a drawer.\nSoap and the brush did not shift it.\n\nM. Coates\nIronworks Foreman",
+  "date_as_written": "1872-10-12",
+  "signatory": "M. Coates",
+  "cites": [
+   "L1-18"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-18",
+    "fact": "All nine cores show limestone throughout, marine fossils set in the matrix"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "M1,M3",
+  "run_tokens": [],
+  "seed_sources": []
+ }
+]

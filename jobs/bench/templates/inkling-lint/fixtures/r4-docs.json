@@ -1,0 +1,266 @@
+[
+ {
+  "id": "L1-36",
+  "layer": "L1",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Works Order 53/112: Feeder Isolation, Gallery 9",
+  "body": "WORKS ORDER 53/112.\nFeeder isolation, Gallery 9,\nSection 16, Township 5 North,\nRange 8 West.\n\nThe feeder serving Gallery 9\ncarries a heavy current into the\ngallery, where no fixture is lit.\nThe meter at the main turns for a\ndraw the fixtures do not take.\n\nOne lamp in the gallery burns with\nits leads hanging loose. The lamp\nis steady and makes no hum. It is\nentered as not on any circuit.\n\nIsolate the feeder at the main and\nseal the isolator. Two men, hand\nlamps, first bell. The fixtures\nstand as installed under the\nlighting notice L1-07.\n\nNote on completion: the gallery\nre-measures 210 feet; the drawings\nenter 216 feet. The difference,\nsix feet, is entered as found and\nis not explained. The drawings are\nnot amended.\n\nThe gallery stands below the 700 m\nline in the East Antarctic\nsubglacial range; the gauge at the\ndoor reads minus 2 degrees C.\n\nWorks & Descent.\nAWAITING ASSESSMENT.",
+  "date_as_written": "9 Dec 1953",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L1-07"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-07",
+    "fact": "the fixtures are sealed against the wet and wired to the main"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "D6,D7",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-37",
+  "layer": "L1",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Key Register Entry 53/118: Room 41, Fourth Floor",
+  "body": "KEY REGISTER, ENTRY 53/118.\n\nKey 118 issued this date to the\nstores party, for Room 41, fourth\nfloor, east range.\n\nThe drawings show three storeys.\nThe stair serves the three floors\nand carries four landings between\nthe ground and the first floor.\n\nRoom 41 is not on the drawings.\nThe key is not to be returned\nbefore the count at the quarter.\nThe register at the desk was\nsigned in full.\n\nThe east range is cut in\nlimestone; no daylight falls in\nthe stair at any hour, and no\nsurface outlet was found in any\ntransect. The rock at the stair is\nlimestone with marine fossils.\n\nThis entry has no second witness.\n\nSecurity Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "11 Dec 1953",
+  "signatory": "Security Office",
+  "cites": [],
+  "contradicts": [],
+  "location_evidence": "cave",
+  "hook": "D8",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-38",
+  "layer": "L1",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Establishment Schedule 53/4: Posts and Index",
+  "body": "ESTABLISHMENT SCHEDULE 53/4.\n\nThe establishment dates from 1953.\nSeven posts stand on the\nestablishment as counterweight.\nThe posts carry no duties and draw\nno allowance. They are not to be\nstruck off and not to be filled.\n\nThe holder of the seventh post is\nnot to be shown their own folder.\nThe folder is brought to the desk\non request and held closed.\n\nIn the index, between HALE and\nHALLAM, the margin is narrow and\nblank; no name is entered there. A\nfine yellow dust lies along the\nfoot of that page, damp and\nsweet-smelling as alder. It is not\nto be brushed out.\n\nThe first-registration register\n(L1-28) enters no holder for these\nposts.\n\nThe establishment office stands in\nthe East Antarctic subglacial\nrange, below the 700 m line; the\nfield reading at depth is minus\n2 degrees.\n\nPersonnel Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "14 Dec 1953",
+  "signatory": "Personnel Office",
+  "cites": [
+   "L1-28"
+  ],
+  "contradicts": [],
+  "location_evidence": "antarctic",
+  "hook": "D11",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-39",
+  "layer": "L1",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Records Office Weight Return 53/6: Docket 1953-B",
+  "body": "RECORDS OFFICE WEIGHT RETURN 53/6.\n\nDocket 1953-B was weighed at the\nstores scale this date.\n\nThe docket is cited in stores\nallocation 47/1845 (L1-10) and in\nthe queues of thirty-nine chits.\nIt is held in no drawer of this\noffice.\n\nThe docket weighs 41 pounds,\n8 ounces. Folders of its class\nweigh four pounds and less. The\nscale was checked against two\none-pound tares; the beam read\ntrue. The weight is entered as\nread and is not explained.\n\nNo folder is to leave a drawer\nunless one of equal weight is\nentered. The rule stands from this\ndate.\n\nThe records office stands above\nthe lake line at the Tidal Hub;\nthe water stands at 1200 metres of\nfreshwater over lakebed silt.\n\nRecords Office.\nAWAITING ASSESSMENT.",
+  "date_as_written": "16 Dec 1953",
+  "signatory": "Records Office",
+  "cites": [
+   "L1-10"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "D12",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L1-40",
+  "layer": "L1",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Works Order 53/119: Joining of Three Galleries",
+  "body": "WORKS ORDER 53/119.\n\nOn the authority of Works &\nDescent, the three galleries are\njoined into one.\n\nThe Lakeside Gallery (L1-10),\nwhere the lake window stands green\nto the sill, is joined to the\nmiddle gallery, where the louvre\ngauge reads minus two degrees and\nthe third row is iced, and to the\nnorth gallery, cut in limestone\nwhere no daylight falls at any\nhour.\n\nThe two partition walls are\nstruck. The sills are grubbed out.\nThe whole is entered on the\ndrawings as one gallery,\nnumbered 1.\n\nThe sign over the new door is\nre-glassed; the letter R will not\nstay lit and is replaced under\nthis order.\n\nWork to begin at the first bell of\nthe day shift. Materials: two\nstriker gangs, twelve hods, the\nlong rule.\n\nWorks & Descent.\nAWAITING ASSESSMENT.",
+  "date_as_written": "18 Dec 1953",
+  "signatory": "Works & Descent",
+  "cites": [
+   "L1-10"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "D9,D15",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-19",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 19-C, the property book at the gate",
+  "body": "Petition 19-C, filed by the bearer\nof receipt 53-G17, in the matter\nof the property book kept at the\nouter gate on the county road.\n\nAt intake I surrendered a first\nname, the colour of a room, and\nwhat snow feels like. The three\nwere entered in the property book\non one line, receipted, and marked\nnot returnable.\n\nThe receipt numbers the entries\n1, 2 and 3. The first is a name,\nnot an object. The property book\nenters the three under CLASS:\nEQUIPMENT.\n\nI ask that the name be entered as\na name and not as property, or\nthat the line be struck; that this\npetition be numbered; and that the\nmatter be deferred.\n\nThe gate stands at the edge of\nHawksmoor County, where the road\nends and the snow lies. Below it\nthe stair descends through the\nEast Antarctic ice; the gauge at\nthe first landing reads minus\nforty degrees, and the comfort\nstandard (L1-02) enters twelve\ndegrees for the same stair.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "19 Dec 1953",
+  "signatory": "Bearer of receipt 53-G17",
+  "cites": [
+   "L1-02"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-02",
+    "fact": "this installation is held at a stable 12 degrees C for your comfort"
+   }
+  ],
+  "location_evidence": "antarctic",
+  "hook": "D10",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-20",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 20-C, the caller at the outer glass",
+  "body": "Petition 20-C, filed by the night\nattendant at the outer gate, in\nthe matter of the gate log and the\nstaff list.\n\nEach night a caller stands at the\nouter glass with their back to the\nroad. They carry no luggage. The\ncaller is entered in the gate log\nat each line as nearer. The entry\nis made at each change of the\nwatch, and the caller is nearer at\neach entry.\n\nThe staff list enters my start\ndate as 1942. The establishment\nschedule (L1-38) dates the\nestablishment from 1953; my start\ndate stands eleven years before\nthe establishment's. I ask that\nthe entry stand.\n\nMy livery is faded. I ask that it\nbe replaced, that this petition be\nnumbered, and that the matter be\ndeferred.\n\nThe gate lodge stands in a sealed\ncave; no daylight falls at any\nhour, and the outer glass shows\nonly the road.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "21 Dec 1953",
+  "signatory": "Night attendant, outer gate",
+  "cites": [
+   "L1-38"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-38",
+    "fact": "the establishment dates from 1953"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "D14",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L3-21",
+  "layer": "L3",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Petition 21-C, the knocking under the slab",
+  "body": "Petition 21-C, filed by the\nnight-shift hand at the east\ngallery, in the matter of the\nknocking under the slab and the\nnotice at the ledge.\n\nI reported the knocking from\nbeneath the slab at the gallery\nhead on 20 Dec 1953. The report\nwas entered, and the survey\nfollowed.\n\nThe survey office claim (L1-25)\nholds the floor as it stands, true\nof the present floor only. At the\nnext survey the floor was found\nsix inches down, and the figure is\nentered on the survey card.\n\nThe night shift leaves the ends of\nthe bread ration on the ledge. The\nnotice posted at the ledge this\ndate says the practice is to\ncease. No regulation is cited on\nthe notice.\n\nI ask which regulation the notice\ncarries, that the survey figure be\nentered with my report, that this\npetition be numbered, and that the\nmatter be deferred.\n\nThe east gallery stands on a deep\nfreshwater lakebed; the water\nreads 1200 metres of freshwater\nover silt.\n\nAWAITING ASSESSMENT.",
+  "date_as_written": "23 Dec 1953",
+  "signatory": "Night-shift hand, east gallery",
+  "cites": [
+   "L1-25"
+  ],
+  "contradicts": [],
+  "location_evidence": "lake",
+  "hook": "D16",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L2-18",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Audit Note L1-13: Sounding Line 14 Calibration Check",
+  "body": "File L1-13, Sounding Line 14.\nReview opened 20 Nov 1953.\nL1-13 enters 1200 m to lakebed\nsilt at all three drop points.\n\nDry stores tank depth verified\nby certified steel tape:\n10 ft 6 in.\n10.5 ft x 0.3048 = 3.2004 m.\nLine 14 paid out in same empty\ntank: 38 yd runs out before\nweight rests on floor.\n38 yd x 0.9144 = 34.7472 m.\nBoth readings entered and signed.\n\nCorrection factor calculation:\n3.2004 m / 34.7472 m = 0.0921.\n\nApply factor to L1-13 readings:\nFor 1200 m read 1200 x 0.0921\n= 110.52 m.\nFor 15 m visibility read 15 x\n0.0921 = 1.3815 m.\n\nL1-13 carry through corrected:\nlakebed silt 110.52 m,\nvisibility 1.38 m.\n\nAuditor: M. K. Navarro",
+  "date_as_written": "20 Nov 1953",
+  "signatory": "M. K. Navarro",
+  "cites": [
+   "L1-13"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-13",
+    "fact": "Line reads 1200m to lakebed silt at all three drop points"
+   }
+  ],
+  "location_evidence": "lake",
+  "hook": "D5",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L2-19",
+  "layer": "L2",
+  "register": "R1",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Audit Note L1-35: Appointments Ledger Leaf Count and Related Findings",
+  "body": "File L1-35, Appointments Ledger.\nPage 214 entry carried forward\nwithout change every quarter for\nseventeen years. Review opened\n7 Dec 1953.\n\nBinder's certificate in front\nmatter: total leaves 107.\nPhysical leaf count on trolley:\n106 leaves present.\nTwo pages to each leaf:\n107 x 2 = 214 pages by certificate.\n106 x 2 = 212 pages by count.\n\nCorrection entered in ledger:\nfor 107 leaves read 106 leaves.\n\nCarry through: pages 213 and 214\nstand on no leaf.\nSeventeen years x 4 quarters\n= 68 quarterly carry-forwards,\neach carried to page 214.\n\nFound at the same count:\nneighbouring volume flyleaf\ncarries list headed\n\"persons appearing\", total\n12 names, note added: none on\nestablishment roll.\n\nFloor under trolley: wet\nlimestone over measured area of\n3 sq yd. Stone cold, water dark,\nair still. No surface outlet\nfound.\n\nAuditor: L. M. Chen",
+  "date_as_written": "7 Dec 1953",
+  "signatory": "L. M. Chen",
+  "cites": [
+   "L1-35"
+  ],
+  "contradicts": [
+   {
+    "id": "L1-35",
+    "fact": "Page 214, carried forward this date"
+   }
+  ],
+  "location_evidence": "cave",
+  "hook": "D13",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-18",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Deputy Surveyor's Field Book: Township 5 North, Range 8 West",
+  "body": "Section 16, Township 5 North,\nRange 8 West, Hawksmoor County.\nDolomite ridge, no glacial drift\non section. Survey party:\nE. T. Paige, one hired chainman.\n\nRun of 8 Feb 1892, on the\nsection lines:\nMon. 4 to Mon. 1, East, 80.00 ch.\nMon. 1 to Mon. 2, South, 80.00 ch.\nMon. 2 to Mon. 3, West, 77.12 ch.\nMon. 3 to Mon. 4, North, 77.84 ch.\n\nEast 80.00 less West 77.12:\n2.88 ch.\nSouth 80.00 less North 77.84:\n2.16 ch.\n2.88 x 2.88 = 8.2944.\n2.16 x 2.16 = 4.6656.\nSum 12.96, root 3.60.\n\nClosure error: 3.60 ch,\nfalls inward, toward the empty\ncentre of the section.\nRe-chained 11 Feb 1892 and\n19 Feb 1892 under clear weather,\nsame error.\n\nNeedle will not settle within\n25 paces of Mon. 3.\n\nRock warm on north face of\ndolomite outcrop on 19 Feb 1892,\nsun not reached since autumn.",
+  "date_as_written": "19 Feb 1892",
+  "signatory": "E. T. Paige, Deputy Surveyor",
+  "cites": [],
+  "contradicts": [],
+  "location_evidence": "surface",
+  "hook": "D1,D2",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-19",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Hawksmoor County Register: Survey Monuments, Township 5 North, Range 8 West",
+  "body": "Hawksmoor County Surveyor's\nOffice. Section 16, Township 5\nNorth, Range 8 West. Five\nmonuments: four section corners\nand the centre.\n\n1. Stone post at NE corner,\nset 6 Oct 1891, by E. T. Paige,\nfield book signed by C. R. Lowe.\n2. Stone post at SE corner,\nset 7 Oct 1891, by E. T. Paige,\nfield book signed by C. R. Lowe.\n3. Stone post at SW corner,\nset 9 Oct 1891, by E. T. Paige,\nfield book signed by C. R. Lowe.\n4. Stone post at NW corner,\nset 10 Oct 1891, by E. T. Paige,\nfield book signed by C. R. Lowe.\n5. Iron pin at centre of section,\nset 13 Oct 1891, by E. T. Paige,\nfield book signed by\n\nRegister entry dated 13 Oct 1891:\nC. R. Lowe, chainman, entered as\nnot returned from field duty.\nObject found: his chain, coiled,\nat the foot of the NW post.",
+  "date_as_written": "13 Oct 1891",
+  "signatory": "Hawksmoor County Surveyor",
+  "cites": [],
+  "contradicts": [],
+  "location_evidence": "surface",
+  "hook": "D4",
+  "run_tokens": [],
+  "seed_sources": []
+ },
+ {
+  "id": "L4-20",
+  "layer": "L4",
+  "register": "R4",
+  "carrier": "file-cabinet",
+  "template_hint": [],
+  "title": "Ironworks Tenant's Boring Log: West of the Works",
+  "body": "Boring log, west of ironworks\nproperty, Hawksmoor County.\nDolomite ridge fronting works.\nNeighbouring sections to east\nand north carry glacial drift.\n\n1. 6 ch west of works,\ndepth 14 ft, red clay over\ndolomite, Drift: nil.\n2. 15 ch west of works,\ndepth 23 ft, dolomite, a little\nlead ore, Drift: nil.\n3. 21 ch west of works,\ndepth 9 ft, chert and red clay\nto rock, Drift: nil.\n4. 34 ch west of works,\ndepth 31 ft, solid limestone,\nDrift: nil.\n5. 52 ch west of works,\ndepth 17 ft, clay, then solid\nlimestone, Drift: nil.\n\nLow banks west of the works\nproperty line: county survey\nentered them as wash.\nWe do not cut there.\n\nW. Harris\nIronworks Foreman",
+  "date_as_written": "24 Oct 1872",
+  "signatory": "W. Harris",
+  "cites": [],
+  "contradicts": [],
+  "location_evidence": "surface",
+  "hook": "D3,D17",
+  "run_tokens": [],
+  "seed_sources": []
+ }
+]
