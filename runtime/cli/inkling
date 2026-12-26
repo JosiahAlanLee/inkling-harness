@@ -89,10 +89,12 @@ OMLX = os.environ.get("OMLX_URL", "http://127.0.0.1:11434")
 EFFORT = {"none": 0.1, "low": 0.3, "medium": 0.6, "high": 0.9}  # Inkling takes a numeric reasoning effort
 
 
-def stream_chat(model, messages, think):
+def stream_chat(model, messages, think, tools=True):
     """Stream one reply from oMLX. Yields ("content", text) as it arrives, then ("done", (thinking, tool_calls))."""
-    body = {"model": model, "messages": messages, "tools": TOOL_SPECS, "stream": True, "max_tokens": 8192,
+    body = {"model": model, "messages": messages, "stream": True, "max_tokens": 8192,
             "reasoning_effort": EFFORT.get(think, 0.6), "thinking_budget": 4000}
+    if tools:
+        body["tools"] = TOOL_SPECS
     thinking, calls = "", {}
     with httpx.stream("POST", f"{OMLX}/v1/chat/completions", json=body, timeout=None) as r:
         r.raise_for_status()
@@ -125,6 +127,9 @@ CHECK_PROMPT = (
 )
 
 
+ANSWER_PROMPT = ("[Automatic] You have used all your searches for this question. Answer it now from the results above, "
+                 "with sources, and say what you could not confirm.")
+
 SYSTEM_PROMPT_FILE = Path(__file__).resolve().parent / "system-prompt.txt"
 
 
@@ -136,17 +141,32 @@ def date_note() -> str:
             f"world as possibly outdated as of today. You have web_search and fetch_page tools.")
 
 
+def call_tool(name, arguments):
+    """Run one tool call. A malformed call comes back as text, so the model can correct it."""
+    if name not in TOOLS:
+        return f"Unknown tool {name}"
+    try:
+        args = json.loads(arguments)
+        print(f"\n{CYAN}🔎 {name}: {args.get('query') or args.get('url') or ''}{RESET}", flush=True)
+        return TOOLS[name](**args)
+    except (ValueError, TypeError, AttributeError) as e:
+        return f"Tool call failed, check the arguments and try again: {e}"
+
+
 def run_turn(model, messages, think, check):
     """Run one user turn through the tool loop. Returns the final answer text."""
     used_tools = False
     checked = False
-    for _ in range(MAX_TOOL_ROUNDS):
+    for left in range(MAX_TOOL_ROUNDS, -1, -1):
+        if not left:  # out of rounds: one last reply without tools, so the research still ends in an answer
+            print(f"\n{DIM}[{MAX_TOOL_ROUNDS} rounds used, answering now]{RESET}")
+            messages.append({"role": "user", "content": ANSWER_PROMPT})
         # Buffer the draft only when it might be replaced by the no-search check.
         buffer = check and not used_tools
         content, thinking, calls = "", "", []
         if buffer:
             print(f"{DIM}…thinking{RESET}", end="\r", flush=True)
-        for kind, value in stream_chat(model, messages, think):
+        for kind, value in stream_chat(model, messages, think, tools=left > 0):
             if kind == "content":
                 content += value
                 if not buffer:
@@ -156,21 +176,14 @@ def run_turn(model, messages, think, check):
         reply = {"role": "assistant", "content": content}
         if thinking:
             reply["reasoning_content"] = thinking
-        if calls:
+        if calls and left:
             reply["tool_calls"] = calls
         messages.append(reply)
 
-        if calls:
+        if calls and left:
             used_tools = True
             for c in calls:
-                fn = c["function"]["name"]
-                try:
-                    args = json.loads(c["function"]["arguments"] or "{}")
-                except ValueError:
-                    args = {}
-                label = args.get("query") or args.get("url") or ""
-                print(f"\n{CYAN}🔎 {fn}: {label}{RESET}", flush=True)
-                result = TOOLS[fn](**args) if fn in TOOLS else f"Unknown tool {fn}"
+                result = call_tool(c["function"]["name"], c["function"]["arguments"])
                 messages.append({"role": "tool", "tool_call_id": c["id"], "content": result})
             continue
 
@@ -191,8 +204,6 @@ def run_turn(model, messages, think, check):
             print(" " * 12 + "\r" + content, end="")
         print()
         return content
-    print(f"\n{DIM}[stopped after {MAX_TOOL_ROUNDS} tool rounds]{RESET}")
-    return content
 
 
 def main():
@@ -208,7 +219,10 @@ def main():
 
     if a.prompt:
         messages.append({"role": "user", "content": " ".join(a.prompt)})
-        run_turn(a.model, messages, think, not a.no_check)
+        try:
+            run_turn(a.model, messages, think, not a.no_check)
+        except httpx.HTTPError as e:
+            return f"inkling: model server at {OMLX}: {e}"
         print()
         return
 
@@ -227,11 +241,16 @@ def main():
             messages = messages[:1]
             print(f"{DIM}cleared{RESET}")
             continue
+        before = len(messages)
         messages.append({"role": "user", "content": q})
         try:
             run_turn(a.model, messages, think, not a.no_check)
         except KeyboardInterrupt:
-            print(f"\n{DIM}[interrupted]{RESET}")
+            del messages[before:]  # half a turn (a tool call without its result) would confuse the next one
+            print(f"\n{DIM}[interrupted; that question was dropped]{RESET}")
+        except httpx.HTTPError as e:
+            del messages[before:]
+            print(f"\n{DIM}[model server at {OMLX}: {e}]\nThe conversation is kept; ask again.{RESET}")
 
 
 if __name__ == "__main__":
