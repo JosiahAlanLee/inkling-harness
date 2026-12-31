@@ -38,7 +38,18 @@ def _placeholder(engine):
     return _ph[id(engine)]
 
 
-def find_takes(engine, tokens):
+def _valid_audio_array(a, expected_dim=None):
+    """Validate ears .npy embeddings before injecting into Zap KV-cache (prevents shape/NaN poisoning)."""
+    if not isinstance(a, np.ndarray) or a.ndim != 2 or a.shape[0] != N_TOK:
+        return False
+    if expected_dim is not None and a.shape[1] != expected_dim:
+        return False
+    if not np.isfinite(a).all():
+        return False
+    return True
+
+
+def find_takes(engine, tokens, expected_dim=None):
     """{index in tokens: audio vector} for every registered take found in this token run."""
     ph = _placeholder(engine)
     over, i, n = {}, 0, len(tokens)
@@ -56,11 +67,17 @@ def find_takes(engine, tokens):
                 m = re.findall(r"\b(take|sides) (\d+)", engine.tokenizer.decode(tokens[max(0, i - 24):i]), re.I)[-1:]
             path = SPOOL / f"{m[0][0].lower()}-{int(m[0][1]):04d}.npy" if m else None
             if path is not None and path.is_file():
-                a = np.load(path).astype(np.float32)
-                if a.shape[0] == N_TOK:
+                try:
+                    a = np.load(path).astype(np.float32)
+                except Exception as e:
+                    print(f"[ears] skipped unreadable {path.name}: {e}", flush=True)
+                    a = None
+                if a is not None and _valid_audio_array(a, expected_dim=expected_dim):
                     for k in range(N_TOK):
                         over[i + k] = a[k]
                     print(f"[ears] {m[0][0].lower()} {int(m[0][1]):04d} heard at token {i}", flush=True)
+                elif a is not None:
+                    print(f"[ears] skipped invalid {path.name}: shape={getattr(a, 'shape', None)}", flush=True)
         i = j
     return over
 
@@ -68,10 +85,15 @@ def find_takes(engine, tokens):
 def prefill(self, state, tokens, cancelled=lambda: False):
     if not tokens:
         return state
-    over = find_takes(self, tokens)
+    inner = self.model.model
+    expected_dim = None
+    try:
+        expected_dim = int(inner.embed.weight.shape[-1])
+    except Exception:
+        expected_dim = None
+    over = find_takes(self, tokens, expected_dim=expected_dim)
     if not over:
         return _orig_prefill(self, state, tokens, cancelled)
-    inner = self.model.model
     with mx.stream(self.stream):
         uid = -1
         start = self.length(state.cache)

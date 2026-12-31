@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "carte_blanche",
+  "title": "Inkling's Choice — Living Hand Percussion Carte Blanche",
+  "bpm_range": [68.0, 155.0],
+  "swing_range": [0.500, 0.620],
+  "min_seconds": 210.0,
+  "min_onsets": 0.45,
+  "max_onsets": 6.0,
+  "lra_range": [3.5, 16.0],
+  "sub_lo": 0.10,
+  "sub_bass_min": 0.30,
+  "kick_min_gap": 0.0,
+  "kick_pct_min": 50.0,
+  "dt_kicks_max": 999,
+  "take_floor": 4213,
+  "house_rules": {
+    "dry_kick": true,
+    "wet_leads": true,
+    "snare_wire": 0.0,
+    "max_hand_drum_base_hz": 135.0,
+    "ban_machines": ["fmperc", "studio_hats", "perc", "horror_drums", "thing_drums"]
+  },
+  "seq_rotation": [
+    "shield_geomancy",
+    "parametron_vote",
+    "double_helix",
+    "seance_ghost",
+    "yarrow_kamea",
+    "watchtower_dream",
+    "lattice_bindubba",
+    "sigil_dream",
+    "namagiri_dream"
+  ],
+  "hand_drum_rotation": [
+    "conga_112",
+    "tumba_92",
+    "djembe_96",
+    "quinto_124",
+    "frame_86"
+  ],
+  "slots": [],
+  "brief_text": "Open creative freedom across 68-155 BPM and any mood/genre/synth pairing, powered by the permanent living hand-percussion rig and Policy 113 mix hierarchy."
+}

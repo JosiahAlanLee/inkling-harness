@@ -36,10 +36,18 @@ def load_thresholds():
 WINDOW, HOP_S = 120.0, 60.0          # seconds; the middle, the start and the end are always among the windows
 N_FFT, HOP = 2048, 512; FPS = SR / HOP
 QUIET = 1e-6                         # frames 60 dB under the song's loud frames are inaudible: fades and dither don't count
+DECODE_TIMEOUT_S = float(os.environ.get('COMFORT_DECODE_TIMEOUT', '120'))
 
 def decode(p):
     """The whole file as [samples, 2] float32 at SR; None if ffmpeg could not read it all."""
-    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(p), '-map', '0:a:0', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
+    try:
+        r = subprocess.run(
+            ['ffmpeg', '-nostdin', '-v', 'error', '-i', str(p), '-map', '0:a:0', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
+            capture_output=True,
+            timeout=DECODE_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired:
+        return None
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2) if r.returncode == 0 else None
 
 def window_starts(d):
