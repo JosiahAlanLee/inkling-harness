@@ -1,0 +1,256 @@
+{
+  "leviathan_commit": "328f6f1",
+  "ref_kick": "anadrum:kick",
+  "ref_kick_rms_dbfs": -24.07,
+  "machines": {
+    "anadrum:kick": {
+      "machine": "anadrum",
+      "role": "kick",
+      "ref_level": 0.7,
+      "rms_dbfs": -24.07,
+      "peak_dbfs": -13.35,
+      "recommended_level": 0.88
+    },
+    "kick:kick": {
+      "machine": "kick",
+      "role": "kick",
+      "ref_level": 0.7,
+      "rms_dbfs": -23.32,
+      "peak_dbfs": -14.69,
+      "recommended_level": 0.88
+    },
+    "sub:bass": {
+      "machine": "sub",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -34.51,
+      "peak_dbfs": -17.66,
+      "delta_vs_kick_db": -10.44,
+      "recommended_level": 1.22
+    },
+    "bass:bass": {
+      "machine": "bass",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -26.22,
+      "peak_dbfs": -15.7,
+      "delta_vs_kick_db": -2.15,
+      "recommended_level": 0.67
+    },
+    "pvx2:bass": {
+      "machine": "pvx2",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -27.76,
+      "peak_dbfs": -16.19,
+      "delta_vs_kick_db": -3.69,
+      "recommended_level": 0.8
+    },
+    "ion:bass": {
+      "machine": "ion",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -30.94,
+      "peak_dbfs": -14.69,
+      "delta_vs_kick_db": -6.87,
+      "recommended_level": 1.16
+    },
+    "acid:bass": {
+      "machine": "acid",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -25.54,
+      "peak_dbfs": -10.12,
+      "delta_vs_kick_db": -1.47,
+      "recommended_level": 0.62
+    },
+    "west:bass": {
+      "machine": "west",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -27.4,
+      "peak_dbfs": -16.16,
+      "delta_vs_kick_db": -3.33,
+      "recommended_level": 0.77
+    },
+    "fm4:bass": {
+      "machine": "fm4",
+      "role": "bass",
+      "ref_level": 0.7,
+      "rms_dbfs": -40.11,
+      "peak_dbfs": -30.05,
+      "delta_vs_kick_db": -16.04,
+      "recommended_level": 1.22
+    },
+    "czpd:mid": {
+      "machine": "czpd",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -27.15,
+      "peak_dbfs": -15.29,
+      "delta_vs_czpd_db": 0.0,
+      "recommended_group_b_level": 0.5,
+      "recommended_group_c_level": 0.44
+    },
+    "esq1:mid": {
+      "machine": "esq1",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -42.37,
+      "peak_dbfs": -24.98,
+      "delta_vs_czpd_db": -15.22,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.1
+    },
+    "k26:mid": {
+      "machine": "k26",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -30.29,
+      "peak_dbfs": -16.61,
+      "delta_vs_czpd_db": -3.14,
+      "recommended_group_b_level": 0.72,
+      "recommended_group_c_level": 0.63
+    },
+    "otis:mid": {
+      "machine": "otis",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -38.41,
+      "peak_dbfs": -24.69,
+      "delta_vs_czpd_db": -11.26,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.1
+    },
+    "otis2:mid": {
+      "machine": "otis2",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -34.5,
+      "peak_dbfs": -18.78,
+      "delta_vs_czpd_db": -7.35,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.03
+    },
+    "ens:mid": {
+      "machine": "ens",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -22.87,
+      "peak_dbfs": -13.76,
+      "delta_vs_czpd_db": 4.28,
+      "recommended_group_b_level": 0.31,
+      "recommended_group_c_level": 0.27
+    },
+    "vast:mid": {
+      "machine": "vast",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -26.26,
+      "peak_dbfs": -16.76,
+      "delta_vs_czpd_db": 0.89,
+      "recommended_group_b_level": 0.45,
+      "recommended_group_c_level": 0.4
+    },
+    "prism:mid": {
+      "machine": "prism",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -30.63,
+      "peak_dbfs": -21.53,
+      "delta_vs_czpd_db": -3.48,
+      "recommended_group_b_level": 0.75,
+      "recommended_group_c_level": 0.66
+    },
+    "fs77:mid": {
+      "machine": "fs77",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -29.91,
+      "peak_dbfs": -18.35,
+      "delta_vs_czpd_db": -2.76,
+      "recommended_group_b_level": 0.69,
+      "recommended_group_c_level": 0.6
+    },
+    "fm4:mid": {
+      "machine": "fm4",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -40.06,
+      "peak_dbfs": -30.22,
+      "delta_vs_czpd_db": -12.91,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.1
+    },
+    "west:mid": {
+      "machine": "west",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -27.4,
+      "peak_dbfs": -16.68,
+      "delta_vs_czpd_db": -0.25,
+      "recommended_group_b_level": 0.51,
+      "recommended_group_c_level": 0.45
+    },
+    "coda:mid": {
+      "machine": "coda",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -41.78,
+      "peak_dbfs": -8.81,
+      "delta_vs_czpd_db": -14.63,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.1
+    },
+    "chrd:mid": {
+      "machine": "chrd",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -33.93,
+      "peak_dbfs": -21.78,
+      "delta_vs_czpd_db": -6.78,
+      "recommended_group_b_level": 1.09,
+      "recommended_group_c_level": 0.96
+    },
+    "sid:mid": {
+      "machine": "sid",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -24.13,
+      "peak_dbfs": -14.0,
+      "delta_vs_czpd_db": 3.02,
+      "recommended_group_b_level": 0.35,
+      "recommended_group_c_level": 0.31
+    },
+    "digiwave:mid": {
+      "machine": "digiwave",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -15.92,
+      "peak_dbfs": -12.42,
+      "delta_vs_czpd_db": 11.23,
+      "recommended_group_b_level": 0.22,
+      "recommended_group_c_level": 0.2
+    },
+    "gendyn:mid": {
+      "machine": "gendyn",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -34.1,
+      "peak_dbfs": -22.02,
+      "delta_vs_czpd_db": -6.95,
+      "recommended_group_b_level": 1.11,
+      "recommended_group_c_level": 0.98
+    },
+    "droid_neural:mid": {
+      "machine": "droid_neural",
+      "role": "mid",
+      "ref_level": 0.7,
+      "rms_dbfs": -35.35,
+      "peak_dbfs": -22.86,
+      "delta_vs_czpd_db": -8.2,
+      "recommended_group_b_level": 1.15,
+      "recommended_group_c_level": 1.1
+    }
+  }
+}

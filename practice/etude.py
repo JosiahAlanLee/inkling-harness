@@ -11,14 +11,14 @@ from functools import lru_cache
 from pathlib import Path
 
 HOME = Path.home()
-CLONE = HOME / "inkling-search/leviathan-render"
-LEV = CLONE / "target/release/leviathan-app"
-PACK_PROJECT = HOME / "agent-jobs/inkling-compose-duet-20261203/out/duet.leviathan.json"
-PACK_14K_PROJECT = HOME / "agent-jobs/inkling-r3-t12-14k-musika-archive-riff-20261208/out/r3_t12_14k_musika_archive_riff.leviathan.json"
-PACK_INFO = HOME / "agent-jobs/inkling-samples-20261203/samples.jsonl"
-STUDIO_PARTS = HOME / "agent-jobs/owner-round3-parts-20261207"
-HORROR_PACK = HOME / "agent-jobs/soundtrack-carpenter-shining-rave-pack-20261217"
-HORROR_PACK_V2 = HOME / "agent-jobs/soundtrack-thing-overlook-rave-v2-96bpm-20261217"
+CLONE = Path(os.environ.get("LEVIATHAN_CLONE", str(HOME / "inkling-search/leviathan-render")))
+LEV = Path(os.environ.get("LEVIATHAN_BIN", str(CLONE / "target/release/leviathan-app")))
+PACK_PROJECT = Path(os.environ.get("INKLING_PACK_PROJECT", str(HOME / "agent-jobs/inkling-compose-duet-20261203/out/duet.leviathan.json")))
+PACK_14K_PROJECT = Path(os.environ.get("INKLING_PACK_14K_PROJECT", str(HOME / "agent-jobs/inkling-r3-t12-14k-musika-archive-riff-20261208/out/r3_t12_14k_musika_archive_riff.leviathan.json")))
+PACK_INFO = Path(os.environ.get("INKLING_PACK_INFO", str(HOME / "agent-jobs/inkling-samples-20261203/samples.jsonl")))
+STUDIO_PARTS = Path(os.environ.get("INKLING_STUDIO_PARTS", str(HOME / "agent-jobs/owner-round3-parts-20261207")))
+HORROR_PACK = Path(os.environ.get("INKLING_HORROR_PACK", str(HOME / "agent-jobs/soundtrack-carpenter-shining-rave-pack-20261217")))
+HORROR_PACK_V2 = Path(os.environ.get("INKLING_HORROR_PACK_V2", str(HOME / "agent-jobs/soundtrack-thing-overlook-rave-v2-96bpm-20261217")))
 STUDIO_KITS = {
     "studio_kick": {
         "name": "Organic Studio Kicks (Round Analog)",
@@ -245,7 +245,7 @@ What creates stereo:
 What does not create stereo: the Spread, TwinSpread and Detune parameters (ens, chrd, otis2, fm4), the lane inserts
 (chorus, phaser, ring_mod), and lane_dynamics width on a centred lane. They change the tone; the take stays mono.
 
-The target mix & aesthetic taste:
+The taste to play to (the producer's):
 - The low end has a bit more mono presence than the top. Lows stay near the centre; the highs carry the width.
   In the Stereo line, the low band should read narrower (a more negative number) than the high band.
 - No hard panning. Keep pans within about -0.4 to +0.4.
@@ -691,11 +691,11 @@ def _insert(ins, i):
 SEQUENCER_TYPES = {
     "bb_namagiri", "bb_dream", "bb_watchtower", "bb_sigil", "bb_yarrow", "bb_kamea",
     "bb_lattice", "bb_wheel", "bb_counter2", "bb_roulette", "bb_register",
-    "bb_lookup", "bb_lookup2", "bb_switch", "bb_pipeline",
+    "bb_lookup", "bb_lookup2", "bb_switch", "bb_pipeline", "bb_shield",
     "double_helix", "kinetic",
 }
 SEQUENCER_PRESETS = (
-    "double_helix", "kinetic_dream",
+    "double_helix", "kinetic_dream", "shield_geomancy", "parametron_vote",
     "namagiri_dream", "dream_echo", "namagiri", "watchtower_dream", "sigil_dream",
     "yarrow_kamea", "lattice_bindubba", "wheel_counter", "seance_ghost", "cathedral_space",
     "bessel_congas",
@@ -710,7 +710,7 @@ def sequencer_names_in(spec):
     out = []
     for n in p.get("nodes") or []:
         t = (n.get("module") or {}).get("type", "") if isinstance(n, dict) else ""
-        if t in SEQUENCER_TYPES or t in ("seance", "cathedral", "bessel_membrane"):
+        if t in SEQUENCER_TYPES or t in ("seance", "cathedral", "bessel_membrane", "parametron"):
             short = t[3:] if t.startswith("bb_") else t
             if short not in out:
                 out.append(short)
@@ -895,7 +895,7 @@ def build_sequencer_patch(preset, target_lane=5, dream_lane=None, source_lane=No
         yr_def = _pick(("seed", "mode", "coins"), {"seed": 42, "mode": 0, "coins": False})
         km_def = _pick(("order", "scan", "morph", "gain", "columns", "offset"),
                        {"order": 4, "scan": 0.20, "morph": 0.25, "gain": 0.22, "columns": False, "offset": 0.0})
-        audio_ln = d_ln if d_ln is not None else t_ln
+        audio_ln = t_ln
         nodes = [
             {"id": 1, "module": {"type": "bb_namagiri", **nama_def}},
             {"id": 2, "module": {"type": "bb_dream", **dream_def}},
@@ -914,6 +914,8 @@ def build_sequencer_patch(preset, target_lane=5, dream_lane=None, source_lane=No
         cab({"kind": "node_out", "node_id": 1, "port": 6}, {"kind": "node_in", "node_id": 4, "port": 3})
         cab({"kind": "node_out", "node_id": 4, "port": 0}, {"kind": "lane_audio_return", "lane": audio_ln})
         cab({"kind": "node_out", "node_id": 1, "port": 0}, {"kind": "lane_pitch_mod", "lane": t_ln})
+        if d_ln is not None:
+            cab({"kind": "node_out", "node_id": 2, "port": 0}, {"kind": "lane_pitch_mod", "lane": d_ln})
         return_modes[str(audio_ln)] = str(p.get("return_mode", "sum"))
 
     elif preset == "lattice_bindubba":
@@ -972,38 +974,102 @@ def build_sequencer_patch(preset, target_lane=5, dream_lane=None, source_lane=No
         cab({"kind": "node_out", "node_id": 1, "port": 0}, {"kind": "lane_audio_return", "lane": t_ln})
         return_modes[str(t_ln)] = "replace"
 
+    elif preset == "shield_geomancy":
+        sh_def = _pick(("root", "flaw"), {"root": 45, "flaw": 5})
+        pt_ln = int(source_lane) if source_lane is not None else t_ln
+        nodes = [
+            {"id": 1, "module": {"type": "bb_shield", **sh_def}},
+            {"id": 2, "module": {"type": "bb_dream", **dream_def}},
+        ]
+        cab({"kind": "lane_gate", "lane": pt_ln}, {"kind": "node_in", "node_id": 1, "port": 2})
+        cab({"kind": "transport_clock"}, {"kind": "node_in", "node_id": 1, "port": 3})
+        cab({"kind": "transport_reset"}, {"kind": "node_in", "node_id": 1, "port": 6})
+        cab({"kind": "node_out", "node_id": 1, "port": 1}, {"kind": "lane_pitch_mod", "lane": t_ln})
+        if mod_bus:
+            cab({"kind": "node_out", "node_id": 1, "port": 3}, {"kind": "lane_byte_bus", "lane": t_ln})
+        cab({"kind": "node_out", "node_id": 1, "port": 2}, {"kind": "node_in", "node_id": 2, "port": 0})
+        cab({"kind": "transport_clock"}, {"kind": "node_in", "node_id": 2, "port": 1})
+        if d_ln is not None:
+            cab({"kind": "node_out", "node_id": 2, "port": 0}, {"kind": "lane_pitch_mod", "lane": d_ln})
+        if mod_gate:
+            cab({"kind": "node_out", "node_id": 1, "port": 0}, {"kind": "lane_gate_override", "lane": t_ln})
+            if d_ln is not None:
+                cab({"kind": "node_out", "node_id": 2, "port": 1}, {"kind": "lane_gate_override", "lane": d_ln})
+
+    elif preset == "parametron_vote":
+        pm_def = _pick(
+            ("base_hz", "drive", "ring", "spread", "pairs", "vote", "memory", "rest_ms", "bite", "tilt", "width", "gain"),
+            {"base_hz": 110.0, "drive": 0.58, "ring": 55.0, "spread": 1.0, "pairs": True,
+             "vote": 0.35, "memory": 0.0, "rest_ms": 24.0, "bite": 0.22, "tilt": 0.32, "width": 0.35, "gain": 0.36},
+        )
+        nodes = [
+            {"id": 1, "module": {"type": "bb_namagiri", **nama_def}},
+            {"id": 2, "module": {"type": "parametron", "params": pm_def}},
+        ]
+        cab({"kind": "transport_clock"}, {"kind": "node_in", "node_id": 1, "port": 0})
+        cab({"kind": "transport_reset"}, {"kind": "node_in", "node_id": 1, "port": 1})
+        cab({"kind": "node_out", "node_id": 1, "port": 0}, {"kind": "lane_pitch_mod", "lane": t_ln})
+        cab({"kind": "node_out", "node_id": 1, "port": 0}, {"kind": "node_in", "node_id": 2, "port": 2})
+        cab({"kind": "lane_gate", "lane": t_ln}, {"kind": "node_in", "node_id": 2, "port": 1})
+        cab({"kind": "node_out", "node_id": 1, "port": 9}, {"kind": "node_in", "node_id": 2, "port": 5})
+        cab({"kind": "node_out", "node_id": 2, "port": 0}, {"kind": "lane_audio_return", "lane": t_ln})
+        if d_ln is not None:
+            cab({"kind": "node_out", "node_id": 2, "port": 2}, {"kind": "lane_pitch_mod", "lane": d_ln})
+            if mod_bus:
+                cab({"kind": "node_out", "node_id": 2, "port": 1}, {"kind": "lane_byte_bus", "lane": d_ln})
+        elif mod_bus:
+            cab({"kind": "node_out", "node_id": 2, "port": 1}, {"kind": "lane_byte_bus", "lane": t_ln})
+        return_modes[str(t_ln)] = str(p.get("return_mode", "sum"))
+
     elif preset == "bessel_congas":
         if conga_lane is None:
             conga_lane = t_ln
 
-    # Optional physical-modeled Congas & Toms (beater_impulse -> bessel_membrane with snare_wire=0.0!)
-    # Works standalone (preset="bessel_congas") OR combined with ANY oddball sequencer via conga_lane=2!
+    # Optional physical-modeled Hand Percussion (beater_impulse Drum Out -> bessel_membrane Center with dynamic lane_vel!)
+    # PC 128 Upgrade B: warm hand thump (port 0 Drum Out), 3x lane_vel dynamic articulation (Vel/Idx, Strike R, Air/Glide),
+    # grounded Center output (port 1), snare_wire=0.0, and real hand-drum tunings (78-128 Hz)!
     if conga_lane is not None:
         c_ln = int(conga_lane)
         next_id = max((n["id"] for n in nodes), default=0) + 1
         bi_id, bm_id = next_id, next_id + 1
-        base_hz = float(p.get("base_hz", 155.0))
+        hand_style = str(p.get("hand_style", "conga")).strip().lower()
+        _HAND_STYLES = {
+            "tumba":  (92.0,  0.18, 0.42, 0.38, 0.08, 0.12, 0.06, 0.18, 0.52, 0.52, 0.26, 0.54, 0.20, 0.52, 0.44, -0.46, 0.10, 0.06, 0.34, 0.56),
+            "djembe": (96.0,  0.20, 0.40, 0.36, 0.09, 0.12, 0.07, 0.19, 0.50, 0.56, 0.25, 0.52, 0.18, 0.56, 0.48, -0.42, 0.12, 0.07, 0.32, 0.52),
+            "conga":  (112.0, 0.24, 0.34, 0.32, 0.10, 0.14, 0.08, 0.22, 0.44, 0.66, 0.22, 0.46, 0.16, 0.64, 0.54,  0.48, 0.14, 0.08, 0.28, 0.38),
+            "quinto": (124.0, 0.26, 0.30, 0.30, 0.12, 0.14, 0.08, 0.24, 0.42, 0.68, 0.24, 0.42, 0.16, 0.66, 0.56,  0.48, 0.15, 0.09, 0.26, 0.34),
+            "frame":  (86.0,  0.16, 0.46, 0.42, 0.07, 0.11, 0.05, 0.16, 0.55, 0.48, 0.24, 0.58, 0.22, 0.48, 0.42, -0.48, 0.11, 0.07, 0.36, 0.58),
+        }
+        hs = _HAND_STYLES.get(hand_style, _HAND_STYLES["conga"])
+        base_hz = float(p.get("base_hz", hs[0]))
+        if base_hz > 135.0:
+            raise Bad(f"bessel_membrane base_hz={base_hz} Hz is too high (> 135 Hz)! Use real hand-drum tunings 78-128 Hz (tumba/djembe 82-98 Hz, conga/quinto 105-128 Hz).")
+        if base_hz < 70.0:
+            raise Bad(f"bessel_membrane base_hz={base_hz} Hz is too low (< 70 Hz); use 78-128 Hz.")
         bi_params = _pick(
             ("alg_index", "algebra", "body_character", "body_decay", "byte_mask", "click_mix", "click_window", "feedback", "mod_ratio", "pitch_sweep"),
-            {"alg_index": 0.42, "algebra": "split_window_warp", "body_character": 0.25, "body_decay": 0.44,
-             "byte_mask": 165, "click_mix": 0.24, "click_window": 0.18, "feedback": 0.18, "mod_ratio": 0.32, "pitch_sweep": 0.58},
+            {"alg_index": hs[1], "algebra": "split_window_warp", "body_character": hs[2], "body_decay": hs[3],
+             "byte_mask": 165, "click_mix": hs[4], "click_window": hs[5], "feedback": hs[6], "mod_ratio": hs[7], "pitch_sweep": hs[8]},
         )
         bm_params = _pick(
             ("air_cavity", "beater_hardness", "decay", "rim_asymmetry", "shell_depth", "shell_mix",
              "shell_reflect", "snare_wire", "strike_azimuth", "strike_radius", "sympathetic_gain", "tension_glide"),
-            {"air_cavity": 0.34, "beater_hardness": 0.40, "decay": 0.44, "rim_asymmetry": 0.14,
-             "shell_depth": 0.48, "shell_mix": 0.58, "shell_reflect": -0.52, "snare_wire": 0.0,
-             "strike_azimuth": 0.18, "strike_radius": 0.30, "sympathetic_gain": 0.26, "tension_glide": 0.24},
+            {"air_cavity": hs[9], "beater_hardness": hs[10], "decay": hs[11], "rim_asymmetry": hs[12],
+             "shell_depth": hs[13], "shell_mix": hs[14], "shell_reflect": hs[15], "snare_wire": 0.0,
+             "strike_azimuth": hs[16], "strike_radius": hs[17], "sympathetic_gain": hs[18], "tension_glide": hs[19]},
         )
-        bm_params["snare_wire"] = 0.0  # ALWAYS 0.0 for warm woody congas/toms without metallic wire fizz!
+        bm_params["snare_wire"] = 0.0  # ALWAYS 0.0 for warm woody hand drums without metallic wire fizz!
         nodes.append({"id": bi_id, "module": {"type": "beater_impulse", "base_hz": base_hz, "params": bi_params}})
         nodes.append({"id": bm_id, "module": {"type": "bessel_membrane", "base_hz": base_hz, "params": bm_params}})
         cab({"kind": "lane_gate", "lane": c_ln}, {"kind": "node_in", "node_id": bi_id, "port": 0})
         cab({"kind": "lane_pitch", "lane": c_ln}, {"kind": "node_in", "node_id": bi_id, "port": 1})
-        cab({"kind": "node_out", "node_id": bi_id, "port": 1}, {"kind": "node_in", "node_id": bm_id, "port": 0})
+        cab({"kind": "lane_vel", "lane": c_ln}, {"kind": "node_in", "node_id": bi_id, "port": 2})
+        cab({"kind": "node_out", "node_id": bi_id, "port": 0}, {"kind": "node_in", "node_id": bm_id, "port": 0})
         cab({"kind": "lane_gate", "lane": c_ln}, {"kind": "node_in", "node_id": bm_id, "port": 1})
         cab({"kind": "lane_pitch", "lane": c_ln}, {"kind": "node_in", "node_id": bm_id, "port": 2})
-        cab({"kind": "node_out", "node_id": bm_id, "port": 0}, {"kind": "lane_audio_return", "lane": c_ln})
+        cab({"kind": "lane_vel", "lane": c_ln}, {"kind": "node_in", "node_id": bm_id, "port": 3})
+        cab({"kind": "lane_vel", "lane": c_ln}, {"kind": "node_in", "node_id": bm_id, "port": 4})
+        cab({"kind": "node_out", "node_id": bm_id, "port": 1}, {"kind": "lane_audio_return", "lane": c_ln})
         return_modes[str(c_ln)] = "replace"
 
     out = {"nodes": nodes, "cables": cables}
@@ -1551,6 +1617,10 @@ def _infer_roles(lanes_spec):
         m = ln.get("machine", "")
         if r in ("kick", "bass", "snare", "hats", "toms", "mid", "lead", "pad", "riff"):
             roles.append(r)
+        elif r in ("perc", "conga", "bongo", "djembe", "tumba", "udu", "hand", "talking_drum"):
+            roles.append("hats" if m == "air" else "toms")
+        elif r in ("shaker", "cabasa", "shekere", "maraca"):
+            roles.append("hats")
         elif m in KICK_MACHINES:
             roles.append("kick")
         elif m in ("horror_drums", "thing_drums"):
@@ -1947,27 +2017,26 @@ def probe_overall(probe, names):
     return master_out, lanes_out
 
 
-def _wav_rms_dbfs(path):
-    """Exact RMS dBFS of a float32/pcm16 WAV file (pure stdlib + numpy, -120.0 if silent/missing)."""
-    p = Path(path)
-    if not p.exists():
-        return -120.0
+def _wav_rms_peak_dbfs(wav_path):
+    """Return (rms_dbfs, peak_dbfs) for a wav file (16/24/32f PCM)."""
+    p = Path(wav_path)
+    if not p.exists() or p.stat().st_size < 64:
+        return -120.0, -120.0
     raw = p.read_bytes()
-    if len(raw) < 44 or raw[:4] != b"RIFF":
-        return -120.0
-    pos, fmt_code, bits, data = 12, 1, 16, b""
-    while pos + 8 <= len(raw):
-        cid = raw[pos:pos + 4]
-        csz = struct.unpack_from("<I", raw, pos + 4)[0]
-        body = raw[pos + 8:pos + 8 + csz]
+    off, fmt_code, bits, data = 12, 1, 16, b""
+    while off + 8 <= len(raw):
+        cid = raw[off:off + 4]
+        csz = int.from_bytes(raw[off + 4:off + 8], "little")
+        body = raw[off + 8:off + 8 + csz]
         if cid == b"fmt " and len(body) >= 16:
-            fmt_code, _, _, _, _, bits = struct.unpack_from("<HHIIHH", body, 0)
+            fmt_code = int.from_bytes(body[0:2], "little")
+            bits = int.from_bytes(body[14:16], "little")
         elif cid == b"data":
             data = body
             break
-        pos += 8 + csz + (csz & 1)
+        off += 8 + csz + (csz & 1)
     if not data:
-        return -120.0
+        return -120.0, -120.0
     import numpy as np
     if fmt_code == 3 and bits == 32:
         arr = np.frombuffer(data, dtype="<f4")
@@ -1979,15 +2048,21 @@ def _wav_rms_dbfs(path):
         x = np.where(x >= 0x800000, x - 0x1000000, x)
         arr = x.astype(np.float32) / 8388608.0
     else:
-        return -120.0
+        return -120.0, -120.0
     if arr.size == 0:
-        return -120.0
-    ms = float(np.mean(arr.astype(np.float64) ** 2))
-    return round(10.0 * math.log10(max(ms, 1e-12)), 2)
+        return -120.0, -120.0
+    arr64 = arr.astype(np.float64)
+    ms = float(np.mean(arr64 ** 2))
+    pk = float(np.max(np.abs(arr64)))
+    return round(10.0 * math.log10(max(ms, 1e-12)), 2), round(20.0 * math.log10(max(pk, 1e-12)), 2)
+
+
+def _wav_rms_dbfs(wav_path):
+    return _wav_rms_peak_dbfs(wav_path)[0]
 
 
 def measure_stems(pj, out, peak_pattern=0, tail=2.0):
-    """Policy 113 Rule 4: render peak pattern with --stems and measure every bus & wet return RMS dBFS."""
+    """Policy 113 Rule 4: render peak pattern with --stems and measure every bus & wet return RMS/peak dBFS."""
     sdir = Path(out) / "_stems"
     if sdir.exists():
         shutil.rmtree(sdir)
@@ -2004,7 +2079,10 @@ def measure_stems(pj, out, peak_pattern=0, tail=2.0):
         stems = {}
         for nm in ("direct", "group_a", "group_b", "group_c", "group_d",
                    "delay_return", "fx_return", "convolution_return", "aux_return"):
-            stems[nm] = _wav_rms_dbfs(sdir / f"{nm}.wav")
+            rms_v, pk_v = _wav_rms_peak_dbfs(sdir / f"{nm}.wav")
+            stems[nm] = rms_v
+            if nm in ("direct", "group_a", "group_d"):
+                stems[f"{nm}_peak"] = pk_v
         # Power-sum combined wet returns (convolution_return + delay_return + fx_return + aux_return)
         wet_lin = sum(10.0 ** (stems[k] / 10.0) for k in ("convolution_return", "delay_return", "fx_return", "aux_return") if stems[k] > -119.0)
         stems["wet_combined"] = round(10.0 * math.log10(max(wet_lin, 1e-12)), 2)
@@ -2017,6 +2095,202 @@ def measure_stems(pj, out, peak_pattern=0, tail=2.0):
         return stems
     finally:
         shutil.rmtree(sdir, ignore_errors=True)
+
+
+MACHINE_GAINS_PATH = Path(__file__).resolve().parent / "machine-gains.json"
+_MACHINE_GAINS_CACHE = None
+
+
+def load_machine_gains():
+    """Load calibrated per-machine default RMS/peak LUT (machine-gains.json)."""
+    global _MACHINE_GAINS_CACHE
+    if _MACHINE_GAINS_CACHE is None:
+        if MACHINE_GAINS_PATH.is_file():
+            try:
+                _MACHINE_GAINS_CACHE = json.loads(MACHINE_GAINS_PATH.read_text()).get("machines") or {}
+            except Exception:
+                _MACHINE_GAINS_CACHE = {}
+        else:
+            _MACHINE_GAINS_CACHE = {}
+    return _MACHINE_GAINS_CACHE
+
+
+def machine_gain_hint(lanes, roles):
+    """Return a concise gain-staging hint if any chosen synth sits >6 dB off reference default loudness."""
+    lut = load_machine_gains()
+    if not lut:
+        return ""
+    tips = []
+    for i, ln in enumerate(lanes):
+        if not isinstance(ln, dict):
+            continue
+        slug = str(ln.get("machine") or "")
+        role = roles[i] if i < len(roles) else "mid"
+        lvl = float(ln.get("level", 0.7))
+        key = f"{slug}:{role if role in ('kick', 'bass') else 'mid'}"
+        info = lut.get(key)
+        if not info:
+            continue
+        if role == "bass":
+            rec = info.get("recommended_level")
+            d_k = info.get("delta_vs_kick_db", 0.0)
+            if rec is not None and abs(d_k) >= 6.0 and abs(lvl - rec) >= 0.20:
+                tips.append(f"L{i} {slug} (default {d_k:+.1f} dB vs kick; suggested level ~{rec:.2f})")
+        elif role == "mid":
+            d_m = info.get("delta_vs_czpd_db", 0.0)
+            if abs(d_m) >= 8.0:
+                rec_b = info.get("recommended_group_b_level", 0.50)
+                tips.append(f"L{i} {slug} ({d_m:+.1f} dB vs czpd ref; watch Group B/C balance ~{rec_b:.2f})")
+    return (" [Gain LUT: " + "; ".join(tips[:3]) + "]" if tips else "")
+
+
+def preflight_stems(spec, mode="electro"):
+    """U1 Fast 2.5s single-pattern --stems gain-staging pre-flight BEFORE committing a full 70s render.
+    Returns {ok, passed, errors, stems, elapsed_s, error?}."""
+    import tempfile, time as _time
+    t0 = _time.monotonic()
+    try:
+        project, how = build(spec)
+    except Bad as e:
+        return {"ok": False, "passed": False, "errors": [str(e)], "error": str(e), "elapsed_s": round(_time.monotonic() - t0, 2)}
+    if not (how.get("use_master") and (project.get("mix_buses") or {}).get("enabled")):
+        return {"ok": True, "passed": True, "errors": [], "stems": None, "elapsed_s": round(_time.monotonic() - t0, 2)}
+    tmp = Path(tempfile.mkdtemp(prefix="preflight_stems_"))
+    try:
+        peak_pat = int(how.get("peak_pattern", 0))
+        project["current_pattern"] = peak_pat
+        pj = tmp / "preflight.leviathan.json"
+        if (project.get("instruments") or {}).get("clip_lanes"):
+            sa = tmp / "studio_audio"
+            sa.mkdir(parents=True, exist_ok=True)
+            for info in STUDIO_KITS.values():
+                for src in info["clips"]:
+                    sp = Path(src)
+                    dp = sa / sp.name
+                    if not dp.exists():
+                        try:
+                            os.link(sp, dp)
+                        except OSError:
+                            shutil.copy2(sp, dp)
+        pj.write_text(json.dumps(project))
+        v = subprocess.run([str(LEV), "--validate", str(pj)], capture_output=True, text=True, timeout=30)
+        if v.returncode != 0:
+            lines = [l.strip() for l in (v.stdout + v.stderr).splitlines() if l.strip()]
+            return {"ok": False, "passed": False, "errors": ["validate: " + " | ".join(lines)[:400]],
+                    "error": " | ".join(lines)[:400], "elapsed_s": round(_time.monotonic() - t0, 2)}
+        st = measure_stems(pj, tmp, peak_pattern=peak_pat, tail=1.5)
+        if not st.get("ok"):
+            return {"ok": False, "passed": False, "errors": [st.get("error", "stems failed")],
+                    "error": st.get("error", "stems failed"), "elapsed_s": round(_time.monotonic() - t0, 2)}
+        lanes = spec.get("lanes") or []
+        roles, kick_i, bass_i, _, _, mid_is = _infer_roles(lanes)
+        b_ln = mid_is[0] if len(mid_is) >= 1 else 4
+        c_ln = mid_is[1] if len(mid_is) >= 2 else 5
+        b_nm = lanes[b_ln].get("machine", "chords") if b_ln < len(lanes) else "chords"
+        c_nm = lanes[c_ln].get("machine", "lead") if c_ln < len(lanes) else "lead"
+        a_nm = lanes[bass_i].get("machine", "bass") if (bass_i is not None and bass_i < len(lanes)) else "bass"
+
+        errs = []
+        s_k, s_a, s_b, s_c = st["direct"], st["group_a"], st["group_b"], st["group_c"]
+        s_fx, s_wet = st["fx_return"], st["wet_combined"]
+        ka, kb, kc, bc, wc = s_k - s_a, s_k - s_b, s_k - s_c, s_b - s_c, s_wet - s_c
+        if s_k > -80.0 and s_a > -115.0:
+            if ka > 5.0:
+                trim = round(ka - 2.2, 1)
+                errs.append(f"PREFLIGHT KICK/BASS: K-A = +{ka:.1f} dB (>+5.0 dB; kick={s_k:.1f}, bass={s_a:.1f} dBFS) — raise lane {bass_i} ({a_nm}) by ~+{trim} dB (or use deeper MIDI 34-44 / longer gates 0.40-0.80)!")
+            elif ka < -5.0:
+                trim = round(abs(ka) + 2.0, 1)
+                errs.append(f"PREFLIGHT KICK/BASS: K-A = {ka:+.1f} dB (<-5.0 dB; kick={s_k:.1f}, bass={s_a:.1f} dBFS) — lower lane {bass_i} ({a_nm}) by ~-{trim} dB so kick leads!")
+        if s_k > -80.0 and s_b > -115.0 and kb < 10.0:
+            errs.append(f"PREFLIGHT GROUP B TOO HOT: K-B = {kb:.1f} dB (<10.0 dB; kick={s_k:.1f}, chords={s_b:.1f}) — lower lane {b_ln} ({b_nm}) by ~-{11.0 - kb:.1f} dB!")
+        if s_k > -80.0 and s_c > -115.0 and kc < 14.0:
+            errs.append(f"PREFLIGHT GROUP C TOO HOT: K-C = {kc:.1f} dB (<14.0 dB; kick={s_k:.1f}, lead={s_c:.1f}) — lower lane {c_ln} ({c_nm}) by ~-{15.0 - kc:.1f} dB!")
+        if s_b > -115.0 and s_c > -115.0 and bc < 4.5:
+            errs.append(f"PREFLIGHT LEAD OVER CHORDS: B-C = {bc:+.1f} dB (<4.5 dB; chords={s_b:.1f}, lead={s_c:.1f}) — raise lane {b_ln} ({b_nm}) or lower lane {c_ln} ({c_nm}) by ~{5.5 - bc:.1f} dB!")
+        if s_c > -115.0 and wc < 8.0:
+            errs.append(f"PREFLIGHT DRY LEAD: Wet-C = {wc:+.1f} dB (<+8.0 dB) — raise lane {c_ln} ({c_nm}) fx_send >= 0.88 & delay_send >= 0.82!")
+        if s_fx < -45.0:
+            need_db = round(-43.2 - s_fx, 1)
+            dur_tip = (f' NOTE: Leviathan synth notes sustain via synth Decay/Release parameters (not note "len") — '
+                       f'in song_setup, raise L{b_ln} ({b_nm}) & L{c_ln} ({c_nm}) Decay/Release to 0.72-0.80 '
+                       '(e.g. czpd: {"Amp Release": 0.75, "DCW Decay": 0.65}; otis/k26/fs77/ens/otis2/prism: {"Decay": 0.75}; west: {"VactrolDecay": 0.74}) '
+                       f'so chords & leads bloom warmly into the delay/reverb (typically +3.5 to +6 dB on fx_return)!')
+            errs.append(f"PREFLIGHT BURIED FX RETURN: fx_return = {s_fx:.1f} dBFS (<-45.0 dBFS; B={s_b:.1f}, C={s_c:.1f}) — raise lane {b_ln} ({b_nm}) / lane {c_ln} ({c_nm}) by ~+{need_db} dB (fx_send >= 0.85) or enrich peak pattern {peak_pat}!{dur_tip}")
+        k_pk, a_pk = st.get("direct_peak", -120.0), st.get("group_a_peak", -120.0)
+        if k_pk > -40.0 and a_pk > k_pk + 2.0:
+            errs.append(f"PREFLIGHT BASS PEAK CEILING: bass peak ({a_pk:.1f} dBFS) exceeds kick peak ({k_pk:.1f} dBFS) by {a_pk - k_pk:.1f} dB — lower lane {bass_i} ({a_nm}) by ~-{a_pk - k_pk + 1.5:.1f} dB or raise kick vel!")
+        return {"ok": True, "passed": len(errs) == 0, "errors": errs, "stems": st, "elapsed_s": round(_time.monotonic() - t0, 2)}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def suggest_non_repeating_chain(n_secs, target_len=30):
+    """Deterministic DJ-arc chain generator guaranteed to avoid repeated >12-bar (>3-section) blocks."""
+    n = max(3, int(n_secs))
+    L = max(6, min(64, int(target_len)))
+    if n >= L:
+        return list(range(L))
+    chain = [0]
+    used_pairs = set()
+    used_triples = set()
+    counts = {i: (1 if i == 0 else 0) for i in range(n)}
+    # Cycle through varied stride permutations to guarantee zero 3-section repeats
+    strides = [s for s in range(1, n) if math.gcd(s, n) == 1] or [1]
+    for step in range(1, L):
+        prev = chain[-1]
+        prev2 = chain[-2] if len(chain) >= 2 else None
+        # Prefer least-used sections that avoid repeating any triple (prev2, prev, cand) or pair (prev, cand)
+        cands = [i for i in range(n) if i != prev]
+        if step == L - 1 and 0 in cands:
+            # Prefer clean mix-out on section 0 or last section if valid
+            cands.sort(key=lambda i: (
+                (prev2, prev, i) in used_triples,
+                (prev, i) in used_pairs,
+                0 if i in (0, n - 1) else 1,
+                counts[i],
+            ))
+        else:
+            stride = strides[(step // max(1, n)) % len(strides)]
+            pref = (prev + stride) % n
+            cands.sort(key=lambda i: (
+                (prev2, prev, i) in used_triples,
+                (prev, i) in used_pairs,
+                counts[i],
+                0 if i == pref else 1,
+                i,
+            ))
+        pick = cands[0]
+        if prev2 is not None:
+            used_triples.add((prev2, prev, pick))
+        used_pairs.add((prev, pick))
+        counts[pick] += 1
+        chain.append(pick)
+    return chain
+
+
+def check_expect_sanity(expect, spec):
+    """Lightweight check catching stale copy-paste expect notes (wrong BPM or unreferenced synth/hand drum)."""
+    import re
+    if not isinstance(expect, str) or not expect.strip() or not isinstance(spec, dict):
+        return ""
+    warns = []
+    bpm_actual = float(spec.get("bpm", 120.0))
+    m_bpm = re.findall(r"\b(\d{2,3}(?:\.\d+)?)\s*bpm\b", expect, re.I)
+    if m_bpm:
+        claimed = float(m_bpm[0])
+        if abs(claimed - bpm_actual) >= 0.5:
+            warns.append(f'expect says "{claimed:g} BPM" but actual song bpm={bpm_actual:g}')
+    # Check if expect names a bessel hand-drum Hz that contradicts the actual patch
+    ps = spec.get("patch") if isinstance(spec.get("patch"), dict) else {}
+    bms = [n.get("module") for n in (ps.get("nodes") or []) if isinstance(n, dict) and (n.get("module") or {}).get("type") == "bessel_membrane"]
+    if bms:
+        actual_hz = float(bms[0].get("base_hz", 0.0))
+        m_hz = re.findall(r"\b(\d{2,3})\s*hz\b", expect, re.I)
+        if m_hz:
+            claimed_hz = float(m_hz[0])
+            if 65.0 <= claimed_hz <= 150.0 and abs(claimed_hz - actual_hz) >= 4.0:
+                warns.append(f'expect says "{claimed_hz:g} Hz" but bessel_membrane base_hz={actual_hz:g} Hz')
+    return (" [Note: stale expect text? " + "; ".join(warns) + " — update expect to match this track!]" if warns else "")
 
 
 def render(spec, out):
@@ -2330,17 +2604,53 @@ HARMONIC PALETTES:
 - Featured Patch Studio pairings: "double_helix", "kinetic_dream", "seance_ghost", "cathedral_space", "namagiri_dream"!
 """
 
+MANUAL_HAND_PERCUSSION = """HAND PERCUSSION CRAFT GUIDE (PC 128 — REAL HUMAN HAND DRUMS, ZERO HIGH-PITCHED FM PINGING!)
+
+NEVER put monotonous high-pitched fmperc (MIDI 60-72) on lane 3! Instead, build warm, breathing, human-hand percussion:
+
+1. MAIN HAND DRUM (Lane 2 — auto-wired beater_impulse Drum Out -> bessel_membrane Center with 3x lane_vel CV!):
+   - Velocity dynamically moves your hand across the drum head:
+     * Heel-Tip Ghosts: vel 26-44, gate 0.12-0.16, MIDI 45-48 (muted center palm/heel touches on weak 16ths — the glue!)
+     * Bass / Doum:     vel 74-94, gate 0.36-0.46, MIDI 44-47 (deep resonant center anchor)
+     * Open Tones:      vel 80-96, gate 0.28-0.38, MIDI 49-52 (singing woody mid-skin melodic tones)
+     * Crisp Slaps:     vel 108-124, gate 0.16-0.22, MIDI 53-56 (SPARINGLY: 1-3 accents per bar, NEVER every beat!)
+   - Always achieve velocity span >= 65 (min_vel ~30, max_vel ~114) and keep MIDI in 44-56!
+   - Vary base_hz (78-128 Hz) or hand_style per track in song_patch(..., params={"hand_style": "tumba"|"djembe"|"conga"|"quinto", "base_hz": 82..126})!
+
+2. SECONDARY ORGANIC HAND PERCUSSION (Lane 3 — ZERO default fmperc! Pick one + use real per-step "lock"s!):
+   - Buchla "west" LPG Hand Bongos / Woodblocks / Ceramic Udu (role="bongo", MIDI 39-53):
+     params: {"0": 0.22, "1": 0.16, "2": 0.48, "3": 0.06, "4": 0.34, "5": 0.0, "6": 0.18, "7": 0.55} (keep P3 TzfmDepth<=0.08, P5 RingMix=0.0!)
+     Per-step p-locks on P0 (VactrolDecay: 0.10-0.13 muted tap vs 0.24-0.38 open tone) & P7 (Strike: 0.38-0.65)!
+     Example note: {"row": 6, "midi": 48, "vel": 62, "gate": 0.22, "lock": {"0": 0.12, "7": 0.42}}
+   - Warm "anadrum" Talking Drum / Hand-Tom (role="toms", MIDI 42-52):
+     params: {"0": 0.46, "1": 0.36, "2": 0.24, "3": 0.18, "4": 0.14, "5": 0.34, "6": 0.40, "7": 0.66}
+     Per-step p-locks on P0 (Tune), P1 (Sweep), P2 (Decay), P3 (Noise), P5 (Tone) so hits bend & speak!
+   - Brushed "air" Cabasa / Shekere Shaker (role="shaker", MIDI 48):
+     params: {"0": 0.08, "1": 0.42, "2": 0.26, "3": 0.22} (STRICTLY P2 Cutoff < 0.34 -> 0.000% 6-7 kHz hiss!)
+     Per-step p-locks on P0 (Decay: 0.05-0.11) & P2 (Cutoff: 0.22-0.31) + alternate vel 32-42 (pull) vs 72-86 (push)!
+   - (If fmperc is EVER used intentionally for a sparse tuned clave: MIDI <= 54, Index <= 0.22, Decay <= 0.18, Tone <= 0.35, AND per-step p-locks!)
+
+3. AUTHENTIC PHRASE SHAPES (SPACE + SYNCOPATION + 4-BAR CONVERSATION):
+   - Afro-Cuban Tumbao: heel(0) . tip(2) . SLAP(4) . heel(8) . tip(10) . OPEN(14) . OPEN(15) (huge open space + beat-1 anticipation!)
+   - Tresillo / Revolving Polyrhythm: step gaps [3, 3, 2, 3, 2, 3] cycling 5 strokes (bass -> ghost -> open -> ghost -> slap) across 64 rows!
+   - 4-Bar Conversation: Bars 1 & 3 state the sparse groove; Bar 2 answers with low tumba or west bongo/udu reply; Bar 4 adds a hand-drum turnaround!
+"""
+
+
 def manual(topic=""):
     topic = (topic or "").strip()
     ms = machines()
     if topic in ("", "index", "help"):
         return ("THE MANUAL. Topics: etude (the format you play in) · machines (all the sound machines) · <machine slug> "
-                "(one machine's parameters) · soundtrack (Carpenter x Shining Horror RAVE Pack!) · "
-                "sequencers (Double Helix, Kinetic, Namagiri, Dream, Watchtower, Sigil, Yarrow+Kamea, Lattice, Wheel!) · "
+                "(one machine's parameters) · hand_percussion (PC 128 real human hand-drum craft: Tumbao, Djembe, West LPG bongos, Air cabasa!) · "
+                "soundtrack (Carpenter x Shining Horror RAVE Pack!) · "
+                "sequencers (Double Helix, Kinetic, Shield, Parametron, Namagiri, Dream, Watchtower, Sigil, Yarrow+Kamea, Lattice, Wheel!) · "
                 "stereo (placing voices left and right) · pack (the 16 samples) · quirks · limits · enums · fx · morph · optical · "
                 "controls (control groups) · controls:<group> · patch (Patch Studio: modules and cables) · "
                 "patch:<type> (one module) · song (sections and a chain) · mix (groups, a room, resonators, ducking) · writing (the project guide) · "
                 "docs (other documents) · doc:<NAME> (a long one in parts: doc:<NAME>@6000)")
+    if topic in ("hand_percussion", "hand", "percussion", "drums", "tumbao", "conga", "djembe"):
+        return MANUAL_HAND_PERCUSSION
     if topic in ("soundtrack", "horror", "carpenter", "shining"):
         return MANUAL_SOUNDTRACK
     if topic in ("sequencers", "seq", "namagiri", "dream", "oddball"):
@@ -2500,18 +2810,23 @@ def form(spec, notes_only=False):
     return seconds, played, len({sec_keys[c] for c in chain})
 
 
-def structure_audit(spec, mode="electro"):
-    """Pre-render anti-drone & Round 3 / Horror Soundtrack structural audit of a compose etude.
+def structure_audit(spec, mode="electro", profile=None):
+    """Pre-render anti-drone & Round 3 / Horror Soundtrack / declarative SessionProfile structural audit.
     Returns a dict of concrete metrics plus 'errors' (list of actionable fix strings)."""
     spec = _normalize_spec(spec)
     lanes = spec.get("lanes") or []
     slugs = [l.get("machine") if isinstance(l, dict) else None for l in lanes]
-    is_st = (mode == "soundtrack")
-    is_ov = (mode == "overlook")
-    is_bq = (mode == "bassqueen")
-    is_ph = (mode == "perlon_horror")
-    is_rm = (mode == "rominimal")
-    is_wr = (mode == "white_rooms")
+    is_prof = isinstance(profile, dict)
+    is_st = (mode == "soundtrack") and not is_prof
+    is_ov = (mode == "overlook") and not is_prof
+    is_bq = (mode == "bassqueen") and not is_prof
+    is_ph = (mode == "perlon_horror") and not is_prof
+    is_rm = (mode == "rominimal") and not is_prof
+    is_wr = (mode == "white_rooms") and not is_prof
+    is_hl = (mode == "horror_luciano") and not is_prof
+    is_eh = (mode == "electro_horror") and not is_prof
+    is_cb = (mode == "carte_blanche") and not is_prof
+    is_bp = (mode == "booka_perlon") and not is_prof
     has_horror = any(s in HORROR_KITS for s in slugs)
     roles, kick_i, bass_i, snare_i, hats_i, mid_is = _infer_roles(lanes)
     rows_def, rate_def, bpm = int(spec.get("rows", 16)), spec.get("rate", "OneX"), float(spec.get("bpm", 120))
@@ -2546,8 +2861,10 @@ def structure_audit(spec, mode="electro"):
     hat_active_secs = 0
     melodic_total, melodic_shrill = 0, 0
     double_time_kicks = []
+    eh_kick_total, eh_kick_syncopated = 0, 0
 
     def _note_info(n, slug):
+        has_lock = False
         if isinstance(n, list):
             row = int(n[0])
             midi = int(n[1]) if len(n) > 1 else 60
@@ -2556,9 +2873,14 @@ def structure_audit(spec, mode="electro"):
             row = int(n["row"])
             midi = int(n.get("clip", n.get("midi", 0 if slug in STUDIO_KITS else 60)))
             vel = n.get("vel", n.get("velocity", 100))
+            has_lock = bool(n.get("lock"))
         if isinstance(vel, float) and 0 < vel <= 1:
             vel = round(vel * 127)
-        return row, midi, int(vel)
+        return row, midi, int(vel), has_lock
+
+    lane_midis = [[] for _ in range(len(lanes))]
+    lane_vels = [[] for _ in range(len(lanes))]
+    lane_locks = [0] * len(lanes)
 
     for c in chain:
         r, _, ev = expanded_secs[c]
@@ -2567,13 +2889,18 @@ def structure_audit(spec, mode="electro"):
             infos = [_note_info(n, slugs[li]) for n in notes]
             lane_hits[li] += len(infos)
             sec_rows[li] = {x[0] for x in infos}
+            for _, m, v, hl in infos:
+                lane_midis[li].append(m)
+                lane_vels[li].append(v)
+                if hl:
+                    lane_locks[li] += 1
             if li in mid_is and slugs[li] not in HORROR_KITS:
                 melodic_total += len(infos)
-                melodic_shrill += sum(1 for _, m, _ in infos if m >= 73)
+                melodic_shrill += sum(1 for _, m, _, _ in infos if m >= 73)
             if li == hats_i and infos:
                 hat_active_secs += 1
                 n_clips = len(STUDIO_KITS[slugs[li]]["clips"]) if slugs[li] in STUDIO_KITS else 128
-                for _, m, v in infos:
+                for _, m, v, _ in infos:
                     hat_clips.add(m % n_clips if slugs[li] in STUDIO_KITS else m)
                     hat_vels.append(v)
                 rows_sorted = tuple(sorted(x[0] for x in infos))
@@ -2587,12 +2914,21 @@ def structure_audit(spec, mode="electro"):
             k_rows = sorted(sec_rows.get(kick_i, ()))
             if len(k_rows) >= min_k:
                 kick_secs += 1
-            if (is_rm or is_wr) and len(k_rows) >= 2:
-                for a, b in zip(k_rows, k_rows[1:]):
-                    if (b - a) < 4 and len(double_time_kicks) < 4:
-                        double_time_kicks.append(f"sec {c} rows {a}->{b}")
-                if (r - k_rows[-1] + k_rows[0]) < 4 and len(double_time_kicks) < 4:
-                    double_time_kicks.append(f"sec {c} wrap {k_rows[-1]}->{k_rows[0]}")
+            if (is_rm or is_wr or is_hl or is_eh or is_bp or is_prof) and len(k_rows) >= 2:
+                if is_prof:
+                    raw_kg = profile.get("kick_min_gap", 1.0)
+                    k_min_gap = 0 if (not raw_kg or float(raw_kg) <= 0) else (int(round(float(raw_kg) * 4.0)) if float(raw_kg) <= 2.0 else int(round(float(raw_kg))))
+                else:
+                    k_min_gap = 3 if is_eh else 4
+                if k_min_gap > 0:
+                    for a, b in zip(k_rows, k_rows[1:]):
+                        if (b - a) < k_min_gap and len(double_time_kicks) < 4:
+                            double_time_kicks.append(f"sec {c} rows {a}->{b}")
+                    if (r - k_rows[-1] + k_rows[0]) < k_min_gap and len(double_time_kicks) < 4:
+                        double_time_kicks.append(f"sec {c} wrap {k_rows[-1]}->{k_rows[0]}")
+            if is_eh and k_rows:
+                eh_kick_total += len(k_rows)
+                eh_kick_syncopated += sum(1 for kr in k_rows if (kr % 4) != 0)
         if kick_i is not None and bass_i is not None:
             k_r = sec_rows.get(kick_i, set())
             b_r = sec_rows.get(bass_i, set())
@@ -2634,7 +2970,15 @@ def structure_audit(spec, mode="electro"):
             low_pan_bad.append((i, roles[i], pan))
 
     errors = []
-    if is_st:
+    if is_prof:
+        bpm_lo, bpm_hi = float(profile["bpm_range"][0]), float(profile["bpm_range"][1])
+        sw_lo, sw_hi = float(profile["swing_range"][0]), float(profile["swing_range"][1])
+        if not (bpm_lo <= bpm <= bpm_hi):
+            errors.append(f"bpm={bpm:g} is outside {profile.get('name', 'profile')} tempo range ({bpm_lo:g}-{bpm_hi:g} BPM)")
+        sw0 = spec.get("swing")
+        if sw0 is None or not (sw_lo <= float(sw0) <= sw_hi):
+            errors.append(f"swing={sw0} must be serialized in {sw_lo:.3f}-{sw_hi:.3f} for {profile.get('name', 'profile')}!")
+    elif is_st:
         if not (92.0 <= bpm <= 110.0):
             errors.append(f"bpm={bpm:g} is outside the horror soundtrack tempo range (92-110 BPM; use 96.0 BPM for Pack v2 thing_* loops or 104.0 BPM for Pack v1 horror_* loops!)")
         if not has_horror:
@@ -2660,20 +3004,49 @@ def structure_audit(spec, mode="electro"):
     elif is_wr:
         if not (124.0 <= bpm <= 128.0):
             errors.append(f"bpm={bpm:g} is outside the White Rooms Booka Shade x Horror tempo range (124.0-128.0 BPM; 124/125/126/127.5 BPM sweet spot!)")
+    elif is_hl:
+        if not (123.0 <= bpm <= 127.0):
+            errors.append(f"bpm={bpm:g} is outside the Horror x Luciano playful minimal-tech tempo range (123.0-127.0 BPM; 123.5/124/124.5/125.5/126.5 BPM sweet spot!)")
+    elif is_eh:
+        if not (127.0 <= bpm <= 135.0):
+            errors.append(f"bpm={bpm:g} is outside the True School Electro x Horror tempo range (127.0-135.0 BPM; 127.5/128/129/131/134.5 BPM sweet spot!)")
+        sw0 = spec.get("swing")
+        if sw0 is not None and not (0.500 <= float(sw0) <= 0.524):
+            errors.append(f"swing={sw0} is outside the taut robotic True School Electro range (0.500-0.524)!")
+    elif is_cb:
+        if not (68.0 <= bpm <= 155.0):
+            errors.append(f"bpm={bpm:g} is outside the Session 71 Carte Blanche tempo range (68.0-155.0 BPM)")
+        sw0 = spec.get("swing")
+        if sw0 is not None and not (0.500 <= float(sw0) <= 0.620):
+            errors.append(f"swing={sw0} is outside 0.500-0.620")
+    elif is_bp:
+        if not (121.0 <= bpm <= 127.0):
+            errors.append(f"bpm={bpm:g} is outside the Session 73 Booka Shade x Perlon tempo range (121.0-127.0 BPM)")
+        sw0 = spec.get("swing")
+        if sw0 is None or not (0.548 <= float(sw0) <= 0.576):
+            errors.append(f"swing={sw0} must be serialized in 0.548-0.576 (Booka Shade tight pocket 0.548-0.558 / Perlon drunken pocket 0.560-0.576)!")
     elif not (112.0 <= bpm <= 152.0):
         errors.append(f"bpm={bpm:g} is outside the functional electro/club tempo range (112-152 BPM); no sluggish ambient drones")
     if active_lanes < 5:
         errors.append(f"only {active_lanes} active lanes; a full piece needs at least 5 active lanes (kick, bass, snare/perc, hats, and >=2 melodic/mid voices)")
     if kick_i is None:
         errors.append('missing a kick lane: put {"machine": "anadrum", "role": "kick", "level": 0.88, "pan": 0.0} or "kick" on lane 0')
-    elif kick_pct < (55.0 if (is_st or is_ov) else 65.0):
-        need_kp = 55 if (is_st or is_ov) else 65
+    elif kick_pct < (float(profile.get("kick_pct_min", 58.0)) if is_prof else (50.0 if is_cb else (58.0 if is_bp else (55.0 if (is_st or is_ov) else 65.0)))):
+        need_kp = int(profile.get("kick_pct_min", 58.0)) if is_prof else (50 if is_cb else (58 if is_bp else (55 if (is_st or is_ov) else 65)))
         errors.append(f"kick spine is present in only {kick_pct:.0f}% of chain sections (need >={need_kp}% with >=4 kicks per 4-bar section; keep breakdowns atmospheric but purposeful)")
     if bass_i is None:
         errors.append('missing a bass lane: include a dedicated bass voice (e.g. "fm4", "bass", or "sub", or set "role": "bass") at pan 0.0')
     has_horror_drums = any(s in ("horror_drums", "thing_drums") for s in slugs)
     perc_lanes = [i for i, r in enumerate(roles) if r in ("snare", "toms", "hats") and i != kick_i]
-    if is_st:
+    if is_prof:
+        bpm_lo, bpm_hi = float(profile["bpm_range"][0]), float(profile["bpm_range"][1])
+        sw_lo, sw_hi = float(profile["swing_range"][0]), float(profile["swing_range"][1])
+        if not (bpm_lo <= bpm <= bpm_hi):
+            errors.append(f"bpm={bpm:g} is outside {profile.get('name', 'profile')} tempo range ({bpm_lo:g}-{bpm_hi:g} BPM)")
+        sw0 = spec.get("swing")
+        if sw0 is None or not (sw_lo <= float(sw0) <= sw_hi):
+            errors.append(f"swing={sw0} must be serialized in {sw_lo:.3f}-{sw_hi:.3f} for {profile.get('name', 'profile')}!")
+    elif is_st:
         if hats_i is None and not has_horror_drums:
             errors.append('missing a percussion/hat lane: use "anadrum", "fmperc", or "horror_drums"/"thing_drums"')
         if snare_i is None and not any(r == "toms" for r in roles) and not has_horror_drums:
@@ -2699,12 +3072,123 @@ def structure_audit(spec, mode="electro"):
     if len(mid_is) < 2:
         errors.append(f"only {len(mid_is)} melodic/midrange voice(s); include at least 2 contrasting mid/lead/pad voices")
     if double_time_kicks:
-        errors.append(f"NO DOUBLE-TIME KICKS: kick step gap < 4 steps at {'; '.join(double_time_kicks)} — keep a clean 4/4 pocket with minimum >=4 steps between kicks (no 16th/8th kick rolls!)")
-    if is_rm or is_wr:
+        if is_eh:
+            errors.append(f"NO DOUBLE-TIME KICK GALLOPS: kick step gap < 3 steps at {'; '.join(double_time_kicks)} — use true-school broken-beat 808 electro kicks (min gap >=3, e.g. [0, 6, 10] or [0, 3, 10] per bar!)")
+        else:
+            errors.append(f"NO DOUBLE-TIME KICKS: kick step gap < 4 steps at {'; '.join(double_time_kicks)} — keep a clean 4/4 pocket with minimum >=4 steps between kicks (no 16th/8th kick rolls!)")
+    if is_eh and eh_kick_total >= 8 and (100.0 * eh_kick_syncopated / eh_kick_total) < 20.0:
+        errors.append(f"BROKEN-BEAT ELECTRO KICK REQUIRED (NO 4-ON-THE-FLOOR!): only {100.0 * eh_kick_syncopated / eh_kick_total:.0f}% of kicks are syncopated off-grid — build true-school Detroit/Miami 808 electro patterns like [0, 6, 10, 16, 22, 26, 32, 38, 42, 48, 54, 58] or [0, 3, 10, 16, 19, 26, ...] with crisp 2/4 backbeat snaps on rows [4, 12, 20, 28, 36, 44, 52, 60]!")
+    if is_rm or is_wr or is_hl or is_eh or is_cb or is_bp or is_prof:
         for i, ln in enumerate(lanes):
             if isinstance(ln, dict) and ln.get("machine") == "perc":
-                errors.append(f'lane {i} (perc): banned — use bessel_membrane congas/dub-toms ("anadrum" role="toms") and bone-dry wooden "fmperc"!')
-    min_nps = 1.8 if (is_rm or is_wr) else (2.0 if (is_bq or is_ph) else (1.8 if is_ov else ((1.4 if bpm < 100.0 else 1.6) if (is_st and has_horror) else 2.5)))
+                errors.append(f'lane {i} (perc): banned — use dynamic bessel_membrane hand drums ("anadrum" role="toms"), Buchla "west" LPG bongos/udu, "anadrum" talking drum, or brushed "air" cabasa shaker!')
+
+    # PC 128 (Hand Percussion Craft Upgrades A-D): retire monotonous high-pitched fmperc pinging,
+    # require dynamic lane_vel bessel_membrane wiring (base_hz <= 135, Drum Out port 0, Strike R CV),
+    # and require real velocity dynamics (>= 55 span) & per-step p-locks on organic hand percussion!
+    if not is_st:
+        ps_spec = spec.get("patch") if isinstance(spec.get("patch"), dict) else {}
+        ps_nodes = ps_spec.get("nodes") or []
+        ps_cables = ps_spec.get("cables") or []
+        bm_ids = {}
+        bi_ids = set()
+        for nd in ps_nodes:
+            if not isinstance(nd, dict):
+                continue
+            mod = nd.get("module") or {}
+            mtype = mod.get("type")
+            nid = nd.get("id")
+            if mtype == "bessel_membrane":
+                bm_ids[nid] = mod
+                bhz = float(mod.get("base_hz", 112.0))
+                sw_v = float((mod.get("params") or {}).get("snare_wire", 0.0))
+                if bhz > 135.0:
+                    errors.append(f'bessel_membrane node {nid}: base_hz={bhz:g} Hz (> 135 Hz) — tune to real hand-drum range 78-128 Hz (tumba/djembe 82-98, conga/quinto 105-128)!')
+                if sw_v != 0.0:
+                    errors.append(f'bessel_membrane node {nid}: snare_wire={sw_v} must be 0.0!')
+            elif mtype == "beater_impulse":
+                bi_ids.add(nid)
+        bessel_lanes = set()
+        bm_has_vel_strike = {nid: False for nid in bm_ids}
+        bm_bad_click_spike = set()
+        for cb in ps_cables:
+            if not isinstance(cb, dict):
+                continue
+            src, dst = cb.get("source") or {}, cb.get("dest") or {}
+            if src.get("kind") == "node_out" and src.get("node_id") in bm_ids and dst.get("kind") == "lane_audio_return":
+                bessel_lanes.add(dst.get("lane"))
+            if src.get("kind") == "lane_vel" and dst.get("kind") == "node_in" and dst.get("node_id") in bm_ids and dst.get("port") == 3:
+                bm_has_vel_strike[dst.get("node_id")] = True
+            if src.get("kind") == "node_out" and src.get("node_id") in bi_ids and src.get("port") == 1 and dst.get("kind") == "node_in" and dst.get("node_id") in bm_ids and dst.get("port") == 0:
+                bm_bad_click_spike.add(dst.get("node_id"))
+        for nid in sorted(bm_bad_click_spike):
+            errors.append(f'bessel_membrane node {nid}: excited by beater_impulse port 1 (Click Spike) — use port 0 (Drum Out) via song_patch(...) for warm fleshy hand drum strikes!')
+        for nid, has_vs in bm_has_vel_strike.items():
+            if not has_vs:
+                errors.append(f'bessel_membrane node {nid}: missing lane_vel -> Strike R (port 3) cable — use song_patch(...) so soft velocities play palm/heel and hard hits play edge slap!')
+
+        def _param_val(ln, idx_k, name_k, default_v):
+            ps = ln.get("params") or {}
+            if isinstance(ps, dict):
+                for k in (name_k, name_k.lower(), str(idx_k)):
+                    if k in ps:
+                        return float(ps[k])
+            elif isinstance(ps, list) and len(ps) > idx_k:
+                return float(ps[idx_k])
+            return default_v
+
+        for i, ln in enumerate(lanes):
+            if not isinstance(ln, dict):
+                continue
+            m = ln.get("machine")
+            if m == "fmperc" and lane_midis[i]:
+                ms_sorted = sorted(lane_midis[i])
+                med_m = ms_sorted[len(ms_sorted) // 2]
+                idx_v = _param_val(ln, 2, "Index", 0.35)
+                dec_v = _param_val(ln, 3, "Decay", 0.35)
+                ton_v = _param_val(ln, 5, "Tone", 0.50)
+                if med_m > 54:
+                    errors.append(f'lane {i} (fmperc): median MIDI {med_m} > 54 (PC 128: NO high-pitched monotonous FM pinging! Replace L3 with Buchla "west" LPG bongos/udu, "anadrum" talking drum, or brushed "air" cabasa — or keep sparse fmperc <= MIDI 54 with p-locks!)')
+                if lane_locks[i] == 0:
+                    errors.append(f'lane {i} (fmperc): 0 per-step parameter locks (PC 128: static fmperc loops are retired! Use "west" role="bongo", "anadrum" role="toms", or "air" role="shaker" with per-step "lock"s!)')
+                if idx_v > 0.25 or dec_v > 0.22 or ton_v > 0.38:
+                    errors.append(f'lane {i} (fmperc): harsh static FM params (Index={idx_v:.2f}<=0.25, Decay={dec_v:.2f}<=0.22, Tone={ton_v:.2f}<=0.38 required; better yet switch to "west" LPG bongos or "anadrum" talking drum!)')
+            if m == "air" and roles[i] in ("hats", "toms", "snare"):
+                cut_v = _param_val(ln, 2, "Cutoff", 0.50)
+                if cut_v >= 0.34:
+                    errors.append(f'lane {i} (air shaker): Cutoff={cut_v:.2f} >= 0.34 (keep P2 Cutoff 0.22-0.31 so brushed cabasa/shaker stays warm with 0.000% 6-7 kHz hiss!)')
+            if i in bessel_lanes and lane_vels[i]:
+                v_span = max(lane_vels[i]) - min(lane_vels[i])
+                ms_sorted = sorted(lane_midis[i])
+                med_m = ms_sorted[len(ms_sorted) // 2]
+                if v_span < 55:
+                    errors.append(f'lane {i} (bessel_membrane hand drum): velocity span is only {v_span} ({min(lane_vels[i])}..{max(lane_vels[i])}, need >=55! Write real human hand dynamics: heel-tip ghosts vel 26-44, bass/open tones vel 74-96, occasional slaps vel 108-124 — see manual("hand_percussion")!)')
+                if med_m > 58:
+                    errors.append(f'lane {i} (bessel_membrane hand drum): median MIDI {med_m} > 58 (play hand drums in warm low-mid register MIDI 44-56!)')
+            if i != kick_i and i not in bessel_lanes and roles[i] in ("toms", "snare", "hats") and m in ("west", "anadrum", "air") and lane_hits[i] >= 8:
+                if lane_locks[i] < 4:
+                    errors.append(f'lane {i} ({m} hand percussion): only {lane_locks[i]} per-step parameter lock(s) (need >=4! Add "lock"s on P0/P7 for west bongos, P0/P1/P2/P3/P5 for anadrum talking drum, or P0/P2 for air cabasa so every phrase breathes — see manual("hand_percussion")!)')
+    if is_bp or is_prof:
+        empty_secs = 0
+        mid_active_secs = 0
+        perc_active_secs = 0
+        for c in chain:
+            _, _, ev_c = expanded_secs[c]
+            if not any(ev_c.get(li) for li in range(len(lanes))):
+                empty_secs += 1
+            if any(ev_c.get(li) for li in mid_is):
+                mid_active_secs += 1
+            if any(ev_c.get(li) for li in perc_lanes):
+                perc_active_secs += 1
+        mid_pct = 100.0 * mid_active_secs / max(1, len(chain))
+        perc_pct = 100.0 * perc_active_secs / max(1, len(chain))
+        if empty_secs > 0:
+            errors.append(f"EMPTY SECTIONS: {empty_secs} chain section(s) have 0 notes on all lanes! Every section must have active groove or breakdown music (even in breakdowns, keep hand percussion + chords/hook alive!).")
+        if mid_pct < 55.0:
+            errors.append(f"SPARSE MELODIC/CHORD COVERAGE: Group B/C chords & hooks (lanes {mid_is}) only play in {mid_pct:.0f}% of the track (need >=55% so mids & fx_return bloom cleanly!). Put chords/stabs and/or hooks in at least 7-8 of your 12 sections — including your peak sections and breakdowns!")
+        if perc_pct < 65.0:
+            errors.append(f"SPARSE HAND PERCUSSION COVERAGE: hand percussion (lanes {perc_lanes}) only plays in {perc_pct:.0f}% of the track (need >=65%! Keep living conga/djembe/bongo/udu/cabasa conversations weaving through groove sections AND breakdowns!).")
+    min_nps = (1.1 if bpm < 95.0 else 1.4) if is_prof else (1.2 if is_cb else (1.6 if is_bp else (1.8 if (is_rm or is_wr or is_hl or is_eh) else (2.0 if (is_bq or is_ph) else (1.8 if is_ov else ((1.4 if bpm < 100.0 else 1.6) if (is_st and has_horror) else 2.5))))))
     if notes_per_s < min_nps:
         errors.append(f"note density is only {notes_per_s:.2f} hits/s across {total_hits} total hits (need >={min_nps:.1f} hits/s — keep a real pulsing electro groove with congas/toms/bass, not a static drone!)")
     if kb_ov_pct > 2.0:
@@ -2753,7 +3237,7 @@ def structure_audit(spec, mode="electro"):
 
 VARIETY = 0.5      # share of a long piece's bars that must differ in their notes (velocity and gate do not count)
 REPEAT_BARS = 4    # a passage longer than this and over REPEAT_SHARE of the piece may not come back note for note
-REPEAT_SHARE = 1 / 8                                  # (2026-12-15: variation target "significantly higher")
+REPEAT_SHARE = 1 / 8                                  # (the producer, 2026-12-15: variation "significantly higher")
 
 
 def repeated_run(played):

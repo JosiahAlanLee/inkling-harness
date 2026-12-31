@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "name": "null_run_soundtrack_s74",
+  "title": "Null Run: Subterranean Dread",
+  "bpm_range": [
+    70,
+    110
+  ],
+  "swing_range": [
+    0.52,
+    0.62
+  ],
+  "min_seconds": 210.0,
+  "min_onsets": 0.45,
+  "lra_range": [
+    3.5,
+    14.5
+  ],
+  "sub_lo": 0.08,
+  "kick_min_gap": 1.0,
+  "dt_kicks_max": 0,
+  "take_floor": 4300,
+  "house_rules": {
+    "dry_kick": true,
+    "wet_leads": true,
+    "snare_wire": 0.0,
+    "max_hand_drum_base_hz": 135.0,
+    "ban_machines": [
+      "fmperc",
+      "studio_hats"
+    ]
+  },
+  "seq_rotation": [
+    "shield_geomancy",
+    "lattice_bindubba",
+    "parametron_vote",
+    "yarrow_kamea",
+    "double_helix",
+    "watchtower_dream",
+    "seance_ghost"
+  ],
+  "hand_drum_rotation": [
+    "conga_112",
+    "djembe_96",
+    "quinto_124",
+    "tumba_92",
+    "frame_86"
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "title_hint": "Karst Limestone Descent",
+      "bpm": 72,
+      "swing": 0.58,
+      "key": "Cm",
+      "hand_drum": "frame_86",
+      "l3_perc": "west_udu",
+      "seq_preset": "shield_geomancy",
+      "lead_machines": [
+        "czpd",
+        "otis"
+      ],
+      "vibe": "Deep resonant frame drums echo through cavernous voids with pulsing analog chords."
+    },
+    {
+      "slot": 2,
+      "title_hint": "Brutalist Concrete Hub",
+      "bpm": 88,
+      "swing": 0.54,
+      "key": "F#m",
+      "hand_drum": "tumba_92",
+      "l3_perc": "air_cabasa",
+      "seq_preset": "lattice_bindubba",
+      "lead_machines": [
+        "k26",
+        "prism"
+      ],
+      "vibe": "Industrial tumba rhythms clash with wet-diffused leads in a cold, geometric space."
+    },
+    {
+      "slot": 3,
+      "title_hint": "Mycelial Corridor Pulse",
+      "bpm": 96,
+      "swing": 0.6,
+      "key": "Dm",
+      "hand_drum": "djembe_96",
+      "l3_perc": "anadrum_talking",
+      "seq_preset": "parametron_vote",
+      "lead_machines": [
+        "fs77",
+        "ens"
+      ],
+      "vibe": "Organic djembe grooves intertwine with slow, breathing synth pulses and fungal textures."
+    },
+    {
+      "slot": 4,
+      "title_hint": "Armature Encounter Tension",
+      "bpm": 105,
+      "swing": 0.52,
+      "key": "Em",
+      "hand_drum": "quinto_124",
+      "l3_perc": "west_bongo",
+      "seq_preset": "yarrow_kamea",
+      "lead_machines": [
+        "west",
+        "otis2"
+      ],
+      "vibe": "High-stakes quinto rhythms drive a relentless, tense chase with cavernous leads."
+    },
+    {
+      "slot": 5,
+      "title_hint": "Mandrel Ambush",
+      "bpm": 78,
+      "swing": 0.56,
+      "key": "Am",
+      "hand_drum": "conga_112",
+      "l3_perc": "west_udu",
+      "seq_preset": "double_helix",
+      "lead_machines": [
+        "otis",
+        "coda"
+      ],
+      "vibe": "Slow, brooding conga patterns underpin eerie, diffused leads in a deadly standoff."
+    }
+  ],
+  "brief_text": "Craft a subterranean dark atmospheric soundtrack for Null Run: limestone karst caverns, brutalist concrete hubs, fungal mycelial corridors, and tense Armature/Mandrel encounters. Blend John Carpenter and Lalo Schifrin dread with slower pulsing electro-industrial and organic living hand percussion (86-96 Hz frame drums, tumba, djembe, udu, cabasa, talking drum). Bone-dry kicks, cavernous wet-diffused analog chords/leads, zero FM hats, zero harsh 6-7 kHz highs. Prioritize groove, breathing breakdowns, and rhythmic negative space."
+}
