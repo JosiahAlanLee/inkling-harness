@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,22 @@ HAND_DRUM_DEFAULTS = {
     "quinto": 124.0,
     "tumba": 92.0,
     "frame": 86.0,
+}
+
+SUSTAINED_SYNTH_PARAMS = {
+    "czpd": {"Amp Release": 0.75, "DCW Decay": 0.65},
+    "otis": {"Decay": 0.75},
+    "k26": {"Decay": 0.76},
+    "prism": {"Decay": 0.78},
+    "fs77": {"Decay": 0.75, "FormantHz": 0.42, "FilterCut": 0.56},
+    "ens": {"Decay": 0.75},
+    "west": {"VactrolDecay": 0.74, "LpgMode": 0.55},
+    "otis2": {"Decay": 0.75},
+    "coda": {"CodaDur": 0.42, "Echo": 0.62},
+    "ion": {"Decay": 0.75},
+    "esq1": {"Decay": 0.76},
+    "fm4": {"Decay": 0.74},
+    "gendyn": {"Release": 0.72},
 }
 
 L3_PERC_RECIPES = {
@@ -171,10 +188,14 @@ def render_profile_brief(profile: dict[str, Any], room, st: dict[str, Any],
     leads = slot.get("lead_machines") or ["czpd", "otis"]
     s_chrd = leads[0] if len(leads) >= 1 else "czpd"
     s_lead = leads[1] if len(leads) >= 2 else "otis"
-    s_clvl = slot.get("chords_level", 0.48)
-    s_llvl = slot.get("lead_level", 0.30 if s_lead == "coda" else 0.44)
+    s_clvl = slot.get("chords_level", 0.42 if s_chrd in ("ens", "digiwave") else (0.76 if s_chrd in ("fs77", "otis", "otis2", "west", "czpd", "gendyn") else 0.64))
+    s_llvl = slot.get("lead_level", 0.26 if s_lead in ("coda", "ens", "digiwave") else 0.48)
+    s_cparams = slot.get("chords_params") or SUSTAINED_SYNTH_PARAMS.get(s_chrd, {})
+    s_lparams = slot.get("lead_params") or SUSTAINED_SYNTH_PARAMS.get(s_lead, {})
     s_vibe = slot.get("vibe", profile.get("brief_text", ""))
     s_title = slot.get("title_hint", f"Slot {len(passed) + 1}")
+    chain_lo = max(16, math.ceil((min_s + 12.0) * float(s_bpm) / 960.0))
+    chain_hi = max(chain_lo + 3, math.ceil((min_s + 55.0) * float(s_bpm) / 960.0))
     done = "\n".join(
         f'- take {pc["take"]:04d}: {pc["seconds"] / 60:.1f} min, {pc["bpm"]} bpm, {" ".join(pc["machines"])}'
         + (f' [patch: {"+".join(pc["sequencers"])}]' if pc.get("sequencers") else "")
@@ -188,15 +209,21 @@ def render_profile_brief(profile: dict[str, Any], room, st: dict[str, Any],
         f'  - SLOT FOCUS ({s_title}): bpm={s_bpm} ({bpm_lo:g}-{bpm_hi:g}), swing={s_sw} ({sw_lo:.3f}-{sw_hi:.3f}), '
         f'key={s_key}. Vibe: {s_vibe}\n\n'
         'PERMANENT LIVING HAND PERCUSSION & POLICY 113 GUARDRAILS:\n'
-        f'  - Lane 0: dry dead-center 4/4 anadrum kick (level=0.90, pan=0.0, delay_send=0.0, fx_send=0.0, vel 116-126, min step gap >= {kick_min_gap_steps(profile)} steps).\n'
-        f'  - Lane 1: elastic breathing "{s_bass}" bass (level={s_blvl}, pan=0.0, MIDI 33-44, gates 0.35-0.80, 0% kick overlap).\n'
-        f'  - Lane 2 (bessel_membrane hand drum): anadrum role="toms" (level=0.58, pan=-0.18, delay_send=0.18, fx_send=0.22), '
-        f'hand_style="{h_style}", base_hz={h_hz:g} Hz, 4-stroke dynamics vel 26-124 (span >= 55, med MIDI <= 56).\n'
-        f'  - Lane 3 (organic secondary percussion): {l3_m} role="{l3_r}" (level=0.44, pan=0.22, params={json.dumps(l3_p)}) — {l3_note}\n'
-        f'  - Lane 4 (Group B warm chords): "{s_chrd}" (level={s_clvl}, pan=-0.30, delay_send=0.76, fx_send=0.88, MIDI 50-64, active in >=60% sections).\n'
-        f'  - Lane 5 (Group C wet-diffused hook): "{s_lead}" (level={s_llvl}, pan=0.32, delay_send=0.88, fx_send=0.95, MIDI 54-67, active in >=55% sections).\n'
-        f'  - Sequencer Preset: "{nxt_preset}" ({nxt_call}). Zero empty sections; permute chain order.\n'
-        '  - Fast 2.5s single-pattern --stems pre-flight runs automatically before full render to verify K-A, K-B, K-C, B-C, Wet-C, and fx_return!\n'
+        f'  - Lane 0: dry dead-center anadrum kick (level=0.90, pan=0.0, delay_send=0.0, fx_send=0.0, vel 116-126, min step gap >= {kick_min_gap_steps(profile)} steps; put >=8 kicks per 4-bar groove section, active in >=60% of chain sections!).\n'
+        f'  - Lane 1: elastic breathing "{s_bass}" bass (level={s_blvl}, pan=0.0, MIDI 33-44, 6-10 notes per 4-bar section with gates 0.45-0.85, 0% kick overlap!).\n'
+        f'  - Lane 2 (bessel_membrane hand drum — {h_style} @ {h_hz:g} Hz is AUTO-WIRED by song_patch; do NOT put hand_style/base_hz in lane 2!): '
+        'anadrum role="toms" (level=0.58, pan=-0.18, delay_send=0.18, fx_send=0.22), '
+        '4-stroke dynamics vel 26-124 (MUST span >= 55 e.g. ghosts vel 28-36 + open 78-96 + slaps 110-122, med MIDI <= 56!).\n'
+        f'  - Lane 3 (organic secondary percussion): {l3_m} role="{l3_r}" (level=0.44, pan=0.22, params={json.dumps(l3_p)}) — {l3_note} '
+        'Include >=4 per-step "lock" dicts across your sections (e.g. {"row": 12, "midi": 45, "vel": 82, "lock": {"0": 0.28, "7": 0.52}}).\n'
+        f'  - Lane 4 (Group B SUSTAINED warm chords): "{s_chrd}" (level={s_clvl}, pan=-0.30, delay_send=0.78, fx_send=0.92, params={json.dumps(s_cparams)}, MIDI 50-64, active in >=65% sections). '
+        'CRITICAL: include those sustained Decay/Release params in song_setup and write 4-8 notes per 4-bar section (vel 82-98, gate 0.85) so chords ring out and feed fx_return >= -44 dBFS!\n'
+        f'  - Lane 5 (Group C wet-diffused lingering hook): "{s_lead}" (level={s_llvl}, pan=0.32, delay_send=0.88, fx_send=0.95, params={json.dumps(s_lparams)}, MIDI 54-67, active in >=55% sections). '
+        'Include those sustained Decay params and write 4-6 notes per 4-bar section (vel 66-82, gate 0.80) so B-C >= 4.5 dB and fx_return blooms at -38..-43 dBFS!\n'
+        f'  - Sequencer Preset: "{nxt_preset}" ({nxt_call}).\n'
+        f'  - Structure & Length: write 10-12 distinct 4-bar sections (64 rows each, zero empty sections, >=3 genuine kick+bass drop breakdown sections with ONLY hand percussion + echoing wet synths for dramatic cinematic LRA >= 2.5-4.0 LU!), '
+        f'then pass a permuted chain of {chain_lo}-{chain_hi} entries (~3:50-4:35 at {s_bpm} BPM) in song_play(expect="{s_title} — ...", chain=[...]).\n'
+        '  - Fast ~3-4s single-pattern --stems pre-flight runs automatically before full render to verify K-A, K-B, K-C, B-C, Wet-C, and fx_return!\n'
         + (f'\nTracks ALREADY PROMOTED in this session (do not repeat BPM/key/pairing!):\n{done}\n' if done else "")
         + (f'\nYour form notes so far: {have}' if have else "")
     )

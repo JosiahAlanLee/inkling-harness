@@ -2211,7 +2211,11 @@ def preflight_stems(spec, mode="electro"):
             errs.append(f"PREFLIGHT DRY LEAD: Wet-C = {wc:+.1f} dB (<+8.0 dB) — raise lane {c_ln} ({c_nm}) fx_send >= 0.88 & delay_send >= 0.82!")
         if s_fx < -45.0:
             need_db = round(-43.2 - s_fx, 1)
-            errs.append(f"PREFLIGHT BURIED FX RETURN: fx_return = {s_fx:.1f} dBFS (<-45.0 dBFS; B={s_b:.1f}, C={s_c:.1f}) — raise lane {b_ln} ({b_nm}) / lane {c_ln} ({c_nm}) by ~+{need_db} dB (fx_send >= 0.85) or ensure chords/hook play in peak pattern {peak_pat}!")
+            dur_tip = (f' NOTE: Leviathan synth notes sustain via synth Decay/Release parameters (not note "len") — '
+                       f'in song_setup, raise L{b_ln} ({b_nm}) & L{c_ln} ({c_nm}) Decay/Release to 0.72-0.80 '
+                       '(e.g. czpd: {"Amp Release": 0.75, "DCW Decay": 0.65}; otis/k26/fs77/ens/otis2/prism: {"Decay": 0.75}; west: {"VactrolDecay": 0.74}) '
+                       f'so chords & leads bloom warmly into the delay/reverb (typically +3.5 to +6 dB on fx_return)!')
+            errs.append(f"PREFLIGHT BURIED FX RETURN: fx_return = {s_fx:.1f} dBFS (<-45.0 dBFS; B={s_b:.1f}, C={s_c:.1f}) — raise lane {b_ln} ({b_nm}) / lane {c_ln} ({c_nm}) by ~+{need_db} dB (fx_send >= 0.85) or enrich peak pattern {peak_pat}!{dur_tip}")
         k_pk, a_pk = st.get("direct_peak", -120.0), st.get("group_a_peak", -120.0)
         if k_pk > -40.0 and a_pk > k_pk + 2.0:
             errs.append(f"PREFLIGHT BASS PEAK CEILING: bass peak ({a_pk:.1f} dBFS) exceeds kick peak ({k_pk:.1f} dBFS) by {a_pk - k_pk:.1f} dB — lower lane {bass_i} ({a_nm}) by ~-{a_pk - k_pk + 1.5:.1f} dB or raise kick vel!")
@@ -3184,7 +3188,7 @@ def structure_audit(spec, mode="electro", profile=None):
             errors.append(f"SPARSE MELODIC/CHORD COVERAGE: Group B/C chords & hooks (lanes {mid_is}) only play in {mid_pct:.0f}% of the track (need >=55% so mids & fx_return bloom cleanly!). Put chords/stabs and/or hooks in at least 7-8 of your 12 sections — including your peak sections and breakdowns!")
         if perc_pct < 65.0:
             errors.append(f"SPARSE HAND PERCUSSION COVERAGE: hand percussion (lanes {perc_lanes}) only plays in {perc_pct:.0f}% of the track (need >=65%! Keep living conga/djembe/bongo/udu/cabasa conversations weaving through groove sections AND breakdowns!).")
-    min_nps = 1.2 if is_cb else (1.6 if is_bp else (1.8 if (is_rm or is_wr or is_hl or is_eh) else (2.0 if (is_bq or is_ph) else (1.8 if is_ov else ((1.4 if bpm < 100.0 else 1.6) if (is_st and has_horror) else 2.5)))))
+    min_nps = (1.1 if bpm < 95.0 else 1.4) if is_prof else (1.2 if is_cb else (1.6 if is_bp else (1.8 if (is_rm or is_wr or is_hl or is_eh) else (2.0 if (is_bq or is_ph) else (1.8 if is_ov else ((1.4 if bpm < 100.0 else 1.6) if (is_st and has_horror) else 2.5))))))
     if notes_per_s < min_nps:
         errors.append(f"note density is only {notes_per_s:.2f} hits/s across {total_hits} total hits (need >={min_nps:.1f} hits/s — keep a real pulsing electro groove with congas/toms/bass, not a static drone!)")
     if kb_ov_pct > 2.0:

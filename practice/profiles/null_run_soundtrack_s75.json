@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "name": "null_run_soundtrack_s75",
+  "title": "Null Run: Abyssal Strata (Vol. 2)",
+  "bpm_range": [
+    74,
+    112
+  ],
+  "swing_range": [
+    0.52,
+    0.62
+  ],
+  "min_seconds": 210.0,
+  "min_onsets": 0.45,
+  "lra_range": [
+    2.5,
+    14.5
+  ],
+  "sub_lo": 0.08,
+  "kick_min_gap": 1.0,
+  "dt_kicks_max": 0,
+  "take_floor": 4320,
+  "house_rules": {
+    "dry_kick": true,
+    "wet_leads": true,
+    "snare_wire": 0.0,
+    "max_hand_drum_base_hz": 135.0,
+    "ban_machines": [
+      "fmperc",
+      "studio_hats"
+    ]
+  },
+  "seq_rotation": [
+    "watchtower_dream",
+    "seance_ghost",
+    "lattice_bindubba",
+    "double_helix",
+    "shield_geomancy",
+    "parametron_vote",
+    "yarrow_kamea"
+  ],
+  "hand_drum_rotation": [
+    "djembe_96",
+    "conga_112",
+    "frame_86",
+    "tumba_92",
+    "quinto_124"
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "title_hint": "Flooded Aquifer Cistern",
+      "bpm": 76,
+      "swing": 0.59,
+      "key": "Gm",
+      "hand_drum": "djembe_96",
+      "l3_perc": "west_udu",
+      "seq_preset": "watchtower_dream",
+      "lead_machines": [
+        "otis2",
+        "prism"
+      ],
+      "vibe": "Submerged limestone water-chambers where resonant djembe and hollow ceramic udu echo beneath slow, drifting diffused chords."
+    },
+    {
+      "slot": 2,
+      "title_hint": "Substation Pressure Valve",
+      "bpm": 92,
+      "swing": 0.55,
+      "key": "C#m",
+      "hand_drum": "conga_112",
+      "l3_perc": "air_cabasa",
+      "seq_preset": "seance_ghost",
+      "lead_machines": [
+        "k26",
+        "czpd"
+      ],
+      "vibe": "Tense Lalo Schifrin meets brutalist machinery: syncopated congas and soft brushed cabasa lock against ominous wet-diffused analog brass."
+    },
+    {
+      "slot": 3,
+      "title_hint": "Spore Vault Bioluminescence",
+      "bpm": 84,
+      "swing": 0.61,
+      "key": "Bbm",
+      "hand_drum": "frame_86",
+      "l3_perc": "anadrum_talking",
+      "seq_preset": "lattice_bindubba",
+      "lead_machines": [
+        "ens",
+        "coda"
+      ],
+      "vibe": "Eerie glowing subterranean flora: deep 86 Hz frame drums and pitch-inflected talking drums under haunting diffused ensemble chords and dark chimes."
+    },
+    {
+      "slot": 4,
+      "title_hint": "Catwalk Meltdown Protocol",
+      "bpm": 110,
+      "swing": 0.53,
+      "key": "Fm",
+      "hand_drum": "tumba_92",
+      "l3_perc": "west_bongo",
+      "seq_preset": "double_helix",
+      "lead_machines": [
+        "west",
+        "fs77"
+      ],
+      "vibe": "High-adrenaline Carpenter-industrial reactor escape: bone-dry kick, driving 92 Hz tumba and woody LPG bongos under snarling wet-diffused analog leads and stark breakdowns."
+    },
+    {
+      "slot": 5,
+      "title_hint": "Core Sentinel Reckoning",
+      "bpm": 100,
+      "swing": 0.57,
+      "key": "Bm",
+      "hand_drum": "quinto_124",
+      "l3_perc": "west_udu",
+      "seq_preset": "shield_geomancy",
+      "lead_machines": [
+        "gendyn",
+        "otis"
+      ],
+      "vibe": "Climactic subterranean boss encounter: brooding stochastic growls and mournful echoing horn swells over rolling quinto and hollow udu with huge stripped-back breakdowns."
+    }
+  ],
+  "brief_text": "Volume 2 of the Null Run subterranean dark electronic soundtrack: flooded karst aquifers, brutalist pressure substations, bioluminescent spore vaults, reactor catwalks, and a climactic Core Sentinel encounter. Zero motif/key/BPM reuse from Session 74. Blend John Carpenter and Lalo Schifrin dread with pulsing electro-industrial and Inkling's living hand percussion (djembe, conga, 86 Hz frame drum, tumba, quinto, hollow ceramic udu, soft cabasa, talking drum). Bone-dry dead-center kicks, generous sustained Decay/Release on wet-diffused leads/chords, zero FM hats, zero harsh 6-7 kHz highs. Emphasize cavernous negative space and deep multi-bar breakdowns (aiming for natural LRA >= 2.5-4.0 LU)."
+}

@@ -880,7 +880,11 @@ def do_play(room, hearing, args, zap=None):
              probe_overall=r.get("probe_overall") or None,
              stems_rms=r.get("stems_rms") or None)
     next_form, form_of = "", None
-    active_forms = (BOOKA_PERLON_FORMS if st.get("booka_perlon") else
+    st_prof = st.get("profile") if isinstance(st.get("profile"), dict) else None
+    prof_forms = ([f"Slot {sl.get('slot', i + 1)} ({sl.get('title_hint', f'Track {i + 1}')}): {sl.get('bpm', '')} BPM, {sl.get('key', '')}, {sl.get('vibe', '')}"
+                   for i, sl in enumerate(st_prof.get("slots") or [])] if st_prof else [])
+    active_forms = (prof_forms if prof_forms else
+                    BOOKA_PERLON_FORMS if st.get("booka_perlon") else
                     CARTE_BLANCHE_FORMS if st.get("carte_blanche") else
                     ELECTRO_HORROR_FORMS if st.get("electro_horror") else
                     HORROR_LUCIANO_FORMS if st.get("horror_luciano") else
@@ -892,6 +896,8 @@ def do_play(room, hearing, args, zap=None):
                     SOUNDTRACK_FORMS if st.get("soundtrack") else FORMS)
     first_family_pass = (not root) or (not any(pc.get("gate_pass") for pc in room.s.get("pieces", []) if pc["root"] == root))
     if nv and long_take and gate_pass and first_family_pass and st.get("compose"):  # advance form on first gate-pass of piece
+        pf_floor = int(st_prof.get("take_floor", 0)) if st_prof else 0
+        pf_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= pf_floor) if st_prof else 0
         bp_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 4261)
         cb_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 4213)
         eh_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 4157)
@@ -900,24 +906,26 @@ def do_play(room, hearing, args, zap=None):
         rm_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 4041)
         ph_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 4020)
         bq_before = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= 3929)
-        form_idx = (bp_before % len(active_forms)) if st.get("booka_perlon") else (
+        form_idx = ((pf_before % len(active_forms)) if prof_forms else
+            (bp_before % len(active_forms)) if st.get("booka_perlon") else (
             (cb_before % len(active_forms)) if st.get("carte_blanche") else (
             (eh_before % len(active_forms)) if st.get("electro_horror") else (
             (hl_before % len(active_forms)) if st.get("horror_luciano") else (
                 (wr_before % len(active_forms)) if st.get("white_rooms") else (
                     (rm_before % len(active_forms)) if st.get("rominimal") else (
                         (ph_before % len(active_forms)) if st.get("perlon_horror") else (
-                            (bq_before % len(active_forms)) if st.get("bassqueen") else (room.s.get("form_n", 0) % len(active_forms)))))))))
+                            (bq_before % len(active_forms)) if st.get("bassqueen") else (room.s.get("form_n", 0) % len(active_forms))))))))))
         form_of = active_forms[form_idx].split(":")[0]
         room.s["form_n"] = room.s.get("form_n", 0) + 1
-        next_idx = ((bp_before + 1) % len(active_forms)) if st.get("booka_perlon") else (
+        next_idx = (((pf_before + 1) % len(active_forms)) if prof_forms else
+            ((bp_before + 1) % len(active_forms)) if st.get("booka_perlon") else (
             ((cb_before + 1) % len(active_forms)) if st.get("carte_blanche") else (
             ((eh_before + 1) % len(active_forms)) if st.get("electro_horror") else (
             ((hl_before + 1) % len(active_forms)) if st.get("horror_luciano") else (
                 ((wr_before + 1) % len(active_forms)) if st.get("white_rooms") else (
                     ((rm_before + 1) % len(active_forms)) if st.get("rominimal") else (
                         ((ph_before + 1) % len(active_forms)) if st.get("perlon_horror") else (
-                            ((bq_before + 1) % len(active_forms)) if st.get("bassqueen") else (room.s["form_n"] % len(active_forms)))))))))
+                            ((bq_before + 1) % len(active_forms)) if st.get("bassqueen") else (room.s["form_n"] % len(active_forms))))))))))
         next_form = f"\nYour next new piece: {active_forms[next_idx]}."
     elif root:
         form_of = next((pc.get("form") for pc in room.s.get("pieces", []) if pc["take"] == root), None)
@@ -973,7 +981,7 @@ def new_study(room):
               "technique": last.get("technique", 0)}
         s.update(study=st)
         room.save()
-        room.log("study", **{k: v for k, v in st.items() if k != "profile"}, profile_name=prof["name"])
+        room.log("study", **{k: v for k, v in st.items() if k != "profile"})
         print(f"[study] {st['n']}: profile:{prof['name']}, {len(s.get('pieces', []))} long pieces before", flush=True)
         return study_text(room, st)
     if FORCED and FORCED[0] in _BUILTIN_MODES:
@@ -2002,7 +2010,11 @@ def booka_perlon_text(room, st):
 def study_text(room, st):
     if isinstance(st.get("profile"), dict):
         prof = st["profile"]
-        nxt_p = next_sequencer_preset(room, profile=prof)
+        floor = int(prof.get("take_floor", 0))
+        passed_n = sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= floor)
+        slots = prof.get("slots") or []
+        slot_preset = slots[passed_n % len(slots)].get("seq_preset") if slots else None
+        nxt_p = slot_preset or next_sequencer_preset(room, profile=prof)
         nxt_call = preset_hint_call(nxt_p, t_ln=4, d_ln=5, s_ln=2)
         return sp.render_profile_brief(prof, room, st, COMPOSE_MIN, nxt_p, nxt_call)
     if st.get("booka_perlon"):
@@ -2675,9 +2687,17 @@ def main():
                 out.append({"type": "function_call_output", "call_id": c["call_id"], "output": text})
             return out
 
+        def _prof_passed(st):
+            pr = (st or {}).get("profile")
+            if not isinstance(pr, dict):
+                return 0
+            fl = int(pr.get("take_floor", 0))
+            return sum(1 for pc in room.s.get("pieces", []) if pc.get("gate_pass") and pc.get("take", 0) >= fl)
+
         mins = f"about {a.minutes:.0f} minutes"
         brief = new_study(room) if new or FORCED or not s.get("study") else study_text(room, s["study"])
         study_end = time.monotonic() + study_minutes(s.get("study")) * 60
+        prof_passed_start = _prof_passed(s.get("study"))
         if new:
             page, nb = room.page(), room.notes(5000)
             if page:
@@ -2727,15 +2747,28 @@ def main():
                 items = answers()
                 if items:
                     cut["dropped"] = 0
+                prof_now = _prof_passed(s.get("study"))
+                prof_obj = (s.get("study") or {}).get("profile") if isinstance((s.get("study") or {}).get("profile"), dict) else None
                 if late:
                     closing = 1
                     items.append({"role": "user", "content": (
                         "This conversation is being closed; the next one starts from your lessons page. " if rolling else
                         "Time is nearly up. ") + lesson_ask(room, s["study"]) + " Then say you are done."})
+                elif prof_obj is not None and prof_now > prof_passed_start:
+                    if FORCED:
+                        print(f"[study] profile slot promoted ({prof_now} passed); advancing immediately to next slot!", flush=True)
+                        items.append({"role": "user", "content": "Slot complete and PROMOTED! Do NOT repeat this slot — moving straight to your next assigned slot:\n\n" + new_study(room)})
+                        study_end, idle = time.monotonic() + study_minutes(s.get("study")) * 60, 0
+                        prof_passed_start = _prof_passed(s.get("study"))
+                    else:
+                        print(f"[study] final profile slot promoted ({prof_now} passed); closing session cleanly!", flush=True)
+                        closing = 1
+                        items.append({"role": "user", "content": "All assigned profile slots are complete and PROMOTED! " + lesson_ask(room, s["study"]) + " Then say you are done."})
                 elif time.monotonic() > study_end:
                     items.append({"role": "user", "content": "That study is over. " + lesson_ask(room, s["study"]) +
                                   " Do that first. Then:\n\n" + new_study(room)})
                     study_end, idle = time.monotonic() + study_minutes(s.get("study")) * 60, 0
+                    prof_passed_start = _prof_passed(s.get("study"))
                 elif not items and cut["empty"] and cut["dropped"] < 6:
                     # No call and no words: the runner drops a call whose argument is not valid JSON, without a word.
                     cut["dropped"] += 1
